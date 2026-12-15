@@ -7,7 +7,7 @@ const root = resolve(args.includes('--dist') ? 'dist' : '.');
 const option = (name, fallback) => args.includes(name) ? args[args.indexOf(name) + 1] : fallback;
 const port = Number(option('--port', process.env.PORT || 5173));
 const host = option('--host', '127.0.0.1');
-const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.csv': 'text/csv; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.gif': 'image/gif', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2' };
+const types = { '.html': 'text/html; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.csv': 'text/csv; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.gif': 'image/gif', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2' };
 
 const server = createServer(async (request, response) => {
   try {
@@ -15,7 +15,7 @@ const server = createServer(async (request, response) => {
     const pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
     const relative = pathname === '/' ? 'index.html' : pathname.replace(/^\/+/, '');
     const file = resolve(root, relative);
-    const allowed = relative === 'index.html' || ['src/', 'assets/', 'images/', 'data/'].some((prefix) => relative.startsWith(prefix));
+    const allowed = ['index.html', 'robots.txt', 'sitemap.xml'].includes(relative) || ['src/', 'assets/', 'images/', 'data/'].some((prefix) => relative.startsWith(prefix));
     if (!allowed || !file.startsWith(root + sep) || relative.split('/').some((part) => part.startsWith('.'))) { response.writeHead(404); response.end('Not found'); return; }
     if (!(await stat(file)).isFile()) { response.writeHead(404); response.end('Not found'); return; }
     const content = await readFile(file);
