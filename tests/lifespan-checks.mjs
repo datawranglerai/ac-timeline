@@ -53,7 +53,7 @@ export async function checkLifespans(browser, base) {
     await page.keyboard.press('Escape');
     await page.waitForFunction(() => document.activeElement?.dataset.lifeDetails === 'connor');
     await page.locator('[data-life-help]').click();
-    assert.match(await page.locator('#info-content').innerText(), /birth years or the earliest known presence/);
+    assert.match(await page.locator('#info-content').innerText(), /birth years where known, or the earliest known presence/);
     await page.keyboard.press('Escape');
 
     await page.locator('[data-character-journey="connor"]').click();

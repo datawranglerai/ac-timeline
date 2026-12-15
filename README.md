@@ -35,7 +35,7 @@ Biography metadata lives in `src/lifespan-data.js`, with source links and notes 
 
 ## Extend the dataset
 
-Append rows to `data/Assassin's Creed Timeline - Data V3.csv`, retaining its header. The shared `DATASET_PATH` in `src/data.js` controls the live app, download link, build, and dataset tests.
+Append rows to `data/Assassin's Creed Timeline - Data V3.csv`, retaining its header. The shared `DATASET_PATH` in `src/data.js` controls the live app, About download, build and dataset tests. When renaming the CSV, also update the visible download link and the structured data in `index.html`. The discovery tests check that all three paths agree.
 
 ```csv
 Year,Approx,Era,Real Year,Start,End,Category,Character,Game,Location,Source,Title,Image,Description,Date Status
@@ -84,7 +84,13 @@ To activate hosting:
 1. Open [Settings → Pages](https://github.com/datawranglerai/ac-timeline/settings/pages) and choose **GitHub Actions** under **Build and deployment → Source**. Public repositories support Pages on GitHub Free; a private repository requires a [supported paid plan](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
 2. Merge this workflow and the app into `main`. Follow **Deploy to GitHub Pages** in the repository’s **Actions** tab. To redeploy without a commit, choose **Run workflow** with the `main` branch.
 
-After the first successful deployment, the default public address is **https://datawranglerai.github.io/ac-timeline/**. The workflow also links to the deployed site. `dist/` is generated in Actions and does not need to be committed.
+The default Pages address **https://datawranglerai.github.io/ac-timeline/** redirects to **https://assassinscreed.fyi/**. The workflow also links to the deployed site. `dist/` is generated in Actions and does not need to be committed.
+
+## Search visibility
+
+The [sitemap](https://assassinscreed.fyi/sitemap.xml) lists the homepage. Filters, memories and character journeys are views within that page. The title, summary, preview metadata, `WebSite` and `Dataset` structured data and CSV download are available without JavaScript. [robots.txt](https://assassinscreed.fyi/robots.txt) keeps the public site open to all crawlers, including search and training bots. If the domain changes, update `index.html`, `robots.txt`, `sitemap.xml` and `tests/discovery.test.js` together.
+
+After deployment, use the verified property in [Google Search Console](https://search.google.com/search-console/) to submit `https://assassinscreed.fyi/sitemap.xml` and inspect the homepage. Compare clicks, impressions and queries in the Performance report over equal periods before and after publication. Check GoatCounter referrers for search and chatbot visits. Some clients omit referrers, so these counts can miss visits.
 
 ## Traffic and interaction analytics
 

@@ -40,6 +40,21 @@ async function assertMemoryContext(page) {
 }
 
 try {
+  const staticPage = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+  await staticPage.goto(base);
+  assert.equal(await staticPage.locator('h1').innerText(), 'Assassin’s Creed timeline');
+  assert.equal(await staticPage.locator('#loading-state').isVisible(), false);
+  const download = staticPage.locator('#explorer a[download]');
+  assert.equal(await download.isVisible(), true);
+  assert.equal(await download.getAttribute('href'), `./${DATASET_PATH}`);
+  for (const [path, type] of [['robots.txt', 'text/plain'], ['sitemap.xml', 'application/xml']]) {
+    const response = await staticPage.request.get(new URL(path, base).href);
+    assert.equal(response.status(), 200);
+    assert.equal(response.headers()['content-type'].split(';')[0], type);
+  }
+  await staticPage.close();
+  checks.push('crawler files and timeline download available without JavaScript');
+
   const page = await browser.newPage({ viewport: { width: 1440, height: 1100 }, deviceScaleFactor: 1 });
   page.on('pageerror', (error) => errors.push(error.message));
   await page.goto(base);
@@ -160,7 +175,7 @@ try {
     assert.match(await page.locator('.memory-meta').innerText(), /event date is unknown; the year only positions this record on the chart/);
     await page.keyboard.press('Escape');
   }
-  await page.locator('#clear-filters').click();
+  assert.equal(await page.locator('#clear-filters').isVisible(), false, 'Opening a memory leaves the filters clear');
   checks.push('published location metadata and explicit undated plotting anchors');
 
   await page.getByRole('button', { name: 'Timeline view', exact: true }).click();
@@ -212,7 +227,9 @@ try {
   assert.equal(await page.locator('.memory-marker.is-selected').count(), 0);
   await page.locator('[data-era="renaissance"]').click();
   assert.match(await page.locator('#visible-status').innerText(), visibleCount(countEra(1400, 1600)));
-  await page.locator('.memory-marker').first().click();
+  // Each lane orders its own points from left to right.
+  const characterPoints = page.locator('.memory-marker[data-group^="lives-"]');
+  await characterPoints.first().click();
   const context = await assertMemoryContext(page);
   assert.ok(context.panel.x > context.x, 'A point on the left opens the panel to its right');
   assert.equal(await page.locator('.memory-marker.is-selected').evaluate((point) => getComputedStyle(point, '::after').animationName), 'memory-beacon');
@@ -224,12 +241,12 @@ try {
   await assertMemoryContext(page);
   await page.setViewportSize({ width: 1440, height: 1100 });
   await page.keyboard.press('Escape');
-  await page.locator('.memory-marker').last().click();
+  await characterPoints.last().click();
   const rightContext = await assertMemoryContext(page);
   assert.ok(rightContext.panel.x + rightContext.panel.width < rightContext.x, 'A point on the right opens the panel to its left');
   await page.mouse.click(rightContext.x, rightContext.y);
   assert.equal(await page.locator('#memory-dialog').evaluate((dialog) => dialog.open), false);
-  await page.locator('.memory-marker').first().click();
+  await characterPoints.first().click();
   await page.locator('[data-follow-character]').click();
   assert.equal(await page.locator('#list-view').isVisible(), true);
   assert.ok(await page.locator('.list-memory').count() > 0);
