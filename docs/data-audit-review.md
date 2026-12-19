@@ -1,5 +1,7 @@
 # Final integrated-data review
 
+This review covers the 126-memory edition from November 2026. See the [December chronology update](data-audit.md#chronology-update--18-december-2026) for the subsequent changes.
+
 **Verdict: ACCEPT.**
 
 No factual or sanitation blocker remains in the live CSV or its durable audit ledger from the 15-point independent review. One additional sequence error found during this final pass was corrected before acceptance: record 14 now says Pythagoras entrusted the Staff to Kassandra before she used it to seal Atlantis.

@@ -17,10 +17,16 @@ assert.ok(existsSync(chromium), 'Set BROWSER_EXECUTABLE to a Chromium-compatible
 const csv = await readFile(new URL(`../${DATASET_PATH}`, import.meta.url), 'utf8');
 const { events, warnings } = loadEvents(csv);
 assert.deepEqual(warnings, [], 'The published dataset must load without recovery warnings');
-const connorCount = events.filter((event) => characterLabelsForEvent(event).includes('Ratonhnhaké:ton')).length;
+const journeys = [
+  ['connor', 'Ratonhnhaké:ton'],
+  ['kassandra', 'Kassandra'],
+  ['aiden', 'Aiden Pearce'],
+];
+const finalFantasyCrossover = events.find((event) => /A Gift from the Gods/i.test(event.title));
 const undated = events.find((event) => event.dateStatus === 'Undated' && /Eivor/i.test(event.character) && /burial/i.test(event.title))
   || events.find(({ dateStatus }) => dateStatus === 'Undated');
-assert.ok(connorCount > 0, 'The published dataset must expose Connor through his canonical name');
+assert.equal(finalFantasyCrossover?.category, 'Crossover references', 'The Final Fantasy collaboration must be labelled as a crossover reference');
+assert.equal(finalFantasyCrossover?.dateStatus, 'Undated', 'The Final Fantasy collaboration must not claim an exact in-universe date');
 assert.ok(undated, 'The published dataset must include an explicitly undated record');
 
 function freePort() {
@@ -141,40 +147,60 @@ try {
   assert.deepEqual(await evaluate(cdp, `({
     count: Number(document.querySelector('#memory-total').textContent),
     overflow: document.documentElement.scrollWidth > innerWidth,
-    connor: document.querySelector('[data-character-journey="connor"] small').textContent,
-  })`), { count: events.length, overflow: false, connor: `${connorCount} ${connorCount === 1 ? 'MEMORY' : 'MEMORIES'}` });
+  })`), { count: events.length, overflow: false });
 
-  const connor = await evaluate(cdp, `(async () => {
-    document.querySelector('[data-character-journey="connor"]').click();
-    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-    return {
-      checked: document.querySelector('input[name="characters"]:checked')?.value,
-      memories: document.querySelectorAll('.memory-marker').length,
-      status: document.querySelector('#visible-status').textContent,
-    };
-  })()`);
-  assert.equal(connor.checked, 'Ratonhnhaké:ton');
-  assert.ok(connor.memories > 0);
-  assert.match(connor.status, new RegExp(`${connorCount} of ${events.length}`));
+  const counts = {};
+  for (const [id, name] of journeys) {
+    const count = events.filter((event) => characterLabelsForEvent(event).includes(name)).length;
+    assert.ok(count > 0, name);
+    counts[id] = count;
+    const journey = await evaluate(cdp, `(async () => {
+      const card = document.querySelector('[data-character-journey="${id}"]');
+      card.click();
+      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      return {
+        label: card.querySelector('small').textContent,
+        checked: document.querySelector('input[name="characters"]:checked')?.value,
+        memories: document.querySelectorAll('.memory-marker').length,
+        status: document.querySelector('#visible-status').textContent,
+      };
+    })()`);
+    assert.equal(journey.label, `${count} ${count === 1 ? 'MEMORY' : 'MEMORIES'}`);
+    assert.equal(journey.checked, name);
+    assert.ok(journey.memories > 0);
+    assert.match(journey.status, new RegExp(`${count} of ${events.length}`));
+  }
 
-  const undatedResult = await evaluate(cdp, `(async () => {
-    document.querySelector('#clear-filters').click();
-    document.querySelector('#reset-view').click();
-    document.querySelector('[data-view="list"]').click();
-    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-    const row = document.querySelector('[data-event="${undated.id}"]');
-    const listDate = row.querySelector('.list-date').textContent;
-    row.click();
-    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-    return {
-      listDate,
-      detailDate: document.querySelector('.memory-year').textContent,
-      metadata: document.querySelector('.memory-meta').textContent,
-    };
-  })()`);
-  assert.match(undatedResult.listDate, /^Undated · placed at c\./);
-  assert.equal(undatedResult.detailDate, undatedResult.listDate);
-  assert.match(undatedResult.metadata, /event date is unknown; the year only positions this record on the chart/);
+  for (const memory of [undated, finalFantasyCrossover]) {
+    const detail = await evaluate(cdp, `(async () => {
+      document.querySelector('#clear-filters').click();
+      document.querySelector('#reset-view').click();
+      document.querySelector('[data-view="list"]').click();
+      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      const row = document.querySelector('[data-event="${memory.id}"]');
+      const listDate = row.querySelector('.list-date').textContent;
+      row.click();
+      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      const result = {
+        listDate,
+        detailDate: document.querySelector('.memory-year').textContent,
+        metadata: document.querySelector('.memory-meta').textContent,
+        title: document.querySelector('#memory-title').textContent,
+        description: document.querySelector('.memory-description').textContent,
+        tags: document.querySelector('.memory-tags').textContent,
+      };
+      document.querySelector('[data-close="memory"]').click();
+      return result;
+    })()`);
+    assert.match(detail.listDate, /^Undated · placed at c\./);
+    assert.equal(detail.detailDate, detail.listDate);
+    assert.match(detail.metadata, /event date is unknown; the year only positions this record on the chart/);
+    assert.equal(detail.title, memory.title);
+    if (memory === finalFantasyCrossover) {
+      assert.match(detail.description, /Final Fantasy XV/i);
+      assert.match(detail.tags, /Crossover references/);
+    }
+  }
 
   await loadAt(cdp, base, 390, 844);
   assert.deepEqual(await evaluate(cdp, `({
@@ -182,7 +208,7 @@ try {
     overflow: document.documentElement.scrollWidth > innerWidth,
   })`), { count: events.length, overflow: false });
   assert.deepEqual(exceptions, []);
-  console.log(JSON.stringify({ records: events.length, connorMemories: connorCount, undated: undated.title, widths: [1440, 390], pageErrors: exceptions }));
+  console.log(JSON.stringify({ records: events.length, counts, crossover: finalFantasyCrossover.title, undated: undated.title, widths: [1440, 390], pageErrors: exceptions }));
 } finally {
   cdp?.close();
   browser.kill('SIGTERM');

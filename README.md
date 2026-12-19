@@ -47,7 +47,7 @@ Filters, counts, bounds, and compressed gaps update automatically on reload. Opt
 
 V3 includes Shadows, with Naoe, Yasuke, and the Artefacts category. Record counts, game counts, and date bounds are derived from the current CSV. The timeline preserves the supplied chronology rather than claiming complete coverage or verifying the underlying lore.
 
-The [November 2026 dataset audit](docs/data-audit.md) documents review of all 110 original records, 16 focused additions, source limits and Reddit release findings. The [record ledger](data/audit/records.json) preserves the original rows and their corrections; [humanized descriptions](docs/data-humanization.md) records the prose pass.
+The [December 2026 chronology update](docs/data-audit.md#chronology-update--18-december-2026) brought the archive to 154 memories across 28 titles. The [record ledger](data/audit/records.json) preserves the original rows, corrections, sources and proposal IDs. The [November audit](docs/data-audit.md#dataset-audit--13-november-2026) and [prose review](docs/data-humanization.md) document the earlier 126-memory edition.
 
 ## Build and verify
 

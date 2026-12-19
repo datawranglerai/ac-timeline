@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "reviewedOn": "2026-11-13",
+  "reviewedOn": "2026-12-18",
   "dataset": "data/Assassin's Creed Timeline - Data V3.csv",
   "originalRecordCount": 110,
-  "method": "Five disjoint researcher batches followed by integration and independent review. Sources include official material and maintained fan references; this is not a claim of complete primary-source verification. Date Status Undated distinguishes coordinates from established event dates.",
+  "method": "The November review covered 110 originals and 16 additions. The December review revised selected entries and added the approved chronology proposals. Each B07 memory covers a separate era of the film. Evidence includes publisher material, game transcripts and secondary franchise references. Undated rows use their year only for plotting.",
   "records": [
     {
       "record": 1,
@@ -670,14 +670,18 @@
       "status": "qualified",
       "sources": [
         {
-          "url": "https://assassinscreed.fandom.com/wiki/Spear_of_Leonidas",
-          "title": "Assassin's Creed Wiki: Spear of Leonidas",
-          "supports": "Lists Herodotos as the owner from 420 BCE and Layla as a later owner."
+          "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/History_of_the_Pieces_of_Eden",
+          "title": "History of the Pieces of Eden | Assassin's Creed Wiki",
+          "supports": "The Apple and Spear on Korfu and the instructions from Aletheia."
+        },
+        {
+          "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/Timeline#420_BC",
+          "title": "Assassin's Creed Wiki · Timeline (420 BC)",
+          "supports": "Approximate placement of the Korfu encounter and departure from Greece."
         }
       ],
       "findings": [
-        "The title claims a confirmed 421 BCE handover despite the reference chronology using 420 BCE.",
-        "The special title should be normalised to the base game and the Korfu episode named in the description."
+        "The encounter with an Apple on Korfu cost the Spear its power and led to a new task for Kassandra."
       ],
       "changes": {
         "Year": "420",
@@ -686,12 +690,13 @@
         "Start": "",
         "End": "",
         "Game": "Assassin's Creed Odyssey",
-        "Source": "https://assassinscreed.fandom.com/wiki/Spear_of_Leonidas",
+        "Source": "https://assassinscreedwiki.accesstheanimus.com/wiki/History_of_the_Pieces_of_Eden | https://assassinscreedwiki.accesstheanimus.com/wiki/Timeline#420_BC",
         "Title": "Kassandra leaves the depleted Spear with Herodotos",
-        "Description": "After the Korfu episode, Kassandra left the depleted Spear of Leonidas with Herodotos. Reference chronology lists Herodotos as its owner from c. 420 BCE; later discovery by Layla belongs to the modern-day storyline."
+        "Description": "On Korfu, an encounter with an Apple of Eden drained the Spear of Leonidas of its power. Aletheia asked Kassandra to find and destroy other dangerous Pieces of Eden around the world. Kassandra left the broken Spear with Herodotos before setting out.",
+        "Character": "Kassandra; Herodotos; Aletheia"
       },
       "descriptionDraft": "After the Korfu episode, Kassandra left the depleted Spear of Leonidas with Herodotos. Reference chronology lists Herodotos as its owner from c. 420 BCE; later discovery by Layla belongs to the modern-day storyline.",
-      "descriptionFinal": "After the Korfu episode, Kassandra left the depleted Spear of Leonidas with Herodotos. Reference chronology lists Herodotos as its owner from c. 420 BCE; later discovery by Layla belongs to the modern-day storyline.",
+      "descriptionFinal": "On Korfu, an encounter with an Apple of Eden drained the Spear of Leonidas of its power. Aletheia asked Kassandra to find and destroy other dangerous Pieces of Eden around the world. Kassandra left the broken Spear with Herodotos before setting out.",
       "confidence": "medium",
       "remainingUncertainty": "The Korfu episode’s exact canonical year is not directly given.",
       "original": {
@@ -710,7 +715,10 @@
         "Image": "",
         "Description": "Kassandra left the Spear with Herodotus as a keepsake once its power ran out. The Spear got buried under his book and sat untouched for centuries until 2018, when Layla Hassan recovered both objects."
       },
-      "integrationNotes": []
+      "integrationNotes": [
+        "December 2026 review · R02"
+      ],
+      "proposal": "R02"
     },
     {
       "record": 16,
@@ -762,19 +770,18 @@
       "status": "corrected",
       "sources": [
         {
-          "url": "https://assassinscreed.fandom.com/wiki/Natakas",
-          "title": "Assassin's Creed Wiki: Natakas",
-          "supports": "Natakas and Kassandra have Elpidios; Natakas is killed defending him in Dyme in the 420s BCE."
+          "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/Elpidios",
+          "title": "Elpidios | Assassin's Creed Wiki",
+          "supports": "His parents, the death of Natakas and the line leading to Aya."
         },
         {
-          "url": "https://assassinscreed.fandom.com/wiki/Elpidios",
-          "title": "Assassin's Creed Wiki: Elpidios",
-          "supports": "Elpidios is an ancestor of Aya and was born in the 420s BCE."
+          "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/Darius",
+          "title": "Darius | Assassin's Creed Wiki",
+          "supports": "Kassandra entrusts her son to Darius, who takes him to Egypt."
         }
       ],
       "findings": [
-        "465 BCE is Darius’ assassination of Xerxes, not Natakas’ death.",
-        "The canonical Kassandra continuity makes Elpidios an ancestor of Aya; ‘either Aya or Amunet’ is inaccurate because they are the same person."
+        "The attack at Dyme precedes the decision to send Elpidios to Egypt with Darius."
       ],
       "changes": {
         "Year": "420",
@@ -783,12 +790,14 @@
         "Start": "",
         "End": "",
         "Game": "Assassin's Creed Odyssey",
-        "Source": "https://assassinscreed.fandom.com/wiki/Natakas | https://assassinscreed.fandom.com/wiki/Elpidios",
+        "Source": "https://assassinscreedwiki.accesstheanimus.com/wiki/Elpidios | https://assassinscreedwiki.accesstheanimus.com/wiki/Darius",
         "Title": "Natakas is killed defending Elpidios",
-        "Description": "In the 420s BCE, Natakas and Kassandra had a son, Elpidios, who became an ancestor of Aya. When the Order attacked Dyme, Natakas was killed while protecting Elpidios. This occurs in Legacy of the First Blade."
+        "Description": "In the 420s BCE, the Order of the Ancients attacked Dyme. Natakas died defending Elpidios, his son with Kassandra. In Legacy of the First Blade, Kassandra entrusted the boy to his grandfather Darius, who took him to Egypt. Elpidios became an ancestor of Aya, co-founder of the Hidden Ones.",
+        "Character": "Natakas; Kassandra; Darius",
+        "Location": "Dyme, Achaia, Greece"
       },
       "descriptionDraft": "In the 420s BCE, Natakas and Kassandra had a son, Elpidios, who became an ancestor of Aya. When the Order attacked Dyme, Natakas was killed while protecting Elpidios. This occurs in Legacy of the First Blade.",
-      "descriptionFinal": "In the 420s BCE, Natakas and Kassandra had a son, Elpidios, who became an ancestor of Aya. When the Order attacked Dyme, Natakas was killed while protecting Elpidios. This occurs in Legacy of the First Blade.",
+      "descriptionFinal": "In the 420s BCE, the Order of the Ancients attacked Dyme. Natakas died defending Elpidios, his son with Kassandra. In Legacy of the First Blade, Kassandra entrusted the boy to his grandfather Darius, who took him to Egypt. Elpidios became an ancestor of Aya, co-founder of the Hidden Ones.",
       "confidence": "medium",
       "remainingUncertainty": "The exact year in the 420s is not established.",
       "original": {
@@ -807,7 +816,10 @@
         "Image": "",
         "Description": "Natakas was the son of Darius, the assassin who killed King Xerxes I of Persia. He ended up with Kassandra, and they had a son named Elpidios. Elpidios is an ancestor of either Aya or Amunet from Origins. Natakas himself was killed in 422 BCE by a member of the Immortals."
       },
-      "integrationNotes": []
+      "integrationNotes": [
+        "December 2026 review · R01"
+      ],
+      "proposal": "R01"
     },
     {
       "record": 18,
@@ -1057,7 +1069,8 @@
         }
       ],
       "findings": [
-        "The source supports the encounter, but not the added claims about Cyrenaica, Ptolemy XIII's reign or a child prodigy."
+        "The source supports the encounter, but not the added claims about Cyrenaica, Ptolemy XIII's reign or a child prodigy.",
+        "Include the participants already described in the memory in character filters."
       ],
       "changes": {
         "Real Year": "-48",
@@ -1065,7 +1078,8 @@
         "End": "",
         "Location": "Ptolemaic Kingdom of Egypt",
         "Source": "https://assassinscreed.fandom.com/wiki/Floating_conversations",
-        "Description": "In 48 BCE, Bayek encountered the young travelling merchant Reda at the Nomad's Bazaar while hunting the Order of the Ancients."
+        "Description": "In 48 BCE, Bayek encountered the young travelling merchant Reda at the Nomad's Bazaar while hunting the Order of the Ancients.",
+        "Character": "Reda; Bayek of Siwa"
       },
       "descriptionDraft": "In 48 BCE, Bayek encountered the young travelling merchant Reda at the Nomad's Bazaar while hunting the Order of the Ancients.",
       "descriptionFinal": "In 48 BCE, Bayek encountered the young travelling merchant Reda at the Nomad's Bazaar while hunting the Order of the Ancients.",
@@ -1157,14 +1171,16 @@
         }
       ],
       "findings": [
-        "The 873 appearance at Ravensthorpe is supported. The explanation for Reda's unchanged appearance is not established in the games and should not be inferred."
+        "The 873 appearance at Ravensthorpe is supported. The explanation for Reda's unchanged appearance is not established in the games and should not be inferred.",
+        "Include the participants already described in the memory in character filters."
       ],
       "changes": {
         "Start": "",
         "End": "",
         "Location": "Ravensthorpe, Mercia, England",
         "Source": "https://assassinscreed.fandom.com/wiki/Reda%27s_Shop | https://assassinscreed.fandom.com/wiki/The_Thousand_Eyes",
-        "Description": "In 873, Reda was working for the Thousand Eyes at Ravensthorpe, where he met Eivor. His earlier appearances in Ptolemaic Egypt and his unchanged appearance in England are documented, but the reason for his longevity is unknown."
+        "Description": "In 873, Reda was working for the Thousand Eyes at Ravensthorpe, where he met Eivor. His earlier appearances in Ptolemaic Egypt and his unchanged appearance in England are documented, but the reason for his longevity is unknown.",
+        "Character": "Reda; Eivor Varinsdottir"
       },
       "descriptionDraft": "In 873, Reda worked for the Thousand Eyes at Ravensthorpe and met Eivor. His earlier Egyptian appearances and unchanged appearance in England are documented, but the reason for his longevity is unknown.",
       "descriptionFinal": "In 873, Reda was working for the Thousand Eyes at Ravensthorpe, where he met Eivor. His earlier appearances in Ptolemaic Egypt and his unchanged appearance in England are documented, but the reason for his longevity is unknown.",
@@ -1326,14 +1342,16 @@
         }
       ],
       "findings": [
-        "Keep the key event but remove unsupported detail about the final words and Malik's presence at the projection."
+        "Keep the key event but remove unsupported detail about the final words and Malik's presence at the projection.",
+        "Include the participants already described in the memory in character filters."
       ],
       "changes": {
         "Start": "",
         "End": "",
         "Location": "Masyaf, Assassin state",
         "Source": "https://assassinscreed.fandom.com/wiki/Al_Mualim",
-        "Description": "In 1191, Altaïr confronted and killed Al Mualim at Masyaf after exposing his use of the Apple of Eden. The Apple then revealed a map of other Pieces of Eden."
+        "Description": "In 1191, Altaïr confronted and killed Al Mualim at Masyaf after exposing his use of the Apple of Eden. The Apple then revealed a map of other Pieces of Eden.",
+        "Character": "Altaïr Ibn-La'Ahad; Al Mualim"
       },
       "descriptionDraft": "In 1191, Altaïr confronted and killed Al Mualim at Masyaf after exposing his use of the Apple of Eden. The Apple then revealed a map of other Pieces of Eden.",
       "descriptionFinal": "In 1191, Altaïr confronted and killed Al Mualim at Masyaf after exposing his use of the Apple of Eden. The Apple then revealed a map of other Pieces of Eden.",
@@ -1927,25 +1945,38 @@
       "status": "supported",
       "sources": [
         {
-          "url": "https://assassinscreed.fandom.com/wiki/Leap_of_Faith",
+          "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/Great_Purge",
+          "title": "Great Purge | Assassin's Creed Wiki",
+          "supports": "The 2000 operation, sleeper agent and exposure of the Assassin cells."
+        },
+        {
+          "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/Leap_of_Faith",
           "title": "Leap of Faith | Assassin's Creed Wiki",
-          "supports": "Daniel Cross killed the Mentor in Dubai in 2000 and escaped by a Leap of Faith into the Persian Gulf."
+          "supports": "The escape from the Dubai compound."
+        },
+        {
+          "url": "https://www.ubisoft.com/en-gb/game/assassins-creed/news/7zFNw9b0EMjGjcEXQJMV0J/assassins-creed-mirage-the-evolution-of-the-brotherhood",
+          "title": "Ubisoft · The Evolution of the Brotherhood",
+          "supports": "Ubisoft describes the killing, betrayal and scale of the purge."
         }
       ],
       "findings": [
-        "The event and year are supported. No date within 2000 is available."
+        "The killing of the Mentor and disclosure of cell locations led to the Great Purge. The original Leap of Faith remains part of the account."
       ],
       "changes": {
         "Start": "",
         "End": "",
         "Game": "Assassin's Creed The Fall",
-        "Source": "https://assassinscreed.fandom.com/wiki/Leap_of_Faith",
-        "Description": "In 2000, Daniel Cross killed the Assassin Mentor at the Dubai headquarters after his latent Assassin skills surfaced. He escaped the compound by making a Leap of Faith into the Persian Gulf."
+        "Source": "https://assassinscreedwiki.accesstheanimus.com/wiki/Great_Purge | https://assassinscreedwiki.accesstheanimus.com/wiki/Leap_of_Faith | https://www.ubisoft.com/en-gb/game/assassins-creed/news/7zFNw9b0EMjGjcEXQJMV0J/assassins-creed-mirage-the-evolution-of-the-brotherhood",
+        "Description": "Daniel Cross, a sleeper agent for Abstergo, killed the Assassin Mentor in Dubai and escaped with a Leap of Faith into the Persian Gulf. Abstergo later learnt from Cross where the Assassin cells were based. The raids that followed nearly wiped out the Brotherhood and drove the survivors into hiding.",
+        "Title": "Daniel Cross triggers the Great Purge",
+        "Category": "Organisations",
+        "Location": "Dubai, United Arab Emirates"
       },
       "descriptionDraft": "In 2000, Daniel Cross killed the Assassin Mentor at the Dubai headquarters after his latent Assassin skills surfaced. He escaped the compound by making a Leap of Faith into the Persian Gulf.",
-      "descriptionFinal": "In 2000, Daniel Cross killed the Assassin Mentor at the Dubai headquarters after his latent Assassin skills surfaced. He escaped the compound by making a Leap of Faith into the Persian Gulf.",
+      "descriptionFinal": "Daniel Cross, a sleeper agent for Abstergo, killed the Assassin Mentor in Dubai and escaped with a Leap of Faith into the Persian Gulf. Abstergo later learnt from Cross where the Assassin cells were based. The raids that followed nearly wiped out the Brotherhood and drove the survivors into hiding.",
       "confidence": "high",
-      "remainingUncertainty": "No exact date or named Mentor is established here.",
+      "remainingUncertainty": "The purge unfolded across several locations and dates.",
       "original": {
         "Year": "2000",
         "Approx": "FALSE",
@@ -1962,7 +1993,10 @@
         "Image": "",
         "Description": "In 2000, Daniel Cross performed a Leap of Faith into the Persian Gulf to escape the Assassins' Dubai headquarters. This happened shortly after he instinctively murdered the Mentor with a newly acquired Hidden Blade."
       },
-      "integrationNotes": []
+      "integrationNotes": [
+        "December 2026 review · R05"
+      ],
+      "proposal": "R05"
     },
     {
       "record": 44,
@@ -1976,7 +2010,8 @@
       ],
       "findings": [
         "The event occurred on 21 December 2012, rather than an unspecified day in 2012.",
-        "It is a recurrence of the Great Catastrophe, not a recurrence of the historic Toba eruption."
+        "It is a recurrence of the Great Catastrophe, not a recurrence of the historic Toba eruption.",
+        "Include the participants already described in the memory in character filters."
       ],
       "changes": {
         "Start": "2012-12-21",
@@ -1984,7 +2019,8 @@
         "Game": "Assassin's Creed III",
         "Location": "Grand Temple, Turin, New York, United States",
         "Source": "https://assassinscreed.fandom.com/wiki/Second_Disaster",
-        "Description": "On 21 December 2012, a coronal mass ejection threatened Earth in a recurrence of the Isu Great Catastrophe. Desmond activated the Grand Temple's protective device, saving the planet at the cost of his life and releasing Juno from the Temple."
+        "Description": "On 21 December 2012, a coronal mass ejection threatened Earth in a recurrence of the Isu Great Catastrophe. Desmond activated the Grand Temple's protective device, saving the planet at the cost of his life and releasing Juno from the Temple.",
+        "Character": "Desmond Miles; Juno"
       },
       "descriptionDraft": "On 21 December 2012, a coronal mass ejection threatened Earth in a recurrence of the Isu Great Catastrophe. Desmond activated the Grand Temple's protective device, saving the planet at the cost of his life and releasing Juno from the Temple.",
       "descriptionFinal": "On 21 December 2012, a coronal mass ejection threatened Earth in a recurrence of the Isu Great Catastrophe. Desmond activated the Grand Temple's protective device, saving the planet at the cost of his life and releasing Juno from the Temple.",
@@ -2030,14 +2066,16 @@
       ],
       "findings": [
         "'One Isu remains' is false: the series contains surviving consciousnesses and later physical resurrections.",
-        "Juno was released into the global network in 2012; Aletheia's Staff was not destroyed in this period."
+        "Juno was released into the global network in 2012; Aletheia's Staff was not destroyed in this period.",
+        "Include the participants already described in the memory in character filters."
       ],
       "changes": {
         "Start": "2012-12-21",
         "End": "2012-12-21",
         "Source": "https://assassinscreed.fandom.com/wiki/Second_Disaster | https://assassinscreed.fandom.com/wiki/Aletheia | https://assassinscreed.fandom.com/wiki/Phoenix_Project",
         "Title": "Juno is released from the Grand Temple",
-        "Description": "On 21 December 2012, Desmond's activation of the Grand Temple released Juno's stored consciousness into the global network. Juno later sought a physical body through the Phoenix Project; Aletheia remained within the Staff of Hermes."
+        "Description": "On 21 December 2012, Desmond's activation of the Grand Temple released Juno's stored consciousness into the global network. Juno later sought a physical body through the Phoenix Project; Aletheia remained within the Staff of Hermes.",
+        "Character": "Juno; Desmond Miles"
       },
       "descriptionDraft": "On 21 December 2012, Desmond's activation of the Grand Temple released Juno's stored consciousness into the global network. Juno later sought a physical body through the Phoenix Project; Aletheia remained within the Staff of Hermes.",
       "descriptionFinal": "On 21 December 2012, Desmond's activation of the Grand Temple released Juno's stored consciousness into the global network. Juno later sought a physical body through the Phoenix Project; Aletheia remained within the Staff of Hermes.",
@@ -2114,14 +2152,18 @@
       "status": "qualified",
       "sources": [
         {
-          "url": "https://assassinscreed.fandom.com/wiki/Olivier_Garneau",
+          "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/Olivier_Garneau",
           "title": "Olivier Garneau | Assassin's Creed Wiki",
-          "supports": "Origins places Garneau's death on 30 May 2014, while the Watch Dogs mission differs and is described by franchise staff as a non-canonical Easter egg."
+          "supports": "The death recorded in the Origins file."
+        },
+        {
+          "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/Chicago_fixer",
+          "title": "Chicago fixer | Assassin's Creed Wiki",
+          "supports": "The allusion to the Watch Dogs mission and limits on identifying the fixer."
         }
       ],
       "findings": [
-        "2017 is wrong for the Origins file; it dates Garneau's death to 30 May 2014.",
-        "The Aiden Pearce crossover cannot be presented as proof that Assassin's Creed and Watch Dogs share a single canon."
+        "The Aiden tag identifies the Watch Dogs reference. The date comes from the Origins file and does not establish the fixer’s identity."
       ],
       "changes": {
         "Year": "2014",
@@ -2129,14 +2171,14 @@
         "Start": "2014-05-30",
         "End": "2014-05-30",
         "Category": "Crossover references",
-        "Character": "Olivier Garneau",
+        "Character": "Olivier Garneau; Aiden Pearce",
         "Location": "Chicago, Illinois, United States",
-        "Source": "https://assassinscreed.fandom.com/wiki/Olivier_Garneau",
-        "Title": "Origins records Olivier Garneau's death",
-        "Description": "A file in Assassin's Creed Origins records Abstergo Entertainment executive Olivier Garneau's death in Chicago on 30 May 2014. Its image echoes a Watch Dogs mission involving Aiden Pearce, but Ubisoft staff have described that crossover as a non-canonical Easter egg."
+        "Source": "https://assassinscreedwiki.accesstheanimus.com/wiki/Olivier_Garneau | https://assassinscreedwiki.accesstheanimus.com/wiki/Chicago_fixer",
+        "Title": "Olivier Garneau’s death in Origins echoes Aiden Pearce’s Watch Dogs mission",
+        "Description": "In the Watch Dogs mission Requiescat in Pace, Aiden Pearce tracks Abstergo executive Olivier Garneau through Chicago. A file in Assassin's Creed Origins echoes the mission. It dates Garneau's death to 30 May 2014 but doesn't confirm who the fixer was."
       },
       "descriptionDraft": "A file in Assassin's Creed Origins records Abstergo Entertainment executive Olivier Garneau's death in Chicago on 30 May 2014. Its image echoes a Watch Dogs mission involving Aiden Pearce, but Ubisoft staff have described that crossover as a non-canonical Easter egg.",
-      "descriptionFinal": "A file in Assassin's Creed Origins records Abstergo Entertainment executive Olivier Garneau's death in Chicago on 30 May 2014. Its image echoes a Watch Dogs mission involving Aiden Pearce, but Ubisoft staff have described that crossover as a non-canonical Easter egg.",
+      "descriptionFinal": "In the Watch Dogs mission Requiescat in Pace, Aiden Pearce tracks Abstergo executive Olivier Garneau through Chicago. A file in Assassin's Creed Origins echoes the mission. It dates Garneau's death to 30 May 2014 but doesn't confirm who the fixer was.",
       "confidence": "high",
       "remainingUncertainty": "The cause of Garneau's death in the AC continuity is deliberately not resolved by treating the Watch Dogs mission as canon.",
       "original": {
@@ -2162,30 +2204,30 @@
       "status": "corrected",
       "sources": [
         {
-          "url": "https://assassinscreed.fandom.com/wiki/Aletheia",
-          "title": "Aletheia | Assassin's Creed Wiki",
-          "supports": "Kassandra passed the Staff to Layla in 2018 and Aletheia's simulations followed."
+          "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/Staff_of_Hermes_Trismegistus",
+          "title": "Staff of Hermes Trismegistus | Assassin's Creed Wiki",
+          "supports": "The 2018 transfer, death and ensuing use by Layla."
         },
         {
-          "url": "https://assassinscreed.fandom.com/wiki/Great_Seal_to_Atlantis",
+          "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/Great_Seal_to_Atlantis",
           "title": "Great Seal to Atlantis | Assassin's Creed Wiki",
-          "supports": "Layla killed Victoria and injured Otso Berg with the Staff."
+          "supports": "Aletheia’s simulations and the later confrontation."
         }
       ],
       "findings": [
-        "Kassandra gives Layla the Staff in 2018; Layla is not made immortal in this scene.",
-        "Victoria's death is accidental during Layla's Staff-induced instability, and Otso Berg is incapacitated but not killed."
+        "Both participants belong in the Staff handover. Kassandra died when the Staff ceased to sustain her."
       ],
       "changes": {
         "Start": "",
         "End": "",
         "Location": "Atlantis",
-        "Source": "https://assassinscreed.fandom.com/wiki/Aletheia | https://assassinscreed.fandom.com/wiki/Great_Seal_to_Atlantis",
+        "Source": "https://assassinscreedwiki.accesstheanimus.com/wiki/Staff_of_Hermes_Trismegistus | https://assassinscreedwiki.accesstheanimus.com/wiki/Great_Seal_to_Atlantis",
         "Title": "Kassandra passes the Staff of Hermes to Layla",
-        "Description": "In 2018, Kassandra gave the Staff of Hermes Trismegistus to Layla Hassan, the Heir of Memories. Layla then completed Aletheia's simulations; during the ensuing confrontation, she accidentally killed Victoria Bibeau and incapacitated Otso Berg with the Staff."
+        "Description": "Kassandra gave the Staff of Hermes Trismegistus to Layla Hassan, the Heir of Memories. Without the Staff to sustain her, Kassandra rapidly aged and died. After completing Aletheia's simulations, Layla accidentally killed Victoria Bibeau and incapacitated Otso Berg with the Staff.",
+        "Character": "Kassandra; Layla Hassan"
       },
       "descriptionDraft": "In 2018, Kassandra gave the Staff of Hermes Trismegistus to Layla Hassan, the Heir of Memories. Layla then completed Aletheia's simulations; during the ensuing confrontation, she accidentally killed Victoria Bibeau and incapacitated Otso Berg with the Staff.",
-      "descriptionFinal": "In 2018, Kassandra gave the Staff of Hermes Trismegistus to Layla Hassan, the Heir of Memories. Layla then completed Aletheia's simulations; during the ensuing confrontation, she accidentally killed Victoria Bibeau and incapacitated Otso Berg with the Staff.",
+      "descriptionFinal": "Kassandra gave the Staff of Hermes Trismegistus to Layla Hassan, the Heir of Memories. Without the Staff to sustain her, Kassandra rapidly aged and died. After completing Aletheia's simulations, Layla accidentally killed Victoria Bibeau and incapacitated Otso Berg with the Staff.",
       "confidence": "high",
       "remainingUncertainty": "No exact date within 2018 was established.",
       "original": {
@@ -2204,7 +2246,10 @@
         "Image": "",
         "Description": "Layla and her Assassin cell found the entrance to Atlantis, where Kassandra was still alive thanks to the Staff. Kassandra handed it over to Layla, believing her to be the Heir of Memories, and told her to destroy it. Inside, Layla kept reliving Kassandra's memories from the throne room with Victoria, until Templars under Juhani Otso Berg ambushed them. Layla killed everyone except one, then murdered Victoria when she tried to stop the bloodshed. Layla then beat Otso, leaving him paralysed and herself immortal."
       },
-      "integrationNotes": []
+      "integrationNotes": [
+        "December 2026 review · R06"
+      ],
+      "proposal": "R06"
     },
     {
       "record": 49,
@@ -2355,27 +2400,34 @@
       "sources": [
         {
           "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/Eivor",
-          "title": "Access the Animus: Eivor",
-          "supports": "The Raven Clan left Norway in late 872 and reached England in January 873."
+          "title": "Eivor | Assassin's Creed Wiki",
+          "supports": "Departure and the 873 settlement in Mercia."
         },
         {
-          "url": "https://assassinscreed.fandom.com/wiki/Timeline",
-          "title": "Assassin's Creed Wiki: Timeline",
-          "supports": "The departure is placed in December 872."
+          "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/British_Assassins",
+          "title": "British Assassins | Assassin's Creed Wiki",
+          "supports": "Basim and Hytham establish the Ravensthorpe bureau."
+        },
+        {
+          "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/To_Serve_the_Light...",
+          "title": "To Serve the Light... | Assassin's Creed Wiki",
+          "supports": "Eivor helps Hytham set up his bureau in 873."
         }
       ],
       "findings": [
-        "The clan's departure belongs to late 872; arrival and the initial settlement in England belong to January 873. The original says Sigurd had been serving Styrbjorn, which is not the relevant canon framing."
+        "Hytham and Basim set up a bureau at the new settlement. The arrival in January and the establishment of the bureau are distinct."
       ],
       "changes": {
         "Start": "",
         "End": "",
         "Location": "Ravensthorpe, Mercia, England",
-        "Source": "https://assassinscreedwiki.accesstheanimus.com/wiki/Eivor | https://assassinscreed.fandom.com/wiki/Timeline",
-        "Description": "After leaving Norway in late 872, Eivor, Sigurd and the Raven Clan reached England in January 873. They established Ravensthorpe in Mercia and built alliances across Anglo-Saxon England."
+        "Source": "https://assassinscreedwiki.accesstheanimus.com/wiki/Eivor | https://assassinscreedwiki.accesstheanimus.com/wiki/British_Assassins | https://assassinscreedwiki.accesstheanimus.com/wiki/To_Serve_the_Light...",
+        "Description": "Eivor, Sigurd and the Raven Clan left Norway in late 872. They reached England in January 873 and founded Ravensthorpe in Mercia. Basim and Hytham established a Hidden Ones bureau there. Hytham enlisted Eivor's help in hunting the Order of the Ancients.",
+        "Character": "Eivor Varinsdottir; Sigurd Styrbjornsson; Basim Ibn Ishaq; Hytham",
+        "Title": "Eivor settles at Ravensthorpe and the Hidden Ones return to England"
       },
       "descriptionDraft": "After leaving Norway in late 872, Eivor, Sigurd and the Raven Clan reached England in January 873. They established Ravensthorpe in Mercia and built alliances across Anglo-Saxon England.",
-      "descriptionFinal": "After leaving Norway in late 872, Eivor, Sigurd and the Raven Clan reached England in January 873. They established Ravensthorpe in Mercia and built alliances across Anglo-Saxon England.",
+      "descriptionFinal": "Eivor, Sigurd and the Raven Clan left Norway in late 872. They reached England in January 873 and founded Ravensthorpe in Mercia. Basim and Hytham established a Hidden Ones bureau there. Hytham enlisted Eivor's help in hunting the Order of the Ancients.",
       "confidence": "high",
       "remainingUncertainty": "Story arcs after the arrival do not all have precise dates.",
       "original": {
@@ -2554,33 +2606,36 @@
       "status": "qualified",
       "sources": [
         {
-          "url": "https://assassinscreed.fandom.com/wiki/Basim_ibn_Ishaq",
-          "title": "Assassin's Creed Wiki: Basim ibn Ishaq",
-          "supports": "Basim is Loki's incarnation and meets Sigurd in 870."
+          "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/In_Pursuit_of_Truth",
+          "title": "In Pursuit of Truth | Assassin's Creed Wiki",
+          "supports": "Basim's discovery of the prison and acceptance of his past."
         },
         {
-          "url": "https://assassinscreed.fandom.com/wiki/Hidden_Ones_of_Alamut",
-          "title": "Assassin's Creed Wiki: Hidden Ones of Alamut",
-          "supports": "Basim is leading the Constantinople bureau by 870."
+          "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/Timeline#862",
+          "title": "Assassin's Creed Wiki · Timeline (862)",
+          "supports": "Places the Alamut sequence in the 862 campaign."
         }
       ],
       "findings": [
-        "The moment at which Basim fully integrates Loki's memories is not given a firm calendar date. 870 is defensible for the meeting with Sigurd, not as a precise date of 'awakening'. Sigurd is Týr's incarnation, not an Aita-style Sage."
+        "The memory in Mirage shows Basim discovering the prison beneath Alamut. The later encounter with Sigurd is a separate event."
       ],
       "changes": {
         "Approx": "TRUE",
         "Start": "",
         "End": "",
-        "Location": "Constantinople",
-        "Source": "https://assassinscreed.fandom.com/wiki/Basim_ibn_Ishaq | https://assassinscreed.fandom.com/wiki/Hidden_Ones_of_Alamut",
-        "Title": "Basim recognises Loki's memories (by 870)",
-        "Description": "By 870, Basim had recognised himself as Loki's human incarnation and met Sigurd, the human incarnation of Týr. The exact point at which Loki's memories became decisive is not dated, so 870 is an approximate anchor rather than a confirmed awakening date.",
-        "Date Status": "Undated"
+        "Location": "Alamut, Persia",
+        "Source": "https://assassinscreedwiki.accesstheanimus.com/wiki/In_Pursuit_of_Truth | https://assassinscreedwiki.accesstheanimus.com/wiki/Timeline#862",
+        "Title": "Basim recognises Loki's memories beneath Alamut",
+        "Description": "In an Isu chamber beneath Alamut, Basim found the cell where Loki had been imprisoned. Basim recognised the torture from his nightmares. As the memories returned, he accepted that he had once been Loki. He then set out to find the other Isu incarnations.",
+        "Year": "862",
+        "Real Year": "862",
+        "Game": "Assassin's Creed Mirage",
+        "Category": "Isu"
       },
       "descriptionDraft": "By 870, Basim recognised himself as Loki's human incarnation and met Sigurd, Týr's human incarnation. The exact point at which Loki's memories became decisive is not dated.",
-      "descriptionFinal": "By 870, Basim had recognised himself as Loki's human incarnation and met Sigurd, the human incarnation of Týr. The exact point at which Loki's memories became decisive is not dated, so 870 is an approximate anchor rather than a confirmed awakening date.",
+      "descriptionFinal": "In an Isu chamber beneath Alamut, Basim found the cell where Loki had been imprisoned. Basim recognised the torture from his nightmares. As the memories returned, he accepted that he had once been Loki. He then set out to find the other Isu incarnations.",
       "confidence": "medium",
-      "remainingUncertainty": "The original game does not assign a single date to Basim's psychological transition.",
+      "remainingUncertainty": "The year is approximate. The story does not establish a precise moment for the integration of Loki’s memories.",
       "original": {
         "Year": "870",
         "Approx": "FALSE",
@@ -2597,7 +2652,10 @@
         "Image": "",
         "Description": "After becoming a Master Assassin, Basim started remembering. Loki's suppressed memories surfaced, driving him to uncover his true identity. He travelled to Norway to reveal his Isu identity to Sigurd Styrbjornsson, the Sage of Tyr, hoping for an ally. Sigurd rejected it. Basim manipulated him into searching for the Saga Stone, a vault key. His goal: access Yggdrasil and restore Loki fully. As memories merged, his loyalties shifted away from the Hidden Ones."
       },
-      "integrationNotes": []
+      "integrationNotes": [
+        "December 2026 review · R03"
+      ],
+      "proposal": "R03"
     },
     {
       "record": 57,
@@ -2615,7 +2673,8 @@
         }
       ],
       "findings": [
-        "The event is supported, but available secondary chronology is not wholly consistent about 877 versus 878. The terminology 'Sage of Loki' is inaccurate: Basim is a one-time Isu incarnation, unlike the recurring Aita Sages."
+        "The event is supported, but available secondary chronology is not wholly consistent about 877 versus 878. The terminology 'Sage of Loki' is inaccurate: Basim is a one-time Isu incarnation, unlike the recurring Aita Sages.",
+        "Include the participants already described in the memory in character filters."
       ],
       "changes": {
         "Approx": "TRUE",
@@ -2624,7 +2683,8 @@
         "Location": "Yggdrasil chamber, Hordafylke, Norway",
         "Source": "https://assassinscreed.fandom.com/wiki/Yggdrasil | https://assassinscreed.fandom.com/wiki/Hytham",
         "Title": "Basim attacks Eivor at Yggdrasil and is trapped (c. 877)",
-        "Description": "Around 877, Basim attacked Eivor after recognising her as Odin's human incarnation. Eivor and Sigurd defeated him and connected his body to Yggdrasil, leaving his consciousness trapped in the Grey until 2020. Basim and Eivor are Isu incarnations, not Aita-style Sages."
+        "Description": "Around 877, Basim attacked Eivor after recognising her as Odin's human incarnation. Eivor and Sigurd defeated him and connected his body to Yggdrasil, leaving his consciousness trapped in the Grey until 2020. Basim and Eivor are Isu incarnations, not Aita-style Sages.",
+        "Character": "Basim Ibn Ishaq; Eivor Varinsdottir; Sigurd Styrbjornsson"
       },
       "descriptionDraft": "Around 877, Basim attacked Eivor after recognising her as Odin's human incarnation. Eivor and Sigurd defeated him and connected him to Yggdrasil, trapping his consciousness until 2020.",
       "descriptionFinal": "Around 877, Basim attacked Eivor after recognising her as Odin's human incarnation. Eivor and Sigurd defeated him and connected his body to Yggdrasil, leaving his consciousness trapped in the Grey until 2020. Basim and Eivor are Isu incarnations, not Aita-style Sages.",
@@ -2664,14 +2724,16 @@
         }
       ],
       "findings": [
-        "Basim returns in his own preserved body. The original's 'spare reincarnation of Eivor's body' is incorrect."
+        "Basim returns in his own preserved body. The original's 'spare reincarnation of Eivor's body' is incorrect.",
+        "Include the participants already described in the memory in character filters."
       ],
       "changes": {
         "Start": "",
         "End": "",
         "Location": "Yggdrasil chamber, Hordafylke, Norway",
         "Source": "https://assassinscreed.fandom.com/wiki/Yggdrasil | https://assassinscreed.fandom.com/wiki/Staff_of_Hermes_Trismegistus",
-        "Description": "In August 2020, Layla entered Yggdrasil's digital network and found Basim's consciousness in the Grey. After Layla remained there, Basim recovered the Staff of Hermes, which restored his own body and allowed him to leave the chamber."
+        "Description": "In August 2020, Layla entered Yggdrasil's digital network and found Basim's consciousness in the Grey. After Layla remained there, Basim recovered the Staff of Hermes, which restored his own body and allowed him to leave the chamber.",
+        "Character": "Basim Ibn Ishaq; Layla Hassan"
       },
       "descriptionDraft": "In August 2020, Layla entered Yggdrasil's digital network and found Basim in the Grey. Basim recovered the Staff of Hermes, which restored his own body and let him leave the chamber.",
       "descriptionFinal": "In August 2020, Layla entered Yggdrasil's digital network and found Basim's consciousness in the Grey. After Layla remained there, Basim recovered the Staff of Hermes, which restored his own body and allowed him to leave the chamber.",
@@ -2749,7 +2811,8 @@
         }
       ],
       "findings": [
-        "The meeting is supported. It is safer to say Hytham seeks the Hidden Ones after his mother's death than to assert a specific assassin-vengeance sequence without a primary transcript."
+        "The meeting is supported. It is safer to say Hytham seeks the Hidden Ones after his mother's death than to assert a specific assassin-vengeance sequence without a primary transcript.",
+        "Include the participants already described in the memory in character filters."
       ],
       "changes": {
         "Approx": "TRUE",
@@ -2758,7 +2821,8 @@
         "Location": "Karkh, Baghdad",
         "Source": "https://assassinscreed.fandom.com/wiki/Hytham",
         "Description": "In Baghdad, Basim met the young Hytham atop the Al-Mi'dhana Al-'Ateeqa minaret. Hytham wanted to join the Hidden Ones after losing his mother; Basim demonstrated a Leap of Faith and told him to seek him out when he was older.",
-        "Date Status": "Undated"
+        "Date Status": "Undated",
+        "Character": "Hytham; Basim Ibn Ishaq"
       },
       "descriptionDraft": "In Baghdad, Basim met young Hytham atop the Al-Mi'dhana Al-'Ateeqa minaret. Hytham wanted to join the Hidden Ones after losing his mother, and Basim showed him a Leap of Faith.",
       "descriptionFinal": "In Baghdad, Basim met the young Hytham atop the Al-Mi'dhana Al-'Ateeqa minaret. Hytham wanted to join the Hidden Ones after losing his mother; Basim demonstrated a Leap of Faith and told him to seek him out when he was older.",
@@ -2798,7 +2862,8 @@
         }
       ],
       "findings": [
-        "The original's 'nearly a decade after 861' is too vague and places the apprenticeship too late. Hytham is already a Hidden One by 867; the exact point at which he becomes Basim's apprentice is not precisely dated."
+        "The original's 'nearly a decade after 861' is too vague and places the apprenticeship too late. Hytham is already a Hidden One by 867; the exact point at which he becomes Basim's apprentice is not precisely dated.",
+        "Include the participants already described in the memory in character filters."
       ],
       "changes": {
         "Year": "867",
@@ -2809,7 +2874,8 @@
         "Source": "https://assassinscreed.fandom.com/wiki/Hytham | https://assassinscreedwiki.accesstheanimus.com/wiki/British_Brotherhood_of_Assassins",
         "Title": "Hytham serves as Basim's apprentice (by 867)",
         "Description": "By 867, Hytham had joined the Hidden Ones and was travelling with Basim in Constantinople. He served as Basim's apprentice while also following Mentor Rayhan's instruction to observe Basim. Basim and Hytham later travelled with Sigurd to Norway in 872.",
-        "Date Status": "Undated"
+        "Date Status": "Undated",
+        "Character": "Hytham; Basim Ibn Ishaq"
       },
       "descriptionDraft": "By 867, Hytham had joined the Hidden Ones and was travelling with Basim in Constantinople. He served as Basim's apprentice and was also instructed by Rayhan to observe him.",
       "descriptionFinal": "By 867, Hytham had joined the Hidden Ones and was travelling with Basim in Constantinople. He served as Basim's apprentice while also following Mentor Rayhan's instruction to observe Basim. Basim and Hytham later travelled with Sigurd to Norway in 872.",
@@ -3088,30 +3154,30 @@
       "status": "corrected",
       "sources": [
         {
-          "url": "https://assassinscreed.fandom.com/wiki/Staff_of_Hermes_Trismegistus",
-          "title": "Assassin's Creed Wiki: Staff of Hermes Trismegistus",
-          "supports": "Layla drops the Staff on reaching the Grey and Basim recovers it."
+          "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/Staff_of_Hermes_Trismegistus",
+          "title": "Staff of Hermes Trismegistus | Assassin's Creed Wiki",
+          "supports": "Layla loses the Staff as she enters the Grey and Basim uses it to restore his body."
         },
         {
-          "url": "https://assassinscreed.fandom.com/wiki/Yggdrasil",
-          "title": "Assassin's Creed Wiki: Yggdrasil",
-          "supports": "Basim's body is rejuvenated and leaves after Layla remains in the machine."
+          "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/Reborn_Isu",
+          "title": "Reborn Isu | Assassin's Creed Wiki",
+          "supports": "The plan to reunite Loki and Aletheia and its outcome in 2020."
         }
       ],
       "findings": [
-        "The Staff does pass to Basim in 2020, but it is not a conventional handover. The original says Layla entered to prevent a solar flare; the immediate crisis was global anomalies linked to the 2012 aurora device."
+        "The reunion fulfils the survival plan. Aletheia remains inside the Staff while Basim regains his body."
       ],
       "changes": {
         "Start": "",
         "End": "",
-        "Character": "Layla Hassan; Basim Ibn Ishaq",
+        "Character": "Layla Hassan; Basim Ibn Ishaq; Aletheia",
         "Location": "Yggdrasil chamber, Hordafylke, Norway",
-        "Source": "https://assassinscreed.fandom.com/wiki/Staff_of_Hermes_Trismegistus | https://assassinscreed.fandom.com/wiki/Yggdrasil",
-        "Title": "Basim takes the Staff of Hermes after Layla enters the Grey",
-        "Description": "In 2020, Layla dropped the Staff of Hermes Trismegistus when Yggdrasil connected her to the Grey. She later chose to remain with the Reader. Basim recovered the Staff, which restored his preserved body and allowed him to leave the irradiated chamber."
+        "Source": "https://assassinscreedwiki.accesstheanimus.com/wiki/Staff_of_Hermes_Trismegistus | https://assassinscreedwiki.accesstheanimus.com/wiki/Reborn_Isu",
+        "Title": "Basim takes the Staff of Hermes and reunites with Aletheia",
+        "Description": "Layla dropped the Staff of Hermes Trismegistus when Yggdrasil connected her to the Grey. Basim, Loki's human incarnation, took the Staff and regained his strength. The Staff still held Aletheia's consciousness. She and Loki had planned this reunion before the Great Catastrophe."
       },
       "descriptionDraft": "In 2020, Layla dropped the Staff of Hermes Trismegistus when Yggdrasil connected her to the Grey. She later chose to remain with the Reader. Basim recovered the Staff, which restored his preserved body and allowed him to leave the irradiated chamber.",
-      "descriptionFinal": "In 2020, Layla dropped the Staff of Hermes Trismegistus when Yggdrasil connected her to the Grey. She later chose to remain with the Reader. Basim recovered the Staff, which restored his preserved body and allowed him to leave the irradiated chamber.",
+      "descriptionFinal": "Layla dropped the Staff of Hermes Trismegistus when Yggdrasil connected her to the Grey. Basim, Loki's human incarnation, took the Staff and regained his strength. The Staff still held Aletheia's consciousness. She and Loki had planned this reunion before the Great Catastrophe.",
       "confidence": "high",
       "remainingUncertainty": "The handover is accidental in the immediate scene, while Basim had previously engineered the route to his escape.",
       "original": {
@@ -3131,8 +3197,10 @@
         "Description": "Layla used the Staff to enter Yggdrasil and prevent the solar flare. Inside, she met Basim, trapped there since 877. He manipulated her into sacrificing her life. As her body died, she dropped the Staff, which landed on Basim's remains. He absorbed its power, healed his body, and freed himself. Restored and wielding the Staff, Basim emerged into the modern world to resume his centuries-old quest."
       },
       "integrationNotes": [
-        "Corrected the sequence: Layla drops the Staff before deciding to remain in the Grey."
-      ]
+        "Corrected the sequence: Layla drops the Staff before deciding to remain in the Grey.",
+        "December 2026 review · R07"
+      ],
+      "proposal": "R07"
     },
     {
       "record": 68,
@@ -3639,26 +3707,28 @@
       "status": "corrected",
       "sources": [
         {
-          "url": "https://assassinscreed.fandom.com/wiki/Alta%C3%AFr_Ibn-La%27Ahad",
-          "title": "Altaïr Ibn-La'Ahad | Assassin's Creed Wiki",
-          "supports": "Altaïr's 12 August 1257 death."
+          "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/Levantine_Brotherhood_of_Assassins",
+          "title": "Levantine Brotherhood of Assassins | Assassin's Creed Wiki",
+          "supports": "Altaïr’s reasons for dispersing the Assassins and Niccolò Polo's account in 1257."
         }
       ],
       "findings": [
-        "This is a duplicate coverage record for record 31. It remains as requested, using the same source and exact date."
+        "The November version repeated record 31. This entry covers Altaïr’s decision to disperse the Brotherhood, described in the original row."
       ],
       "changes": {
-        "Start": "1257-08-12",
-        "End": "1257-08-12",
+        "Start": "",
+        "End": "",
         "Game": "Assassin's Creed Revelations",
         "Location": "Masyaf, Assassin state",
-        "Source": "https://assassinscreed.fandom.com/wiki/Alta%C3%AFr_Ibn-La%27Ahad",
-        "Description": "Duplicate coverage: Altaïr died in the Masyaf library vault on 12 August 1257, aged 92, after securing the Apple and recording a final memory seal."
+        "Source": "https://assassinscreedwiki.accesstheanimus.com/wiki/Levantine_Brotherhood_of_Assassins",
+        "Description": "By 1257, Altaïr had begun sending the Assassins away from Masyaf. Their fortress made them an obvious target. He wanted them to live among the people they protected and carry on their work in secret.",
+        "Title": "Altaïr disperses the Brotherhood from Masyaf",
+        "Category": "Organisations"
       },
       "descriptionDraft": "Duplicate coverage: Altaïr died in the Masyaf library vault on 12 August 1257, aged 92, after securing the Apple and recording a final memory seal.",
-      "descriptionFinal": "Duplicate coverage: Altaïr died in the Masyaf library vault on 12 August 1257, aged 92, after securing the Apple and recording a final memory seal.",
+      "descriptionFinal": "By 1257, Altaïr had begun sending the Assassins away from Masyaf. Their fortress made them an obvious target. He wanted them to live among the people they protected and carry on their work in secret.",
       "confidence": "high",
-      "remainingUncertainty": "Intentional duplicate retained under the no-removal requirement.",
+      "remainingUncertainty": "1257 marks the dispersal by the time of the siege. There is no single documented day for the move.",
       "original": {
         "Year": "1257",
         "Approx": "FALSE",
@@ -3676,8 +3746,9 @@
         "Description": "Altaïr built a vast library under Masyaf to store Apple-derived knowledge, then started dispersing the Order worldwide. At 92, he returned to the castle, confirmed evacuation, met his son Darim outside, and revealed the library was actually a vault. He hid the Apple behind a wall, sat in the centre, imprinted his final memory seal, and died peacefully. His sacrifice kept the Apple safe until Desmond found it."
       },
       "integrationNotes": [
-        "The death is depicted in Revelations. Duplicate coverage is retained."
-      ]
+        "December 2026 review · R04"
+      ],
+      "proposal": "R04"
     },
     {
       "record": 79,
@@ -3764,25 +3835,31 @@
       "status": "corrected",
       "sources": [
         {
-          "url": "https://assassinscreed.fandom.com/wiki/Sword_of_Eden",
-          "title": "Sword of Eden | Assassin's Creed Wiki",
-          "supports": "The September 1794 Temple confrontation, Germain's Sword and Élise's death."
+          "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/The_Temple",
+          "title": "The Temple | Assassin's Creed Wiki",
+          "supports": "The game memory dates the confrontation and the deaths of Élise and Germain to 28 July."
+        },
+        {
+          "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/A_Crown_of_Thorns",
+          "title": "A Crown of Thorns | Assassin's Creed Wiki",
+          "supports": "Arno sends the Apple to Cairo after the finale, on 7 August 1794."
         }
       ],
       "findings": [
-        "The canonical account dates the final confrontation to 12 September 1794; the existing 1 January placeholder is wrong."
+        "The Unity memory dates the confrontation to 28 July 1794. The 12 September date in the previous review would put it after the events of Dead Kings on 7 August."
       ],
       "changes": {
-        "Start": "1794-09-12",
-        "End": "1794-09-12",
+        "Start": "1794-07-28",
+        "End": "1794-07-28",
         "Character": "Arno Victor Dorian; François-Thomas Germain; Élise de la Serre",
         "Location": "Temple of the Ancients, Paris, French First Republic",
-        "Description": "On 12 September 1794, Arno and Élise confronted the Sage François-Thomas Germain at the Temple of the Ancients. An energy discharge from the Sword of Eden killed Élise; Arno then killed Germain."
+        "Description": "On 28 July 1794, Arno and Élise confronted François-Thomas Germain, a Sage of Aita, at the Temple in Paris. A discharge from Jacques de Molay's Sword of Eden killed Élise. Arno then killed Germain.",
+        "Source": "https://assassinscreedwiki.accesstheanimus.com/wiki/The_Temple | https://assassinscreedwiki.accesstheanimus.com/wiki/A_Crown_of_Thorns"
       },
       "descriptionDraft": "On 12 September 1794, Arno and Élise confronted the Sage François-Thomas Germain at the Temple of the Ancients. An energy discharge from the Sword of Eden killed Élise; Arno then killed Germain.",
-      "descriptionFinal": "On 12 September 1794, Arno and Élise confronted the Sage François-Thomas Germain at the Temple of the Ancients. An energy discharge from the Sword of Eden killed Élise; Arno then killed Germain.",
+      "descriptionFinal": "On 28 July 1794, Arno and Élise confronted François-Thomas Germain, a Sage of Aita, at the Temple in Paris. A discharge from Jacques de Molay's Sword of Eden killed Élise. Arno then killed Germain.",
       "confidence": "high",
-      "remainingUncertainty": "None material.",
+      "remainingUncertainty": "The dates here follow the two game memories.",
       "original": {
         "Year": "1794",
         "Approx": "FALSE",
@@ -3853,13 +3930,15 @@
         }
       ],
       "findings": [
-        "The original September description conflicts with its January-to-September date range; the record is narrowed to the abduction."
+        "The original September description conflicts with its January-to-September date range; the record is narrowed to the abduction.",
+        "Include the participants already described in the memory in character filters."
       ],
       "changes": {
         "Start": "2012-09-01",
         "Location": "New York City, New York, United States",
         "Source": "https://assassinscreed.fandom.com/wiki/Timeline",
-        "Description": "On 1 September 2012, Abstergo agents led by Daniel Cross abducted Desmond in New York City and took him to the Abstergo Campus in Rome. Abstergo used him as Subject 17 to retrieve the locations of Pieces of Eden through Altaïr's memories."
+        "Description": "On 1 September 2012, Abstergo agents led by Daniel Cross abducted Desmond in New York City and took him to the Abstergo Campus in Rome. Abstergo used him as Subject 17 to retrieve the locations of Pieces of Eden through Altaïr's memories.",
+        "Character": "Desmond Miles; Daniel Cross"
       },
       "descriptionDraft": "On 1 September 2012, Abstergo agents led by Daniel Cross abducted Desmond in New York City and took him to the Abstergo Campus in Rome. Abstergo used him as Subject 17 to retrieve the locations of Pieces of Eden through Altaïr's memories.",
       "descriptionFinal": "On 1 September 2012, Abstergo agents led by Daniel Cross abducted Desmond in New York City and took him to the Abstergo Campus in Rome. Abstergo used him as Subject 17 to retrieve the locations of Pieces of Eden through Altaïr's memories.",
@@ -3991,7 +4070,8 @@
       ],
       "findings": [
         "Desmond did not escape in December, and the initial cell base was in Italy, not under the Grand Temple.",
-        "William joined the group later at the Grand Temple."
+        "William joined the group later at the Grand Temple.",
+        "Include the participants already described in the memory in character filters."
       ],
       "changes": {
         "Start": "2012-09-08",
@@ -4000,7 +4080,8 @@
         "Location": "Rome, Italy",
         "Source": "https://assassinscreed.fandom.com/wiki/Timeline | https://assassinscreed.fandom.com/wiki/Miles_family",
         "Title": "Desmond escapes Abstergo and joins an Assassin cell",
-        "Description": "On 8 September 2012, Desmond escaped the Abstergo Campus in Rome with Lucy Stillman. The following day they joined Shaun Hastings and Rebecca Crane at an Assassin safehouse, where Desmond began reliving Ezio's memories."
+        "Description": "On 8 September 2012, Desmond escaped the Abstergo Campus in Rome with Lucy Stillman. The following day they joined Shaun Hastings and Rebecca Crane at an Assassin safehouse, where Desmond began reliving Ezio's memories.",
+        "Character": "Desmond Miles; Lucy Stillman; Shaun Hastings; Rebecca Crane"
       },
       "descriptionDraft": "On 8 September 2012, Desmond escaped the Abstergo Campus in Rome with Lucy Stillman. The following day they joined Shaun Hastings and Rebecca Crane at an Assassin safehouse, where Desmond began reliving Ezio's memories.",
       "descriptionFinal": "On 8 September 2012, Desmond escaped the Abstergo Campus in Rome with Lucy Stillman. The following day they joined Shaun Hastings and Rebecca Crane at an Assassin safehouse, where Desmond began reliving Ezio's memories.",
@@ -4035,12 +4116,15 @@
         }
       ],
       "findings": [
-        "The old description omitted the decisive outcome. The Temple was activated on 21 December, while Juno's earlier appearances are a separate sequence."
+        "The old description omitted the decisive outcome. The Temple was activated on 21 December, while Juno's earlier appearances are a separate sequence.",
+        "Include Juno and align the Grand Temple location with the same event in record 44."
       ],
       "changes": {
         "Start": "2012-12-21",
         "Source": "https://assassinscreed.fandom.com/wiki/Second_Disaster",
-        "Description": "On 21 December 2012, Desmond activated the Grand Temple's protective device. It shielded Earth from the Second Disaster, killed Desmond and released Juno's consciousness from the Temple."
+        "Description": "On 21 December 2012, Desmond activated the Grand Temple's protective device. It shielded Earth from the Second Disaster, killed Desmond and released Juno's consciousness from the Temple.",
+        "Character": "Desmond Miles; Juno",
+        "Location": "Grand Temple, Turin, New York, United States"
       },
       "descriptionDraft": "On 21 December 2012, Desmond activated the Grand Temple's protective device. It shielded Earth from the Second Disaster, killed Desmond and released Juno's consciousness from the Temple.",
       "descriptionFinal": "On 21 December 2012, Desmond activated the Grand Temple's protective device. It shielded Earth from the Second Disaster, killed Desmond and released Juno's consciousness from the Temple.",
@@ -5129,20 +5213,25 @@
       "status": "corrected",
       "sources": [
         {
-          "url": "https://assassinscreed.fandom.com/wiki/Layla_Hassan",
-          "title": "Layla Hassan | Assassin's Creed Wiki",
-          "supports": "On 16 August 2020 Layla entered the Grey, helped slow Yggdrasil, freed Basim, then chose to remain with the Reader because disconnection would be fatal."
+          "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/Modern_times",
+          "title": "Modern times | Assassin's Creed Wiki",
+          "supports": "The 2012 device, the magnetic disturbance and the events of August 2020."
+        },
+        {
+          "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/21st_century_conversations",
+          "title": "21st century conversations | Assassin's Creed Wiki",
+          "supports": "The Reader, the work on possible futures and Layla’s choice to stay."
         }
       ],
       "findings": [
-        "The date and decision are supported. The record should distinguish Layla's physical death risk from the continuing digital consciousness presented by the story."
+        "The device activated in 2012 kept strengthening Earth’s magnetic field. Layla remained in the Grey after addressing that crisis."
       ],
       "changes": {
-        "Source": "https://assassinscreed.fandom.com/wiki/Layla_Hassan",
-        "Description": "On 16 August 2020, Layla entered the Grey through Yggdrasil and met the Reader. After helping to stop the magnetic-field crisis and inadvertently freeing Basim, she chose to stay with the Reader. Her unprotected body in the irradiated chamber could no longer sustain her return."
+        "Source": "https://assassinscreedwiki.accesstheanimus.com/wiki/Modern_times | https://assassinscreedwiki.accesstheanimus.com/wiki/21st_century_conversations",
+        "Description": "The device Desmond activated in 2012 kept strengthening Earth's magnetic field. On 16 August 2020, Layla and Basim slowed Yggdrasil to stop the resulting disturbances. Layla chose to stay in the Grey with the Reader to explore ways to avert future disasters. Without the Staff, her body succumbed to radiation in the chamber."
       },
       "descriptionDraft": "On 16 August 2020, Layla entered the Grey through Yggdrasil and met the Reader. After helping to stop the magnetic-field crisis and inadvertently freeing Basim, she chose to stay with the Reader. Her unprotected body in the irradiated chamber could no longer sustain her return.",
-      "descriptionFinal": "On 16 August 2020, Layla entered the Grey through Yggdrasil and met the Reader. After helping to stop the magnetic-field crisis and inadvertently freeing Basim, she chose to stay with the Reader. Her unprotected body in the irradiated chamber could no longer sustain her return.",
+      "descriptionFinal": "The device Desmond activated in 2012 kept strengthening Earth's magnetic field. On 16 August 2020, Layla and Basim slowed Yggdrasil to stop the resulting disturbances. Layla chose to stay in the Grey with the Reader to explore ways to avert future disasters. Without the Staff, her body succumbed to radiation in the chamber.",
       "confidence": "high",
       "remainingUncertainty": "The story's ontology for the Grey is fictional and contested; the description avoids declaring a physical survivor or a conventional afterlife.",
       "original": {
@@ -5162,8 +5251,10 @@
         "Description": "On 16 August 2020, Layla enters the Yggdrasil simulation and meets the Reader in the Grey. After helping stop the current catastrophe, she decides to stay with him and explore alternative futures. Her body dies in the chamber. Her consciousness keeps going."
       },
       "integrationNotes": [
-        "The fatal consequence concerns returning to her unprotected, irradiated physical body, rather than leaving the chamber."
-      ]
+        "The fatal consequence concerns returning to her unprotected, irradiated physical body, rather than leaving the chamber.",
+        "December 2026 review · R08"
+      ],
+      "proposal": "R08"
     }
   ],
   "additions": [
@@ -5373,7 +5464,7 @@
         "Start": "",
         "End": "",
         "Category": "Characters",
-        "Character": "Shay Patrick Cormac",
+        "Character": "Shay Patrick Cormac; Haytham Kenway",
         "Game": "Assassin's Creed Rogue",
         "Location": "Fort Arsenal, New York",
         "Source": "https://assassinscreed.fandom.com/wiki/Shay_Cormac",
@@ -5389,7 +5480,7 @@
           "supports": "Shay's rescue after Lisbon, work with George Monro, and induction after Monro's death during the Seven Years' War."
         }
       ],
-      "rationale": "Shay's defection is the defining transition in Rogue. The exact induction day is not established in the cited summary.",
+      "rationale": "Shay's defection is the defining transition in Rogue. The exact induction day is not established in the cited summary. Include the participants already described in the memory in character filters.",
       "confidence": "medium — 1757 is inferred from the Fort William Henry sequence, so the row must remain approximate.",
       "descriptionDraft": "After Lisbon and his break with the Colonial Brotherhood, Shay worked with George Monro. Following Monro's death, Haytham inducted Shay into the Colonial Templars.",
       "descriptionFinal": "After Lisbon and his break with the Colonial Brotherhood, Shay worked with George Monro. Following Monro's death, Haytham inducted Shay into the Colonial Templars. The 1757 placement is approximate.",
@@ -5703,6 +5794,1032 @@
       "descriptionFinal": "Abstergo discovered that Elijah, Desmond Miles's son, was an Aita Sage with an unusually high concentration of Isu DNA. That lineage later let him use Aita's memories while resisting Aita's personality.",
       "researchDraft": "Abstergo discovered that Elijah, Desmond Miles's son, was an Aita Sage with an unusually high concentration of Isu DNA. That lineage later let him use Aita's memories while resisting Aita's personality.",
       "publishedRecord": 126
+    },
+    {
+      "proposal": "A01",
+      "row": {
+        "Year": "75000",
+        "Approx": "TRUE",
+        "Era": "BCE",
+        "Real Year": "-75000",
+        "Start": "",
+        "End": "",
+        "Category": "Isu",
+        "Character": "Minerva; Jupiter; Juno",
+        "Game": "Assassin's Creed III",
+        "Location": "Grand Temple, North America",
+        "Source": "https://assassinscreedwiki.accesstheanimus.com/wiki/Capitoline_Triad | https://assassinscreedwiki.accesstheanimus.com/wiki/2012_coronal_mass_ejection",
+        "Title": "Minerva and Jupiter imprison Juno in the Grand Temple",
+        "Image": "",
+        "Description": "As the Great Catastrophe approached, Minerva discovered that Juno had tampered with the Eye, a device the Isu hoped would save the world. Minerva and Jupiter sealed Juno's consciousness inside the Grand Temple. It remained there until Desmond activated the temple's defences in 2012.",
+        "Date Status": ""
+      },
+      "sources": [
+        {
+          "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/Capitoline_Triad",
+          "title": "Capitoline Triad | Assassin's Creed Wiki",
+          "supports": "Minerva discovers Juno's interference with the Eye."
+        },
+        {
+          "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/2012_coronal_mass_ejection",
+          "title": "2012 coronal mass ejection | Assassin's Creed Wiki",
+          "supports": "The imprisonment by Minerva and Jupiter and the consequences of activating the defences."
+        }
+      ],
+      "rationale": "Explains why saving Earth in 2012 also freed Juno.",
+      "confidence": "medium — placed shortly before the catastrophe, without a separate calendar date.",
+      "descriptionDraft": "As the Great Catastrophe approached, Minerva discovered that Juno had tampered with the Eye, a device the Isu hoped would save the world. Minerva and Jupiter sealed Juno's consciousness inside the Grand Temple. It remained there until Desmond activated the temple's defences in 2012.",
+      "descriptionFinal": "As the Great Catastrophe approached, Minerva discovered that Juno had tampered with the Eye, a device the Isu hoped would save the world. Minerva and Jupiter sealed Juno's consciousness inside the Grand Temple. It remained there until Desmond activated the temple's defences in 2012.",
+      "publishedRecord": 127
+    },
+    {
+      "proposal": "A02",
+      "row": {
+        "Year": "48",
+        "Approx": "FALSE",
+        "Era": "BCE",
+        "Real Year": "-48",
+        "Start": "",
+        "End": "",
+        "Category": "Characters",
+        "Character": "Bayek of Siwa",
+        "Game": "Assassin's Creed Origins",
+        "Location": "Alexandria, Egypt",
+        "Source": "https://assassinscreedwiki.accesstheanimus.com/wiki/End_of_the_Snake | https://www.ubisoft.com/en-gb/game/assassins-creed/news/7zFNw9b0EMjGjcEXQJMV0J/assassins-creed-mirage-the-evolution-of-the-brotherhood",
+        "Title": "Bayek loses his ring finger to Darius' Hidden Blade",
+        "Image": "",
+        "Description": "While assassinating Eudoros in an Alexandrian bathhouse, Bayek accidentally severed his left ring finger with the Hidden Blade Aya had given him. The blade was said to have belonged to Darius. Later Hidden Ones deliberately removed a finger at initiation.",
+        "Date Status": ""
+      },
+      "sources": [
+        {
+          "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/End_of_the_Snake",
+          "title": "End of the Snake | Assassin's Creed Wiki",
+          "supports": "The 48 BCE assassination and injury in the baths."
+        },
+        {
+          "url": "https://www.ubisoft.com/en-gb/game/assassins-creed/news/7zFNw9b0EMjGjcEXQJMV0J/assassins-creed-mirage-the-evolution-of-the-brotherhood",
+          "title": "Ubisoft · The Evolution of the Brotherhood",
+          "supports": "Bayek's accident and the subsequent initiation rite."
+        }
+      ],
+      "rationale": "Connects the blade used against Xerxes to the custom Altaïr later abolished.",
+      "confidence": "high",
+      "descriptionDraft": "While assassinating Eudoros in an Alexandrian bathhouse, Bayek accidentally severed his left ring finger with the Hidden Blade Aya had given him. The blade was said to have belonged to Darius. Later Hidden Ones deliberately removed a finger at initiation.",
+      "descriptionFinal": "While assassinating Eudoros in an Alexandrian bathhouse, Bayek accidentally severed his left ring finger with the Hidden Blade Aya had given him. The blade was said to have belonged to Darius. Later Hidden Ones deliberately removed a finger at initiation.",
+      "publishedRecord": 128
+    },
+    {
+      "proposal": "A03",
+      "row": {
+        "Year": "48",
+        "Approx": "TRUE",
+        "Era": "BCE",
+        "Real Year": "-48",
+        "Start": "",
+        "End": "",
+        "Category": "Crossover references",
+        "Character": "Bayek of Siwa",
+        "Game": "Assassin's Creed Origins",
+        "Location": "Meidum Pyramid, Saqqara Nome, Egypt",
+        "Source": "https://assassinscreedwiki.accesstheanimus.com/wiki/A_Gift_from_the_Gods | https://news.ubisoft.com/en-us/article/5fDaBJxtAdLDCrXIBVPUed/assassins-creed-and-final-fantasy-xv-collaboration-revealed-at-gamescom",
+        "Title": "A Gift from the Gods — Final Fantasy XV crossover",
+        "Image": "",
+        "Description": "A meteorite struck near the Meidum Pyramid. Inside a hidden chamber, Bayek encountered Ardyn Izunia and Bahamut from Final Fantasy XV. He left with the Ultima Blade, the Ziedrich shield and Kweh, a Chocobo-inspired mount. The quest, a collaboration with Square Enix, takes place sometime between 48 and 43 BCE.",
+        "Date Status": "Undated"
+      },
+      "sources": [
+        {
+          "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/A_Gift_from_the_Gods",
+          "title": "A Gift from the Gods | Assassin's Creed Wiki",
+          "supports": "Quest, setting, characters, rewards and broad date window."
+        },
+        {
+          "url": "https://news.ubisoft.com/en-us/article/5fDaBJxtAdLDCrXIBVPUed/assassins-creed-and-final-fantasy-xv-collaboration-revealed-at-gamescom",
+          "title": "Ubisoft · Assassin’s Creed and Final Fantasy XV collaboration",
+          "supports": "The official collaboration between Ubisoft and Square Enix."
+        }
+      ],
+      "rationale": "Records the crossover as a single quest, with no claim of shared continuity or Isu provenance for the rewards.",
+      "confidence": "high for the quest — 48 BCE is only the start of the possible window.",
+      "descriptionDraft": "A meteorite struck near the Meidum Pyramid. Inside a hidden chamber, Bayek encountered Ardyn Izunia and Bahamut from Final Fantasy XV. He left with the Ultima Blade, the Ziedrich shield and Kweh, a Chocobo-inspired mount. This collaboration with Square Enix has no precise date within the 48–43 BCE story period.",
+      "descriptionFinal": "A meteorite struck near the Meidum Pyramid. Inside a hidden chamber, Bayek encountered Ardyn Izunia and Bahamut from Final Fantasy XV. He left with the Ultima Blade, the Ziedrich shield and Kweh, a Chocobo-inspired mount. The quest, a collaboration with Square Enix, takes place sometime between 48 and 43 BCE.",
+      "publishedRecord": 129
+    },
+    {
+      "proposal": "A04",
+      "row": {
+        "Year": "38",
+        "Approx": "FALSE",
+        "Era": "BCE",
+        "Real Year": "-38",
+        "Start": "",
+        "End": "",
+        "Category": "Hidden Ones",
+        "Character": "Bayek of Siwa",
+        "Game": "Assassin's Creed Origins",
+        "Location": "Sinai, Egypt",
+        "Source": "https://assassinscreedwiki.accesstheanimus.com/wiki/The_Greater_Good",
+        "Title": "Bayek establishes the first tenet of the Creed",
+        "Image": "",
+        "Description": "In The Hidden Ones, Bayek learned that Gamilat was provoking attacks on villagers to win support for his rebellion. After confronting him, Bayek set down the first tenet of the Creed. He forbade the Hidden Ones from harming innocents.",
+        "Date Status": ""
+      },
+      "sources": [
+        {
+          "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/The_Greater_Good",
+          "title": "The Greater Good | Assassin's Creed Wiki",
+          "supports": "The Sinai confrontation and Bayek's declaration in 38 BCE."
+        }
+      ],
+      "rationale": "Shows how the founders began to put their principles into words.",
+      "confidence": "high",
+      "descriptionDraft": "In The Hidden Ones, Bayek learned that Gamilat was provoking attacks on villagers to win support for his rebellion. After confronting him, Bayek set down the first tenet of the Creed. He forbade the Hidden Ones from harming innocents.",
+      "descriptionFinal": "In The Hidden Ones, Bayek learned that Gamilat was provoking attacks on villagers to win support for his rebellion. After confronting him, Bayek set down the first tenet of the Creed. He forbade the Hidden Ones from harming innocents.",
+      "publishedRecord": 130
+    },
+    {
+      "proposal": "A05",
+      "row": {
+        "Year": "30",
+        "Approx": "FALSE",
+        "Era": "BCE",
+        "Real Year": "-30",
+        "Start": "",
+        "End": "",
+        "Category": "Hidden Ones",
+        "Character": "Aya",
+        "Game": "Assassin's Creed Valhalla",
+        "Location": "Alexandria, Egypt",
+        "Source": "https://assassinscreedwiki.accesstheanimus.com/wiki/Egyptian_Brotherhood_of_Assassins | https://assassinscreedwiki.accesstheanimus.com/wiki/A_Brief_History_of_the_Hidden_Ones",
+        "Title": "Amunet presides over the final synod of the Hidden Ones",
+        "Image": "",
+        "Description": "At the Alexandria bureau, Aya, now known as Amunet, explained the three tenets of the Creed and instructed the Hidden Ones to work in secrecy. An acolyte recorded the meeting in what became the Magas Codex. Eivor would find its pages in England centuries later.",
+        "Date Status": ""
+      },
+      "sources": [
+        {
+          "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/Egyptian_Brotherhood_of_Assassins",
+          "title": "Egyptian Brotherhood of Assassins | Assassin's Creed Wiki",
+          "supports": "The final synod in Alexandria in 30 BCE."
+        },
+        {
+          "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/A_Brief_History_of_the_Hidden_Ones",
+          "title": "A Brief History of the Hidden Ones | Assassin's Creed Wiki",
+          "supports": "The six pages recovered in Valhalla recount the meeting and identify Amunet."
+        }
+      ],
+      "rationale": "Gives the founding generation and the surviving codex a common point in time.",
+      "confidence": "high",
+      "descriptionDraft": "At the Alexandria bureau, Aya, now known as Amunet, explained the three tenets of the Creed and instructed the Hidden Ones to work in secrecy. An acolyte recorded the meeting in what became the Magas Codex. Eivor would find its pages in England centuries later.",
+      "descriptionFinal": "At the Alexandria bureau, Aya, now known as Amunet, explained the three tenets of the Creed and instructed the Hidden Ones to work in secrecy. An acolyte recorded the meeting in what became the Magas Codex. Eivor would find its pages in England centuries later.",
+      "publishedRecord": 131
+    },
+    {
+      "proposal": "A06",
+      "row": {
+        "Year": "423",
+        "Approx": "TRUE",
+        "Era": "CE",
+        "Real Year": "423",
+        "Start": "",
+        "End": "",
+        "Category": "Hidden Ones",
+        "Character": "",
+        "Game": "Assassin's Creed Valhalla",
+        "Location": "Britannia",
+        "Source": "https://assassinscreedwiki.accesstheanimus.com/wiki/History_of_the_Assassins | https://assassinscreedwiki.accesstheanimus.com/wiki/A_Brief_History_of_the_Hidden_Ones",
+        "Title": "The Hidden Ones withdraw from Roman Britain",
+        "Image": "",
+        "Description": "As Roman authority collapsed in Britain, the Hidden Ones ordered their remaining bureaus to close. Members who wanted to continue their work could regroup in Cologne. Eivor later found the evacuation orders in the abandoned bureaus.",
+        "Date Status": ""
+      },
+      "sources": [
+        {
+          "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/History_of_the_Assassins",
+          "title": "History of the Assassins | Assassin's Creed Wiki",
+          "supports": "The withdrawal followed the death of Honorius in 423."
+        },
+        {
+          "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/A_Brief_History_of_the_Hidden_Ones",
+          "title": "A Brief History of the Hidden Ones | Assassin's Creed Wiki",
+          "supports": "Bureau evacuation orders recovered by Eivor."
+        }
+      ],
+      "rationale": "Explains why Hytham had to re-establish a presence in England.",
+      "confidence": "medium — the year follows the chronology of Honorius’s death. The evacuation letters give no day.",
+      "descriptionDraft": "As Roman authority collapsed in Britain, the Hidden Ones ordered their remaining bureaus to close. Members who wanted to continue their work could regroup in Cologne. Eivor later found the evacuation orders in the abandoned bureaus.",
+      "descriptionFinal": "As Roman authority collapsed in Britain, the Hidden Ones ordered their remaining bureaus to close. Members who wanted to continue their work could regroup in Cologne. Eivor later found the evacuation orders in the abandoned bureaus.",
+      "publishedRecord": 132
+    },
+    {
+      "proposal": "A07",
+      "row": {
+        "Year": "878",
+        "Approx": "FALSE",
+        "Era": "CE",
+        "Real Year": "878",
+        "Start": "",
+        "End": "",
+        "Category": "Order of the Ancients",
+        "Character": "Eivor Varinsdottir; Alfred the Great",
+        "Game": "Assassin's Creed Valhalla",
+        "Location": "Athelnay, Wessex, England",
+        "Source": "https://assassinscreedwiki.accesstheanimus.com/wiki/The_Poor_Fellow-Soldier | https://assassinscreedwiki.accesstheanimus.com/wiki/British_Assassins",
+        "Title": "Alfred lays the foundations of the Templar Order",
+        "Image": "",
+        "Description": "Alfred told Eivor that he had inherited the title of Grand Maegester of the Order of the Ancients. He had secretly helped her destroy the English Order from within. The new order he envisaged would eventually become the Templars.",
+        "Date Status": ""
+      },
+      "sources": [
+        {
+          "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/The_Poor_Fellow-Soldier",
+          "title": "The Poor Fellow-Soldier | Assassin's Creed Wiki",
+          "supports": "Alfred's confession at Athelnay in 878 and his written plans."
+        },
+        {
+          "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/British_Assassins",
+          "title": "British Assassins | Assassin's Creed Wiki",
+          "supports": "The link between the English Order and the later Templars."
+        }
+      ],
+      "rationale": "Separates Alfred's reforms from the public recognition of the Knights Templar in 1129.",
+      "confidence": "high",
+      "descriptionDraft": "Alfred told Eivor that he had inherited the title of Grand Maegester of the Order of the Ancients. He had secretly helped her destroy the English Order from within. The new order he envisaged would eventually become the Templars.",
+      "descriptionFinal": "Alfred told Eivor that he had inherited the title of Grand Maegester of the Order of the Ancients. He had secretly helped her destroy the English Order from within. The new order he envisaged would eventually become the Templars.",
+      "publishedRecord": 133
+    },
+    {
+      "proposal": "A08",
+      "row": {
+        "Year": "887",
+        "Approx": "TRUE",
+        "Era": "CE",
+        "Real Year": "887",
+        "Start": "",
+        "End": "",
+        "Category": "Pieces of Eden",
+        "Character": "Kassandra; Eivor Varinsdottir",
+        "Game": "Assassin's Creed Valhalla",
+        "Location": "Isle of Skye, Scotland",
+        "Source": "https://www.ubisoft.com/en-gb/game/assassins-creed/news/5tcDIpoisH56PPLY7kZlOq/assassins-creed-crossover-stories--available-now | https://assassinscreedwiki.accesstheanimus.com/wiki/History_of_the_Pieces_of_Eden",
+        "Title": "Kassandra and Eivor deactivate the Apple of Eden on Skye",
+        "Image": "",
+        "Description": "In A Fated Encounter, Eivor met Kassandra while investigating nightmares on the Isle of Skye. They traced the nightmares to an Apple of Eden in the Cave of Gold and deactivated it together. Eivor gave the Apple to Kassandra.",
+        "Date Status": ""
+      },
+      "sources": [
+        {
+          "url": "https://www.ubisoft.com/en-gb/game/assassins-creed/news/5tcDIpoisH56PPLY7kZlOq/assassins-creed-crossover-stories--available-now",
+          "title": "Ubisoft · Assassin’s Creed Crossover Stories",
+          "supports": "The protagonists meet on Skye in A Fated Encounter."
+        },
+        {
+          "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/History_of_the_Pieces_of_Eden",
+          "title": "History of the Pieces of Eden | Assassin's Creed Wiki",
+          "supports": "The Skye Apple, its effects and the approximate 887 placement."
+        }
+      ],
+      "rationale": "Places the two protagonists together during Kassandra's search for Pieces of Eden.",
+      "confidence": "medium — Ubisoft confirms the encounter. The year comes from secondary chronology.",
+      "descriptionDraft": "In A Fated Encounter, Eivor crossed paths with Kassandra while investigating nightmares on the Isle of Skye. They traced the disturbance to an Apple of Eden in the Cave of Gold. Together they subdued its power, and Eivor gave the Apple to Kassandra.",
+      "descriptionFinal": "In A Fated Encounter, Eivor met Kassandra while investigating nightmares on the Isle of Skye. They traced the nightmares to an Apple of Eden in the Cave of Gold and deactivated it together. Eivor gave the Apple to Kassandra.",
+      "publishedRecord": 134
+    },
+    {
+      "proposal": "A09",
+      "row": {
+        "Year": "1090",
+        "Approx": "FALSE",
+        "Era": "CE",
+        "Real Year": "1090",
+        "Start": "",
+        "End": "",
+        "Category": "Organisations",
+        "Character": "Hassan-i Sabbāh",
+        "Game": "Assassin's Creed: The Essential Guide",
+        "Location": "Alamut, Persia",
+        "Source": "https://assassinscreedwiki.accesstheanimus.com/wiki/Levantine_Brotherhood_of_Assassins | https://assassinscreedwiki.accesstheanimus.com/wiki/Hidden_Ones_of_Alamut",
+        "Title": "Hassan-i Sabbāh establishes the Assassin state at Alamut",
+        "Image": "",
+        "Description": "Under Hassan-i Sabbāh, the Brotherhood that grew out of the Hidden Ones established a public state with Alamut as its capital. The Assassins now held territory and operated openly in the region.",
+        "Date Status": ""
+      },
+      "sources": [
+        {
+          "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/Levantine_Brotherhood_of_Assassins",
+          "title": "Levantine Brotherhood of Assassins | Assassin's Creed Wiki",
+          "supports": "The 1090 state, its capital and the account attributed to The Essential Guide."
+        },
+        {
+          "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/Hidden_Ones_of_Alamut",
+          "title": "Hidden Ones of Alamut | Assassin's Creed Wiki",
+          "supports": "The local transition from the Hidden Ones to the Persian and Levantine Brotherhoods."
+        }
+      ],
+      "rationale": "Marks a regional change in organisation without assigning a worldwide renaming date.",
+      "confidence": "high",
+      "descriptionDraft": "Under Hassan-i Sabbāh, the Brotherhood that grew out of the Hidden Ones established a public state with Alamut as its capital. The Assassins now held territory and operated openly in the region.",
+      "descriptionFinal": "Under Hassan-i Sabbāh, the Brotherhood that grew out of the Hidden Ones established a public state with Alamut as its capital. The Assassins now held territory and operated openly in the region.",
+      "publishedRecord": 135
+    },
+    {
+      "proposal": "A10",
+      "row": {
+        "Year": "1129",
+        "Approx": "FALSE",
+        "Era": "CE",
+        "Real Year": "1129",
+        "Start": "",
+        "End": "",
+        "Category": "Organisations",
+        "Character": "",
+        "Game": "Assassin's Creed Revelations",
+        "Location": "Troyes, France",
+        "Source": "https://assassinscreedwiki.accesstheanimus.com/wiki/Abstergo_Files | https://assassinscreedwiki.accesstheanimus.com/wiki/History_of_the_Templars",
+        "Title": "The Council of Troyes recognises the Knights Templar",
+        "Image": "",
+        "Description": "The Council of Troyes formally recognised the Knights Templar as a Christian military order. Under Grand Master Hugues de Payens, the Templars could operate openly while keeping the older Order's aims secret.",
+        "Date Status": ""
+      },
+      "sources": [
+        {
+          "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/Abstergo_Files",
+          "title": "Abstergo Files | Assassin's Creed Wiki",
+          "supports": "The Revelations multiplayer files identify the council, year and public recognition."
+        },
+        {
+          "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/History_of_the_Templars",
+          "title": "History of the Templars | Assassin's Creed Wiki",
+          "supports": "The public military order and its earlier history."
+        }
+      ],
+      "rationale": "Gives the medieval Templars a public milestone distinct from their predecessors.",
+      "confidence": "high",
+      "descriptionDraft": "The Council of Troyes formally recognised the Knights Templar as a Christian military order. Under Grand Master Hugues de Payens, the Templars could operate openly while keeping the older Order's aims secret.",
+      "descriptionFinal": "The Council of Troyes formally recognised the Knights Templar as a Christian military order. Under Grand Master Hugues de Payens, the Templars could operate openly while keeping the older Order's aims secret.",
+      "publishedRecord": 136
+    },
+    {
+      "proposal": "A11",
+      "row": {
+        "Year": "1307",
+        "Approx": "FALSE",
+        "Era": "CE",
+        "Real Year": "1307",
+        "Start": "1307-10-13",
+        "End": "1307-10-13",
+        "Category": "Pieces of Eden",
+        "Character": "Jacques de Molay",
+        "Game": "Assassin's Creed Unity",
+        "Location": "Temple, Paris, France",
+        "Source": "https://assassinscreedwiki.accesstheanimus.com/wiki/The_Tragedy_of_Jacques_de_Molay | https://assassinscreedwiki.accesstheanimus.com/wiki/Sages",
+        "Title": "Jacques de Molay orders the Sword of Eden hidden",
+        "Image": "",
+        "Description": "On 13 October 1307, royal troops closed in on the Temple in Paris. Grand Master Jacques de Molay ordered his adviser to hide the Sword of Eden and the Codex Pater Intellectus. François-Thomas Germain found them centuries later. Like de Molay, Germain was a Sage of Aita.",
+        "Date Status": ""
+      },
+      "sources": [
+        {
+          "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/The_Tragedy_of_Jacques_de_Molay",
+          "title": "The Tragedy of Jacques de Molay | Assassin's Creed Wiki",
+          "supports": "The arrest and concealment of the Sword and Codex on 13 October 1307."
+        },
+        {
+          "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/Sages",
+          "title": "Sages | Assassin's Creed Wiki",
+          "supports": "The two Grand Masters shared memories of Aita."
+        }
+      ],
+      "rationale": "Connects two Sages through the Sword that Arno encountered in 1794.",
+      "confidence": "high",
+      "descriptionDraft": "As royal troops closed in on the Paris Temple on 13 October 1307, Grand Master Jacques de Molay ordered his adviser to hide the Sword of Eden and the Codex Pater Intellectus. Centuries later, François-Thomas Germain found them. Both men were Sages of Aita.",
+      "descriptionFinal": "On 13 October 1307, royal troops closed in on the Temple in Paris. Grand Master Jacques de Molay ordered his adviser to hide the Sword of Eden and the Codex Pater Intellectus. François-Thomas Germain found them centuries later. Like de Molay, Germain was a Sage of Aita.",
+      "publishedRecord": 137
+    },
+    {
+      "proposal": "A12",
+      "row": {
+        "Year": "1506",
+        "Approx": "FALSE",
+        "Era": "CE",
+        "Real Year": "1506",
+        "Start": "",
+        "End": "",
+        "Category": "Pieces of Eden",
+        "Character": "Ezio Auditore da Firenze",
+        "Game": "Assassin's Creed Brotherhood",
+        "Location": "Colosseum Vault, Rome, Papal States",
+        "Source": "https://assassinscreedwiki.accesstheanimus.com/wiki/A_Seed | https://assassinscreedwiki.accesstheanimus.com/wiki/Apple_of_Eden_6",
+        "Title": "Ezio hides his Apple of Eden in the Colosseum Vault",
+        "Image": "",
+        "Description": "Ezio went through the Colosseum to reach a vault beneath the Basilica of Santa Maria in Aracoeli. He left his Apple of Eden there. The Apple he later found at Masyaf belonged to Altaïr. In 2012, Desmond recovered the Apple Ezio had left beneath the basilica.",
+        "Date Status": ""
+      },
+      "sources": [
+        {
+          "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/A_Seed",
+          "title": "A Seed | Assassin's Creed Wiki",
+          "supports": "The placement in 1506 and Ezio's route into the vault."
+        },
+        {
+          "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/Apple_of_Eden_6",
+          "title": "Apple of Eden 6 | Assassin's Creed Wiki",
+          "supports": "Custody of the Apple hidden in Rome and subsequently found by Desmond."
+        }
+      ],
+      "rationale": "Distinguishes the Apple hidden in Rome from the one left at Masyaf.",
+      "confidence": "high",
+      "descriptionDraft": "Ezio entered a vault beneath the Basilica of Santa Maria in Aracoeli through the Colosseum and left his Apple of Eden there. Desmond recovered it in 2012. The Apple Ezio later found at Masyaf belonged to Altaïr.",
+      "descriptionFinal": "Ezio went through the Colosseum to reach a vault beneath the Basilica of Santa Maria in Aracoeli. He left his Apple of Eden there. The Apple he later found at Masyaf belonged to Altaïr. In 2012, Desmond recovered the Apple Ezio had left beneath the basilica.",
+      "publishedRecord": 138
+    },
+    {
+      "proposal": "A13",
+      "row": {
+        "Year": "1524",
+        "Approx": "FALSE",
+        "Era": "CE",
+        "Real Year": "1524",
+        "Start": "",
+        "End": "",
+        "Category": "Pieces of Eden",
+        "Character": "Ezio Auditore da Firenze; Shao Jun",
+        "Game": "Assassin's Creed Embers",
+        "Location": "Tuscany, Italy",
+        "Source": "https://assassinscreedwiki.accesstheanimus.com/wiki/Shao_Jun | https://assassinscreedwiki.accesstheanimus.com/wiki/History_of_the_Pieces_of_Eden",
+        "Title": "Ezio entrusts a Precursor box to Shao Jun",
+        "Image": "",
+        "Description": "In the final weeks of Ezio's life, Shao Jun sought him out in Tuscany for advice on rebuilding the Chinese Brotherhood. Ezio trained her and gave her a small box before she left. She carried the Precursor box back to China in 1526.",
+        "Date Status": ""
+      },
+      "sources": [
+        {
+          "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/Shao_Jun",
+          "title": "Shao Jun | Assassin's Creed Wiki",
+          "supports": "Training in Tuscany and the gift before Shao Jun returned to China."
+        },
+        {
+          "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/History_of_the_Pieces_of_Eden",
+          "title": "History of the Pieces of Eden | Assassin's Creed Wiki",
+          "supports": "Ezio held a Precursor box in 1524 and gave it to Shao Jun."
+        }
+      ],
+      "rationale": "Connects the events of Embers to the Chinese Brotherhood and its Precursor box.",
+      "confidence": "high",
+      "descriptionDraft": "In the final weeks of Ezio's life, Shao Jun sought him out in Tuscany for advice on rebuilding the Chinese Brotherhood. Ezio trained her and gave her a small box before she left. She carried the Precursor box back to China in 1526.",
+      "descriptionFinal": "In the final weeks of Ezio's life, Shao Jun sought him out in Tuscany for advice on rebuilding the Chinese Brotherhood. Ezio trained her and gave her a small box before she left. She carried the Precursor box back to China in 1526.",
+      "publishedRecord": 139
+    },
+    {
+      "proposal": "A14",
+      "row": {
+        "Year": "1582",
+        "Approx": "TRUE",
+        "Era": "CE",
+        "Real Year": "1582",
+        "Start": "",
+        "End": "",
+        "Category": "Artefacts",
+        "Character": "Fujibayashi Naoe; Yasuke",
+        "Game": "Assassin's Creed Shadows",
+        "Location": "Wakasa, Japan",
+        "Source": "https://www.ubisoft.com/en-gb/game/assassins-creed/news/24vAMck2BzVz0g5VAQNtDg | https://assassinscreedwiki.accesstheanimus.com/wiki/Timeline#1582",
+        "Title": "Naoe and Yasuke discover Kassandra's Isu vault in Wakasa",
+        "Image": "",
+        "Description": "In A Puzzlement, Naoe and Yasuke followed thirteen glyphs across Japan and used an Isu beacon to open a vault in Wakasa. Inside they found evidence that Kassandra had stored artefacts there. When she visited Japan remains unknown.",
+        "Date Status": ""
+      },
+      "sources": [
+        {
+          "url": "https://www.ubisoft.com/en-gb/game/assassins-creed/news/24vAMck2BzVz0g5VAQNtDg",
+          "title": "Ubisoft · Shadows title update 1.1.6",
+          "supports": "A Puzzlement and the door in southern Wakasa."
+        },
+        {
+          "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/Timeline#1582",
+          "title": "Assassin's Creed Wiki · Timeline (1582)",
+          "supports": "The campaign placement, thirteen symbols and Kassandra’s repository."
+        }
+      ],
+      "rationale": "Dates the discovery alone. Kassandra was absent when Naoe and Yasuke opened the vault.",
+      "confidence": "medium — the optional quest is grouped with the 1582 campaign.",
+      "descriptionDraft": "In A Puzzlement, Naoe and Yasuke followed thirteen glyphs across Japan and used an Isu beacon to open a vault in Wakasa. Inside they found evidence that Kassandra had stored artefacts there. When she visited Japan remains unknown.",
+      "descriptionFinal": "In A Puzzlement, Naoe and Yasuke followed thirteen glyphs across Japan and used an Isu beacon to open a vault in Wakasa. Inside they found evidence that Kassandra had stored artefacts there. When she visited Japan remains unknown.",
+      "publishedRecord": 140
+    },
+    {
+      "proposal": "A15",
+      "row": {
+        "Year": "1585",
+        "Approx": "FALSE",
+        "Era": "CE",
+        "Real Year": "1585",
+        "Start": "",
+        "End": "",
+        "Category": "Artefacts",
+        "Character": "Fujibayashi Naoe; Yasuke; Fujibayashi Tsuyu",
+        "Game": "Assassin's Creed Shadows",
+        "Location": "Awaji Island and Kyoto, Japan",
+        "Source": "https://assassinscreedwiki.accesstheanimus.com/wiki/Assault_on_Iwaya_Castle | https://assassinscreedwiki.accesstheanimus.com/wiki/Timeline#1585",
+        "Title": "Naoe and Yasuke help return the Imperial Regalia",
+        "Image": "",
+        "Description": "During the assault on Iwaya Castle in Claws of Awaji, Naoe protected her mother, Tsuyu, who recovered the sword Kusanagi no Tsurugi. Yasuke defeated Kimura Yukari. Naoe, Tsuyu and Yasuke took the Sword, Jewel and Mirror to the Imperial Palace in Kyoto and entrusted them to the emperor's servants.",
+        "Date Status": ""
+      },
+      "sources": [
+        {
+          "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/Assault_on_Iwaya_Castle",
+          "title": "Assault on Iwaya Castle | Assassin's Creed Wiki",
+          "supports": "The 1585 attack and the recovery of Kusanagi."
+        },
+        {
+          "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/Timeline#1585",
+          "title": "Assassin's Creed Wiki · Timeline (1585)",
+          "supports": "Return of all three treasures to the Imperial Palace in Kyoto."
+        }
+      ],
+      "rationale": "Completes the Regalia story after the recovery of the Jewel and Mirror in 1582.",
+      "confidence": "high",
+      "descriptionDraft": "During the assault on Iwaya Castle in Claws of Awaji, Naoe protected her mother Tsuyu as she recovered the sword Kusanagi no Tsurugi. Yasuke defeated Kimura Yukari. The three took the Sword, Jewel and Mirror to the Imperial Palace in Kyoto and entrusted them to the emperor's servants.",
+      "descriptionFinal": "During the assault on Iwaya Castle in Claws of Awaji, Naoe protected her mother, Tsuyu, who recovered the sword Kusanagi no Tsurugi. Yasuke defeated Kimura Yukari. Naoe, Tsuyu and Yasuke took the Sword, Jewel and Mirror to the Imperial Palace in Kyoto and entrusted them to the emperor's servants.",
+      "publishedRecord": 141
+    },
+    {
+      "proposal": "A16",
+      "row": {
+        "Year": "1783",
+        "Approx": "FALSE",
+        "Era": "CE",
+        "Real Year": "1783",
+        "Start": "",
+        "End": "",
+        "Category": "Pieces of Eden",
+        "Character": "Ratonhnhaké:ton; Juno",
+        "Game": "Assassin's Creed III",
+        "Location": "Davenport Homestead, Massachusetts, United States",
+        "Source": "https://assassinscreedwiki.accesstheanimus.com/wiki/Connor_Davenport | https://assassinscreedwiki.accesstheanimus.com/wiki/21st_century_conversations",
+        "Title": "Connor hides the Grand Temple Key",
+        "Image": "",
+        "Description": "Juno told Connor to hide the amulet he had taken from Charles Lee. It was the key to the Grand Temple. Connor buried it in the grave of his namesake, Achilles Davenport's son. In 2012, Desmond relived Connor's memories and led his team to the key.",
+        "Date Status": ""
+      },
+      "sources": [
+        {
+          "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/Connor_Davenport",
+          "title": "Connor Davenport | Assassin's Creed Wiki",
+          "supports": "The 1783 concealment in Connor Davenport’s grave."
+        },
+        {
+          "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/21st_century_conversations",
+          "title": "21st century conversations | Assassin's Creed Wiki",
+          "supports": "Desmond’s team retrieves the key at the homestead in 2012."
+        }
+      ],
+      "rationale": "Traces Haytham's amulet from the end of Connor's campaign to the Grand Temple.",
+      "confidence": "high",
+      "descriptionDraft": "Juno told Connor to hide the amulet he had taken from Charles Lee. It was the key to the Grand Temple. Connor buried it in the grave of his namesake, Achilles Davenport's son. In 2012, Desmond relived Connor's memories and led his team to the key.",
+      "descriptionFinal": "Juno told Connor to hide the amulet he had taken from Charles Lee. It was the key to the Grand Temple. Connor buried it in the grave of his namesake, Achilles Davenport's son. In 2012, Desmond relived Connor's memories and led his team to the key.",
+      "publishedRecord": 142
+    },
+    {
+      "proposal": "A17",
+      "row": {
+        "Year": "1916",
+        "Approx": "FALSE",
+        "Era": "CE",
+        "Real Year": "1916",
+        "Start": "",
+        "End": "",
+        "Category": "Isu",
+        "Character": "Lydia Frye; Master Spy",
+        "Game": "Assassin's Creed Syndicate",
+        "Location": "London, England",
+        "Source": "https://assassinscreedwiki.accesstheanimus.com/wiki/Lydia_Frye | https://assassinscreedwiki.accesstheanimus.com/wiki/Master_Spy",
+        "Title": "Lydia Frye kills a Sage in wartime London",
+        "Image": "",
+        "Description": "During the First World War, Jacob Frye's granddaughter Lydia worked with Winston Churchill to dismantle a Templar spy ring in London. She killed its leader, the Master Spy, a Sage of Aita who had also organised a cult devoted to Juno.",
+        "Date Status": ""
+      },
+      "sources": [
+        {
+          "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/Lydia_Frye",
+          "title": "Lydia Frye | Assassin's Creed Wiki",
+          "supports": "The Frye family connection and the London campaign."
+        },
+        {
+          "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/Master_Spy",
+          "title": "Master Spy | Assassin's Creed Wiki",
+          "supports": "The 1916 death, Sage identity and connection to Juno."
+        }
+      ],
+      "rationale": "Introduces the playable wartime Assassin and a twentieth-century incarnation of Aita.",
+      "confidence": "high",
+      "descriptionDraft": "During the First World War, Jacob Frye's granddaughter Lydia worked with Winston Churchill to dismantle a Templar spy ring in London. She killed its leader, the Master Spy, a Sage of Aita who had also organised a cult devoted to Juno.",
+      "descriptionFinal": "During the First World War, Jacob Frye's granddaughter Lydia worked with Winston Churchill to dismantle a Templar spy ring in London. She killed its leader, the Master Spy, a Sage of Aita who had also organised a cult devoted to Juno.",
+      "publishedRecord": 143
+    },
+    {
+      "proposal": "A18",
+      "row": {
+        "Year": "2017",
+        "Approx": "FALSE",
+        "Era": "CE",
+        "Real Year": "2017",
+        "Start": "",
+        "End": "",
+        "Category": "Characters",
+        "Character": "Layla Hassan; William Miles",
+        "Game": "Assassin's Creed Origins",
+        "Location": "Qattara Depression, Egypt",
+        "Source": "https://assassinscreedwiki.accesstheanimus.com/wiki/History_of_the_Templars | https://assassinscreedwiki.accesstheanimus.com/wiki/21st_century_conversations",
+        "Title": "Layla Hassan finds Bayek and Aya's remains and breaks with Abstergo",
+        "Image": "",
+        "Description": "In October 2017, Layla used her portable Animus to explore the memories of Bayek and Aya without Abstergo's permission. After fighting off the team sent to kill her, she agreed to leave with William Miles, the Assassins' Mentor. She still had reservations about joining the Brotherhood.",
+        "Date Status": ""
+      },
+      "sources": [
+        {
+          "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/History_of_the_Templars",
+          "title": "History of the Templars | Assassin's Creed Wiki",
+          "supports": "The October expedition, both mummies and the attack on Layla."
+        },
+        {
+          "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/21st_century_conversations",
+          "title": "21st century conversations | Assassin's Creed Wiki",
+          "supports": "Layla agrees to go with William without pledging allegiance at their meeting."
+        }
+      ],
+      "rationale": "Establishes how Layla moved from Abstergo to working with the Assassins before Odyssey.",
+      "confidence": "high",
+      "descriptionDraft": "In October 2017, Layla used her portable Animus to explore the memories of Bayek and Aya without Abstergo's permission. After fighting off the team sent to kill her, she agreed to leave with William Miles, the Assassins' Mentor. She still had reservations about joining the Brotherhood.",
+      "descriptionFinal": "In October 2017, Layla used her portable Animus to explore the memories of Bayek and Aya without Abstergo's permission. After fighting off the team sent to kill her, she agreed to leave with William Miles, the Assassins' Mentor. She still had reservations about joining the Brotherhood.",
+      "publishedRecord": 144
+    },
+    {
+      "proposal": "X01",
+      "row": {
+        "Year": "2023",
+        "Approx": "TRUE",
+        "Era": "CE",
+        "Real Year": "2023",
+        "Start": "",
+        "End": "",
+        "Category": "Crossover references",
+        "Character": "Noa Kim",
+        "Game": "Assassin's Creed: Forgotten Temple",
+        "Location": "An uncharted island, then Jakarta, Indonesia",
+        "Source": "https://assassinscreedwiki.accesstheanimus.com/wiki/Assassin%27s_Creed%3A_Forgotten_Temple_Episode_112 | https://assassinscreedwiki.accesstheanimus.com/wiki/Timeline#2023 | https://assassinscreedwiki.accesstheanimus.com/wiki/Chicago_fixer",
+        "Title": "DedSec from Watch Dogs helps the Assassins escape Abstergo",
+        "Image": "",
+        "Description": "In Forgotten Temple, the sequel to Black Flag, DedSec disabled an Abstergo drone pursuing Edward Kenway's descendant Noa Kim and his allies. The Watch Dogs hacker group later joined forces with the Assassins in Jakarta. The comic doesn't confirm who the Chicago fixer was.",
+        "Date Status": ""
+      },
+      "sources": [
+        {
+          "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/Assassin%27s_Creed%3A_Forgotten_Temple_Episode_112",
+          "title": "Assassin's Creed: Forgotten Temple Episode 112 | Assassin's Creed Wiki",
+          "supports": "DedSec intervenes during the escape from Sigma Team."
+        },
+        {
+          "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/Timeline#2023",
+          "title": "Assassin's Creed Wiki · Timeline (2023)",
+          "supports": "The escape and alliance in Jakarta."
+        },
+        {
+          "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/Chicago_fixer",
+          "title": "Chicago fixer | Assassin's Creed Wiki",
+          "supports": "The possible allusion to Aiden Pearce is unconfirmed."
+        }
+      ],
+      "rationale": "Records DedSec’s direct involvement in the comic without assuming a shared continuity or identifying the fixer as Aiden.",
+      "confidence": "medium — the year is a secondary chronology placement.",
+      "descriptionDraft": "In the Black Flag sequel Forgotten Temple, DedSec disabled an Abstergo drone pursuing Edward Kenway's descendant Noa Kim and his allies. The Watch Dogs hacker group later joined forces with the Assassins in Jakarta. The crossover leaves the identity of the Chicago fixer unconfirmed.",
+      "descriptionFinal": "In Forgotten Temple, the sequel to Black Flag, DedSec disabled an Abstergo drone pursuing Edward Kenway's descendant Noa Kim and his allies. The Watch Dogs hacker group later joined forces with the Assassins in Jakarta. The comic doesn't confirm who the Chicago fixer was.",
+      "publishedRecord": 145
+    },
+    {
+      "proposal": "B01",
+      "row": {
+        "Year": "47",
+        "Approx": "FALSE",
+        "Era": "BCE",
+        "Real Year": "-47",
+        "Start": "",
+        "End": "",
+        "Category": "Pieces of Eden",
+        "Character": "Bayek of Siwa",
+        "Game": "Assassin's Creed Origins",
+        "Location": "Cyrene, Cyrenaica",
+        "Source": "https://assassinscreedwiki.accesstheanimus.com/wiki/Siwa_Vault | https://assassinscreedwiki.accesstheanimus.com/wiki/Apple_of_Eden_2",
+        "Title": "Bayek recovers the Apple of Eden from Flavius",
+        "Image": "",
+        "Description": "The Order of the Ancients used an Apple of Eden and Alexander the Great's Staff to open the Siwa Vault. Flavius took the Apple to Cyrene and used it to control the city's inhabitants. Bayek killed him and recovered the Apple.",
+        "Date Status": ""
+      },
+      "sources": [
+        {
+          "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/Siwa_Vault",
+          "title": "Siwa Vault | Assassin's Creed Wiki",
+          "supports": "The Order combined the Apple and the Staff to open the vault."
+        },
+        {
+          "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/Apple_of_Eden_2",
+          "title": "Apple of Eden 2 | Assassin's Creed Wiki",
+          "supports": "The use of the Apple in Cyrene and its return to Bayek in 47 BCE."
+        }
+      ],
+      "rationale": "Follows the artefacts at the centre of the hunt that began in Siwa.",
+      "confidence": "high",
+      "descriptionDraft": "The Order of the Ancients used an Apple of Eden and Alexander the Great's Staff to open the Siwa Vault. Flavius took the Apple to Cyrene and used it to control the city's inhabitants. Bayek killed him and recovered the Apple.",
+      "descriptionFinal": "The Order of the Ancients used an Apple of Eden and Alexander the Great's Staff to open the Siwa Vault. Flavius took the Apple to Cyrene and used it to control the city's inhabitants. Bayek killed him and recovered the Apple.",
+      "publishedRecord": 146
+    },
+    {
+      "proposal": "B02",
+      "row": {
+        "Year": "873",
+        "Approx": "TRUE",
+        "Era": "CE",
+        "Real Year": "873",
+        "Start": "",
+        "End": "",
+        "Category": "Hidden Ones",
+        "Character": "Eivor Varinsdottir; Hytham; Reda",
+        "Game": "Assassin's Creed Valhalla",
+        "Location": "England, including Ravensthorpe in Mercia",
+        "Source": "https://assassinscreedwiki.accesstheanimus.com/wiki/A_Brief_History_of_the_Hidden_Ones",
+        "Title": "Eivor recovers the Magas Codex and reads Bayek's letter",
+        "Image": "",
+        "Description": "Between 873 and 878, Eivor gathered six pages of the Magas Codex from abandoned Hidden Ones bureaus for Hytham. Back in Ravensthorpe, Reda showed her a letter that he said Bayek had personally given him for safekeeping.",
+        "Date Status": "Undated"
+      },
+      "sources": [
+        {
+          "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/A_Brief_History_of_the_Hidden_Ones",
+          "title": "A Brief History of the Hidden Ones | Assassin's Creed Wiki",
+          "supports": "The 873–878 window, six pages, Hytham’s request and Reda’s account of the letter."
+        }
+      ],
+      "rationale": "Connects Amunet's synod to Eivor's discoveries without explaining away Reda's longevity.",
+      "confidence": "high for the sequence — 873 marks the start of the possible window, not a known quest year.",
+      "descriptionDraft": "Between 873 and 878, Eivor gathered six pages of the Magas Codex from abandoned Hidden Ones bureaus for Hytham. Back in Ravensthorpe, Reda showed her a letter that he said Bayek had personally given him for safekeeping.",
+      "descriptionFinal": "Between 873 and 878, Eivor gathered six pages of the Magas Codex from abandoned Hidden Ones bureaus for Hytham. Back in Ravensthorpe, Reda showed her a letter that he said Bayek had personally given him for safekeeping.",
+      "publishedRecord": 147
+    },
+    {
+      "proposal": "B03",
+      "row": {
+        "Year": "1758",
+        "Approx": "FALSE",
+        "Era": "CE",
+        "Real Year": "1758",
+        "Start": "",
+        "End": "",
+        "Category": "Characters",
+        "Character": "Shay Patrick Cormac; Adéwalé; Haytham Kenway",
+        "Game": "Assassin's Creed Rogue",
+        "Location": "Vieille Carrière, New France",
+        "Source": "https://assassinscreedwiki.accesstheanimus.com/wiki/Ad%C3%A9wal%C3%A9 | https://assassinscreedwiki.accesstheanimus.com/wiki/American_Rite_of_the_Templar_Order",
+        "Title": "Shay kills Adéwalé with Haytham Kenway's help",
+        "Image": "",
+        "Description": "Shay Cormac and Haytham Kenway pursued Adéwalé at sea. After Adéwalé ran his ship aground at Vieille Carrière to save his crew, Shay followed him ashore and killed him. Adéwalé had once sailed as first mate to Haytham's father, Edward.",
+        "Date Status": ""
+      },
+      "sources": [
+        {
+          "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/Ad%C3%A9wal%C3%A9",
+          "title": "Adéwalé | Assassin's Creed Wiki",
+          "supports": "Adéwalé’s time aboard the Jackdaw and the 1758 confrontation."
+        },
+        {
+          "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/American_Rite_of_the_Templar_Order",
+          "title": "American Rite of the Templar Order | Assassin's Creed Wiki",
+          "supports": "Shay and Haytham pursue Adéwalé to Vieille Carrière."
+        }
+      ],
+      "rationale": "Follows the protagonist of Freedom Cry into Rogue and the next Kenway generation.",
+      "confidence": "high",
+      "descriptionDraft": "Shay Cormac and Haytham Kenway pursued Adéwalé at sea. After Adéwalé ran his ship aground at Vieille Carrière to save his crew, Shay followed him ashore and killed him. The Assassin had once sailed as first mate to Haytham's father, Edward.",
+      "descriptionFinal": "Shay Cormac and Haytham Kenway pursued Adéwalé at sea. After Adéwalé ran his ship aground at Vieille Carrière to save his crew, Shay followed him ashore and killed him. Adéwalé had once sailed as first mate to Haytham's father, Edward.",
+      "publishedRecord": 148
+    },
+    {
+      "proposal": "B04",
+      "row": {
+        "Year": "1794",
+        "Approx": "FALSE",
+        "Era": "CE",
+        "Real Year": "1794",
+        "Start": "1794-08-07",
+        "End": "1794-08-07",
+        "Category": "Pieces of Eden",
+        "Character": "Arno Victor Dorian",
+        "Game": "Assassin's Creed Unity",
+        "Location": "Franciade (Saint-Denis), France",
+        "Source": "https://assassinscreedwiki.accesstheanimus.com/wiki/A_Crown_of_Thorns",
+        "Title": "Arno sends the Apple of Saint-Denis to Cairo",
+        "Image": "",
+        "Description": "In Dead Kings, Arno recovered the Head of Saint Denis from an underground temple and discovered an Apple of Eden inside. On 7 August 1794 he arranged for the Apple to be sent to the Assassins in Cairo to keep it out of Napoleon's hands.",
+        "Date Status": ""
+      },
+      "sources": [
+        {
+          "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/A_Crown_of_Thorns",
+          "title": "A Crown of Thorns | Assassin's Creed Wiki",
+          "supports": "The date, removal of the Apple and instruction to send it to Cairo."
+        }
+      ],
+      "rationale": "Places the Apple transfer after the July confrontation with Germain.",
+      "confidence": "high",
+      "descriptionDraft": "In Dead Kings, Arno recovered the Head of Saint Denis from an underground temple and discovered an Apple of Eden inside. On 7 August 1794 he arranged for the Apple to be sent to the Assassins in Cairo to keep it out of Napoleon's hands.",
+      "descriptionFinal": "In Dead Kings, Arno recovered the Head of Saint Denis from an underground temple and discovered an Apple of Eden inside. On 7 August 1794 he arranged for the Apple to be sent to the Assassins in Cairo to keep it out of Napoleon's hands.",
+      "publishedRecord": 149
+    },
+    {
+      "proposal": "B05",
+      "row": {
+        "Year": "1908",
+        "Approx": "FALSE",
+        "Era": "CE",
+        "Real Year": "1908",
+        "Start": "1908-06-30",
+        "End": "1908-06-30",
+        "Category": "Pieces of Eden",
+        "Character": "Nikolai Orelov",
+        "Game": "Assassin's Creed The Fall",
+        "Location": "Tunguska, Siberia, Russian Empire",
+        "Source": "https://assassinscreedwiki.accesstheanimus.com/wiki/Tunguska_explosion | https://assassinscreedwiki.accesstheanimus.com/wiki/History_of_the_Pieces_of_Eden",
+        "Title": "A Staff of Eden shatters in the Tunguska explosion",
+        "Image": "",
+        "Description": "On 30 June 1908, Nikolai Orelov led a raid on a Templar laboratory to recover the Russian Imperial Sceptre, a Staff of Eden. In The Fall, an electrical discharge from Nikola Tesla's tower struck the Staff and triggered the Tunguska explosion. Nikolai later recovered a shard of the Staff.",
+        "Date Status": ""
+      },
+      "sources": [
+        {
+          "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/Tunguska_explosion",
+          "title": "Tunguska explosion | Assassin's Creed Wiki",
+          "supports": "The 30 June 1908 raid and its fictional explanation in The Fall."
+        },
+        {
+          "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/History_of_the_Pieces_of_Eden",
+          "title": "History of the Pieces of Eden | Assassin's Creed Wiki",
+          "supports": "The recovered shard reacts with a Precursor box in 1918."
+        }
+      ],
+      "rationale": "Identifies the origin of the Staff fragment in the 1918 Chronicles memory.",
+      "confidence": "high",
+      "descriptionDraft": "On 30 June 1908, Nikolai Orelov led a raid on a Templar laboratory to recover the Russian Imperial Sceptre, a Staff of Eden. In The Fall, an electrical discharge from Nikola Tesla's tower struck the Staff and triggered the Tunguska explosion. Nikolai later recovered a shard of the Staff.",
+      "descriptionFinal": "On 30 June 1908, Nikolai Orelov led a raid on a Templar laboratory to recover the Russian Imperial Sceptre, a Staff of Eden. In The Fall, an electrical discharge from Nikola Tesla's tower struck the Staff and triggered the Tunguska explosion. Nikolai later recovered a shard of the Staff.",
+      "publishedRecord": 150
+    },
+    {
+      "proposal": "B06",
+      "row": {
+        "Year": "2014",
+        "Approx": "FALSE",
+        "Era": "CE",
+        "Real Year": "2014",
+        "Start": "2014-10-13",
+        "End": "2014-10-13",
+        "Category": "Organisations",
+        "Character": "Shaun Hastings; Consus",
+        "Game": "Assassin's Creed Syndicate",
+        "Location": "Phoenix Project laboratory, Paris, France",
+        "Source": "https://assassinscreedwiki.accesstheanimus.com/wiki/Database%3A_Reconstructed_Data_007 | https://assassinscreedwiki.accesstheanimus.com/wiki/Future_Technology",
+        "Title": "The Assassins raid Abstergo's Phoenix Project laboratory",
+        "Image": "",
+        "Description": "On 13 October 2014, the Assassins raided Abstergo's Paris lab and destroyed samples from the Phoenix Project. Abstergo had been studying tissue from John Standish and blood from Bartholomew Roberts' cache. The Shroud that held the Isu Consus healed the wounded project director and lost its power. Abstergo began looking for another Shroud.",
+        "Date Status": ""
+      },
+      "sources": [
+        {
+          "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/Database%3A_Reconstructed_Data_007",
+          "title": "Database: Reconstructed Data 007 | Assassin's Creed Wiki",
+          "supports": "The dated Syndicate recording identifies the lab, samples, raid and activation of the Shroud."
+        },
+        {
+          "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/Future_Technology",
+          "title": "Future Technology | Assassin's Creed Wiki",
+          "supports": "The fate of the first Shroud and the search for a replacement."
+        }
+      ],
+      "rationale": "Connects the research on Sages to the 2015 retrieval of a second Shroud in London.",
+      "confidence": "medium — the function of the first Shroud was lost. Accounts differ on its physical destruction.",
+      "descriptionDraft": "On 13 October 2014, the Assassins raided Abstergo's Paris lab and destroyed samples from the Phoenix Project. The team there had been studying John Standish's tissue and blood from Bartholomew Roberts' cache. The Shroud that held the Isu Consus healed the wounded project director and lost its power. Abstergo began looking for another Shroud.",
+      "descriptionFinal": "On 13 October 2014, the Assassins raided Abstergo's Paris lab and destroyed samples from the Phoenix Project. Abstergo had been studying tissue from John Standish and blood from Bartholomew Roberts' cache. The Shroud that held the Isu Consus healed the wounded project director and lost its power. Abstergo began looking for another Shroud.",
+      "publishedRecord": 151
+    },
+    {
+      "proposal": "B07",
+      "row": {
+        "Year": "1492",
+        "Approx": "FALSE",
+        "Era": "CE",
+        "Real Year": "1492",
+        "Start": "",
+        "End": "",
+        "Category": "Pieces of Eden",
+        "Character": "Aguilar de Nerha",
+        "Game": "Assassin's Creed (2016 film)",
+        "Location": "Spain",
+        "Source": "https://assassinscreedwiki.accesstheanimus.com/wiki/Aguilar_de_Nerha | https://assassinscreedwiki.accesstheanimus.com/wiki/Apple_of_Eden",
+        "Title": "Aguilar entrusts an Apple of Eden to Christopher Columbus",
+        "Image": "",
+        "Description": "During the fall of Granada, the Spanish Assassin Aguilar de Nerha recovered an Apple of Eden from the Templars. He entrusted it to Christopher Columbus, who promised to take its secret to his grave.",
+        "Date Status": ""
+      },
+      "sources": [
+        {
+          "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/Aguilar_de_Nerha",
+          "title": "Aguilar de Nerha | Assassin's Creed Wiki",
+          "supports": "The recovery in 1492 and subsequent handover to Columbus."
+        },
+        {
+          "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/Apple_of_Eden",
+          "title": "Apple of Eden | Assassin's Creed Wiki",
+          "supports": "Custody of the Apple depicted in the film."
+        }
+      ],
+      "rationale": "Establishes the historical half of the film's search for the Apple. The handover has no secure day.",
+      "confidence": "high",
+      "descriptionDraft": "During the fall of Granada, the Spanish Assassin Aguilar de Nerha recovered an Apple of Eden from the Templars. He entrusted it to Christopher Columbus, who promised to take its secret to his grave.",
+      "descriptionFinal": "During the fall of Granada, the Spanish Assassin Aguilar de Nerha recovered an Apple of Eden from the Templars. He entrusted it to Christopher Columbus, who promised to take its secret to his grave.",
+      "publishedRecord": 152
+    },
+    {
+      "proposal": "B07",
+      "row": {
+        "Year": "2016",
+        "Approx": "FALSE",
+        "Era": "CE",
+        "Real Year": "2016",
+        "Start": "2016-12-14",
+        "End": "2016-12-14",
+        "Category": "Pieces of Eden",
+        "Character": "Callum Lynch; Alan Rikkin",
+        "Game": "Assassin's Creed (2016 film)",
+        "Location": "London, England",
+        "Source": "https://assassinscreedwiki.accesstheanimus.com/wiki/Callum_Lynch | https://assassinscreedwiki.accesstheanimus.com/wiki/Timeline#2016",
+        "Title": "Callum Lynch kills Alan Rikkin and recovers Aguilar's Apple",
+        "Image": "",
+        "Description": "Abstergo used Callum Lynch's genetic memories of his ancestor Aguilar to locate the Apple of Eden in the tomb of Christopher Columbus. On 14 December 2016, Callum infiltrated a Templar gathering in London, assassinated Abstergo CEO Alan Rikkin and escaped with the Apple.",
+        "Date Status": ""
+      },
+      "sources": [
+        {
+          "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/Callum_Lynch",
+          "title": "Callum Lynch | Assassin's Creed Wiki",
+          "supports": "Abstergo's use of Aguilar's memories and the London assassination."
+        },
+        {
+          "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/Timeline#2016",
+          "title": "Assassin's Creed Wiki · Timeline (2016)",
+          "supports": "The 14 December gathering and recovery of the Apple."
+        }
+      ],
+      "rationale": "Closes the film's artefact trail in its modern era without dating the Spanish events to the film's release.",
+      "confidence": "high",
+      "descriptionDraft": "Abstergo used Callum Lynch's genetic memories of his ancestor Aguilar to locate the Apple of Eden in the tomb of Christopher Columbus. On 14 December 2016, Callum infiltrated a Templar gathering in London, assassinated Abstergo CEO Alan Rikkin and escaped with the Apple.",
+      "descriptionFinal": "Abstergo used Callum Lynch's genetic memories of his ancestor Aguilar to locate the Apple of Eden in the tomb of Christopher Columbus. On 14 December 2016, Callum infiltrated a Templar gathering in London, assassinated Abstergo CEO Alan Rikkin and escaped with the Apple.",
+      "publishedRecord": 153
+    },
+    {
+      "proposal": "B08",
+      "row": {
+        "Year": "2023",
+        "Approx": "TRUE",
+        "Era": "CE",
+        "Real Year": "2023",
+        "Start": "",
+        "End": "",
+        "Category": "Organisations",
+        "Character": "Shaun Hastings; Rebecca Crane",
+        "Game": "Assassin's Creed Nexus VR",
+        "Location": "Abstergo Industries, Animus network",
+        "Source": "https://news.ubisoft.com/en-us/article/47Q0bl959eSRomZ6MqWtLE/assassins-creed-nexus-vr-launches-on-november-16 | https://assassinscreedwiki.accesstheanimus.com/wiki/Shaun_Hastings",
+        "Title": "Shaun and Rebecca help sabotage Abstergo's Nexus Eye",
+        "Image": "",
+        "Description": "Shaun Hastings and Rebecca Crane recruited a hacker inside Abstergo to sabotage the Nexus Eye project. By exploring the memories of Kassandra, Ezio and Connor, Abstergo hoped to combine code from the Antikythera mechanism with Animus technology to predict and influence human behaviour.",
+        "Date Status": ""
+      },
+      "sources": [
+        {
+          "url": "https://news.ubisoft.com/en-us/article/47Q0bl959eSRomZ6MqWtLE/assassins-creed-nexus-vr-launches-on-november-16",
+          "title": "Ubisoft · Assassin’s Creed Nexus VR",
+          "supports": "The undercover assignment, aim and three historical protagonists."
+        },
+        {
+          "url": "https://assassinscreedwiki.accesstheanimus.com/wiki/Shaun_Hastings",
+          "title": "Shaun Hastings | Assassin's Creed Wiki",
+          "supports": "The 2023 placement, Shaun and Rebecca’s roles and the Antikythera mechanism."
+        }
+      ],
+      "rationale": "Extends the modern Assassin–Abstergo conflict beyond Valhalla. The three ancestors appear in memories only.",
+      "confidence": "medium — the year comes from secondary chronology, not the release date.",
+      "descriptionDraft": "Shaun Hastings and Rebecca Crane recruited a hacker inside Abstergo to sabotage the Nexus Eye project. By exploring the memories of Kassandra, Ezio and Connor, Abstergo hoped to combine code from the Antikythera mechanism with Animus technology to predict and influence human behaviour.",
+      "descriptionFinal": "Shaun Hastings and Rebecca Crane recruited a hacker inside Abstergo to sabotage the Nexus Eye project. By exploring the memories of Kassandra, Ezio and Connor, Abstergo hoped to combine code from the Antikythera mechanism with Animus technology to predict and influence human behaviour.",
+      "publishedRecord": 154
     }
   ]
 }

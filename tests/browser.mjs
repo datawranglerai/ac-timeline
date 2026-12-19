@@ -149,7 +149,7 @@ try {
   await page.locator('#clear-filters').click();
   await page.locator('#reset-view').click();
   await page.getByRole('button', { name: 'Chronological list view', exact: true }).click();
-  checks.push('all nine Shadows memories, approximate Naoe date, Artefacts filter, and timeline detail spotlight');
+  checks.push('all Shadows memories, approximate Naoe date, Artefacts filter, and timeline detail spotlight');
 
   await page.locator('#search').fill('no-memory-matches-xyz');
   assert.equal(await page.locator('#empty-state').isVisible(), true);
