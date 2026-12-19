@@ -19,6 +19,7 @@ Open **http://127.0.0.1:5173**. Reload after editing the code or CSV. To use ano
 - Jump between eras or adjust either handle in the overview navigator.
 - Combine game, category, and character filters. Search includes titles, descriptions, characters, games, locations, and sources; **/** focuses search.
 - Select a memory for its description, date, character, game, location, recorded start/end dates, and source. Numbered groups open all their memories and offer a closer view.
+- Open **Memory threads** beside the filters or **Follow this thread** under a memory’s **Connected memories**. You can follow the Spear of Leonidas across six memories, for example, or switch to Kassandra’s journey when Myrrine gives her the Spear.
 - Matched characters appear as portrait markers; shared memories can show a portrait stack. The original symbols remain for characters without artwork.
 - Memory details play the corresponding character GIF on demand, with pause/play and a character selector for shared memories. Reduced motion starts with a static poster.
 - The **Walk in their footsteps** gallery includes all 24 supplied characters. Cards open a character’s timeline, or an artwork preview marked **No memories yet** when their timeline entries have not been added. Individual character filters and follow actions include memories shared with other characters.
@@ -33,13 +34,23 @@ The gallery’s separate lifespan strip uses thin solid lines for dated life and
 
 Biography metadata lives in `src/lifespan-data.js`, with source links and notes for every character. It is separate from the event CSV: for example, the Fryes’ speculative 1917 death and Eivor’s speculative 920 death are not treated as confirmed lifespans; Basim’s biography uses the sourced c.844 estimate. These decisions are explained through **About these dates** and the individual source panels. Ubisoft materials and the linked character-reference wikis provide the evidence; unknowns remain unknown.
 
+## Follow a thread
+
+Gold curves connect memories on the chart. A dashed section marks a gap in the record, such as the missing history of the Spear between Herodotos and Layla. Where points crowd together, a fine line marks the original year. The controls above the chart give each stop equal room. On a phone, open **All memories** to see the sequence vertically.
+
+Use **Previous**, **Next**, the left and right arrow keys in the guide, or an individual stop to move through a story. **Open memory** shows the full account, neighbouring memories and sources. The list view follows the same sequence. **Fit thread** brings all stops back into view. **Exit thread** or Escape outside a dialog restores your previous filters, view, scale and position.
+
 ## Extend the dataset
 
 Append rows to `data/Assassin's Creed Timeline - Data V3.csv`, retaining its header. The shared `DATASET_PATH` in `src/data.js` controls the live app, About download, build and dataset tests. When renaming the CSV, also update the visible download link and the structured data in `index.html`. The discovery tests check that all three paths agree.
 
 ```csv
-Year,Approx,Era,Real Year,Start,End,Category,Character,Game,Location,Source,Title,Image,Description,Date Status
+Year,Approx,Era,Real Year,Start,End,Category,Character,Game,Location,Source,Title,Image,Description,Date Status,Memory ID
 ```
+
+Give each new memory an unused permanent ID, e.g. `mem-155`. Keep it with the same memory when editing or reordering rows. Update the matching row in [the audit ledger](data/audit/records.json). Older CSVs and blank IDs still load with generated identifiers. Invalid and duplicate IDs produce warnings. Only unambiguous permanent IDs can join threads.
+
+The [thread catalogue](src/thread-data.js) contains curated sequences in reading order. For each step, `id` points to a memory, `label` names the stop, `relation` describes the connection from the previous stop and `note` explains it. The first step introduces the thread. Use `gap: true` for missing history and `character` for an optional portrait from the gallery. Both memories supply the sources for a link. List any additional supporting memory IDs in `evidence`. A missing step hides the incomplete thread, and the catalogue test catches broken references before deployment.
 
 `Year` is a positive integer and `Era` is `BCE` or `CE`. `Approx` accepts `TRUE` or `FALSE`. The timeline point comes from `Year` and `Era`. If `Era` is blank, a signed `Real Year` with the same magnitude supplies it; this inference is disclosed in the app. An invalid or contradictory fallback never silently replaces an explicit date. `Start` and `End` are preserved and displayed as recorded dates in the details, including signed BCE years; they do not move the year-based point or create duration bars. `Date Status` is optional. Set it to `Undated` when no event date is established: the app labels the numeric year as a plotting position in markers, lists and details. Leave `Start` and `End` blank in those rows. Do not turn year-only evidence into a fabricated 1 January date. `Location` appears in details and is searchable. Quote CSV fields containing commas, quotes, or line breaks; double any quote within a quoted field.
 
@@ -119,13 +130,15 @@ Run `npm run test:analytics` against a running local server, with the same optio
 
 - `index.html` — page structure and accessible controls.
 - `src/app.js` — rendering, interactions, grouping, details, and navigation.
+- `src/thread-model.js` and `src/thread-view.js` — thread membership, evidence, elapsed time, chart geometry and guided navigation.
+- `src/ui.js` — shared SVG icons and HTML escaping.
 - `src/analytics.js` — best-effort GoatCounter events and delegated click tracking.
 - `src/data.js` — CSV ingestion, normalized events, search, and filters.
 - `src/characters.js` — explicit character aliases and portrait, GIF, poster, and full-body media paths.
 - `src/lifespan-data.js` — sourced biography dates, uncertainty, and continuity notes.
 - `src/lifespan-model.js` — chronological ordering, overlap checks, and the shared lifespan scale.
 - `src/timeline-model.js` — time scales and viewport math.
-- `src/styles.css` — responsive design and visual tokens.
+- `src/styles.css` and `src/threads.css` — responsive design, visual tokens and Memory Threads.
 - `DESIGN.md` — maintained product and design decisions.
 - `assets/` — insignia, optimized artwork, and [artwork provenance](assets/README.md).
 - `assets/avatars/` — preserved uploads plus [prepared character artwork](assets/avatars/README.md).

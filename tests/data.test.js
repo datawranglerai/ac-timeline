@@ -143,6 +143,26 @@ test("new games and duplicate rows can be added without changing existing memory
   assert.equal(Math.max(...after.map(({ year }) => year)), 2500);
 });
 
+test("explicit memory IDs survive content edits and row reordering", () => {
+  const before = "Memory ID,Year,Era,Title,Description\nmem-001,1500,CE,First,Original copy\nmem-002,1600,CE,Second,Another memory\n";
+  const after = "Memory ID,Year,Era,Title,Description\nmem-002,1600,CE,Second,Edited copy\nmem-001,1500,CE,Renamed,Original copy\n";
+  assert.deepEqual(loadEvents(before).events.map(({ id }) => id), ["mem-001", "mem-002"]);
+  assert.deepEqual(loadEvents(after).events.map(({ id }) => id), ["mem-002", "mem-001"]);
+});
+
+test("invalid and duplicate explicit IDs fall back without affecting missing IDs", () => {
+  const legacy = loadEvents("Year,Era,Title\n1500,CE,Legacy\n");
+  const blank = loadEvents("Memory ID,Year,Era,Title\n,1500,CE,Legacy\n");
+  assert.deepEqual(blank, legacy, "A blank optional ID column preserves legacy behavior");
+
+  const result = loadEvents("Memory ID,Year,Era,Title\nmem-001,1500,CE,First\nmem-001,1600,CE,Duplicate\nmemory-3,1700,CE,Malformed\nmem-000,1750,CE,Zero\n,1800,CE,Missing\n");
+  assert.ok(result.events.every(({ id }) => id.startsWith("event-")));
+  assert.equal(new Set(result.events.map(({ id }) => id)).size, 5);
+  assert.equal(result.warnings.length, 4);
+  assert.ok(result.warnings.slice(0, 2).every(message => message.includes("duplicate Memory ID")));
+  assert.ok(result.warnings.slice(2).every(message => message.includes("invalid Memory ID")));
+});
+
 test("missing eras are inferred only from a matching signed year", () => {
   const { events, warnings } = loadEvents('Year,Era,Real Year,Title\n920,,920,CE fallback\n500,,"-500",BCE fallback\n920,,,No fallback\n920,,900,Conflicting fallback\n920,TYPO,920,Invalid era\n');
   assert.deepEqual(events.map(({ year, era, eraInferred }) => ({ year, era, eraInferred })), [

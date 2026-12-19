@@ -1,0 +1,478 @@
+/* Memory threads share the archive palette, type scale and character art. */
+#threads-button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  padding:8px 12px;
+  min-height:35px;
+  border:1px solid #8e7a4c;
+  border-radius:3px;
+  background:#c6ac790b;
+  color:#dec28c;
+  font-size:11px;
+  font-weight:500;
+  white-space:nowrap
+}
+
+#threads-button:hover,#threads-button:focus-visible {
+  background:#c6ac791b;
+  border-color:var(--gold)
+}
+
+#threads-button [data-icon=down] svg {
+  width:12px;
+  height:12px;
+  margin-left:3px
+}
+
+html:has(#threads-dialog[open]) {overflow:hidden}
+#threads-dialog {
+  width:min(1080px,calc(100% - 40px));
+  background:radial-gradient(ellipse at top right,#c6ac7909,transparent 60%),var(--panel)
+}
+
+#threads-dialog .dialog-top {padding-block:11px}
+.threads-intro {padding:22px 30px 0}
+.threads-intro h2 {font-size:38px}
+.threads-intro p {color:var(--muted);margin-top:6px;font-size:12px;line-height:1.6}
+#thread-choices {columns:3;column-gap:30px;padding:0 30px 25px}
+#thread-choices section {break-inside:avoid;padding-top:22px}
+#thread-choices h3,.memory-connections h3 {
+  text-transform:uppercase;
+  letter-spacing:1.65px;
+  padding-bottom:10px;
+  border-bottom:1px solid #c6ac7938
+}
+
+.thread-choice {
+  display:flex;
+  align-items:center;
+  gap:13px;
+  text-align:left;
+  width:100%;
+  padding:8px 6px;
+  border-bottom:1px solid var(--line);
+  color:#dedfd3;
+  font-size:13px;
+  outline-offset:0!important
+}
+
+.thread-choice img {
+  border-radius:50%;
+  background:var(--bg);
+  border:1px solid #837450;
+  object-fit:cover
+}
+
+.thread-choice small {
+  display:block;
+  margin-top:3px;
+  color:var(--muted);
+  font:10px var(--mono)
+}
+
+.thread-choice>svg,.thread-choice>small {margin-left:auto;color:var(--gold)}
+.thread-choice[aria-pressed=true] {box-shadow:inset 2px 0 var(--gold)}
+.thread-choice[aria-pressed=true]>small {font-size:9px}
+.thread-choice:hover,.thread-choice[aria-pressed=true],.connection-link:hover {
+  color:var(--ink);
+  background:#c6ac790d
+}
+
+/* Suspend search and facets during a guided visit without changing their values. */
+.following-thread .filter-toolbar {min-height:0;padding-block:10px}
+.following-thread :is(.search-box,.filter-controls,.clear-filters) {display:none}
+.following-thread:has(#timeline-view[hidden]) .chart-options {display:none}
+#thread-exit {font-size:11px;gap:6px;padding:4px 10px}
+#thread-exit span {font-size:19px;line-height:1}
+#thread-panel {
+  border-bottom:1px solid #c6ac7940;
+  background:linear-gradient(108deg,#202a24 0%,#19231e 47%,#161d19 100%)
+}
+
+.thread-feature {
+  display:flex;
+  align-items:center;
+  min-height:137px;
+  gap:24px;
+  padding:15px 23px 15px 0;
+  position:relative;
+  isolation:isolate
+}
+
+.thread-art {
+  position:absolute;
+  inset:0 auto 0 0;
+  width:160px;
+  pointer-events:none;
+  display:grid;
+  place-items:center;
+  background:radial-gradient(ellipse at 48% 58%,#c6ac792a,transparent 69%);
+  overflow:hidden;
+  z-index:-1
+}
+
+.thread-art:before,.thread-art:after {
+  content:'';
+  position:absolute;
+  width:91px;
+  height:91px;
+  border:1px solid #c6ac7930;
+  transform:rotate(45deg)
+}
+
+.thread-art:after {width:117px;height:117px;border-color:#c6ac791c}
+.thread-art>svg {
+  width:min(55%,76px);
+  height:auto;
+  padding:11%;
+  color:var(--gold);
+  border-radius:50%;
+  border:1px solid #c6ac795e;
+  outline:1px solid #c6ac7924;
+  outline-offset:5px
+}
+.thread-art img {
+  position:absolute;
+  top:6%;
+  width:100%;
+  height:141%;
+  object-fit:contain;
+  object-position:50% 0;
+  mask-image:linear-gradient(black 44%,transparent 67%);
+  z-index:1
+}
+
+.thread-caption {flex:1;min-width:0;margin-left:165px}
+#thread-kicker {text-transform:uppercase;font:10px/1.6 var(--mono);letter-spacing:1px}
+#thread-name {font-size:31px;line-height:1.15;margin-block:5px 7px;text-wrap:balance;outline:none}
+#thread-note {color:#bcc5b8;max-width:84ch;font-size:12px;line-height:1.65;text-wrap:pretty}
+#thread-note strong,.connection strong {color:#d9bf8b;font-weight:500;margin-right:5px}
+.thread-actions {display:grid;justify-items:end;gap:5px;max-width:26%}
+#thread-branches {display:grid;justify-items:end}
+#thread-branches:empty {display:none}
+#thread-branches button {
+  color:#c5cebb;
+  font-size:11px;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  line-height:1.5;
+  text-align:right;
+  padding:5px 0
+}
+#thread-branches svg {width:13px;height:13px;color:var(--gold)}
+#thread-branches button:hover {color:var(--gold)}
+
+/* The rail gives every stop equal room. The plot below retains real dates. */
+.thread-navigation {
+  display:flex;
+  align-items:center;
+  gap:13px;
+  padding:5px 22px 12px;
+  border-top:1px solid #c6ac791c;
+  background:#11171547
+}
+.thread-direction,#thread-steps-toggle {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  color:var(--gold);
+  font-size:11px;
+  min-height:40px;
+  padding:0
+}
+.thread-direction:not(:disabled):hover,#thread-steps-toggle:hover {color:var(--ink)}
+#thread-steps-toggle {display:none}
+#thread-steps {display:flex;flex:1;align-items:stretch;min-width:0}
+.thread-stop {
+  --track:solid;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:4px;
+  flex:1 1 0;
+  min-width:0;
+  color:#bcc5b8;
+  text-align:center;
+  font-size:11px;
+  line-height:1.4;
+  padding:11px 2px 1px;
+  outline-offset:0!important
+}
+
+.thread-stop:before,.thread-stop:after {
+  content:'';
+  position:absolute;
+  top:15px;
+  width:50%;
+  border-top:1px var(--track) #ad9462a6
+}
+.thread-stop:before {left:0}
+.thread-stop:after {right:0}
+.thread-stop.after-gap:before,.thread-stop.before-gap:after {--track:dashed}
+.thread-stop:first-child:before,.thread-stop:last-child:after {display:none}
+.thread-stop i {
+  width:9px;
+  height:9px;
+  border:1px solid var(--gold);
+  background:var(--panel);
+  transform:rotate(45deg);
+  box-shadow:0 0 0 3px var(--panel);
+  position:relative;
+  z-index:1;
+  margin-bottom:6px
+}
+.thread-stop small {font:10px/1.4 var(--mono);color:var(--muted);white-space:nowrap}
+.thread-stop span {text-wrap:balance;max-width:100%;overflow-wrap:anywhere}
+.thread-stop:hover i,.thread-stop[aria-current=step] i {background:var(--gold)}
+.thread-stop[aria-current=step] i {outline:1px solid var(--gold);outline-offset:3px;box-shadow:0 0 14px #c6ac7970}
+.thread-stop[aria-current=step],.thread-stop[aria-current=step] small {color:#edce93}
+.thread-stop[aria-current=step] span {text-shadow:0 0 10px #c6ac7944}
+.thread-stop:hover {color:var(--ink)}
+
+/* Thread points sit above the regular timeline and its compressed gaps. */
+.following-thread .timeline-lane .memory-marker {opacity:.2;pointer-events:none}
+.following-thread .timeline-lane .cluster-count {display:none}
+.thread-lines {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  overflow:visible;
+  pointer-events:none;
+  z-index:2
+}
+.thread-path,.thread-leader {fill:none;stroke:var(--gold);stroke-width:1.4}
+.thread-path.is-current {stroke:#f0d29b;stroke-width:2;filter:drop-shadow(0 0 4px #c6ac7970)}
+.thread-path.is-gap {stroke-dasharray:5 5}
+.thread-leader {stroke-width:1;opacity:.28}
+.thread-leader.is-current {opacity:.7}
+.thread-anchor {fill:var(--gold);opacity:.68}
+.thread-marker {
+  color:var(--gold);
+  z-index:3;
+  transform:translate(-50%,-50%);
+  width:44px;
+  height:44px;
+  border-radius:50%
+}
+.thread-marker:before {display:none}
+.thread-medallion {
+  position:relative;
+  background:var(--panel-raised);
+  color:#ecd098;
+  border:1px solid var(--gold);
+  box-shadow:0 0 0 3px var(--panel);
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font:12px var(--mono)
+}
+.thread-medallion>span {grid-area:1/1}
+.thread-medallion img {box-shadow:none;border:0}
+.thread-medallion:not(:has(img)) {width:25px;height:25px;border-radius:2px;transform:rotate(45deg)}
+.thread-medallion:not(:has(img))>span:first-child {transform:rotate(-45deg)}
+.thread-marker[aria-current=step],.thread-marker:hover,.thread-marker:focus-visible {z-index:4}
+.thread-marker[aria-current=step] .thread-medallion {
+  outline:1px solid #f1d396;
+  outline-offset:4px;
+  box-shadow:0 0 0 4px var(--panel),0 0 18px #e8c27d77
+}
+.thread-marker:hover .thread-medallion,.thread-marker.is-selected .thread-medallion {border-color:var(--ink);box-shadow:0 0 15px #ffefc870}
+.thread-point-label {
+  position:absolute;
+  top:47px;
+  width:74px;
+  font-size:10px;
+  line-height:1.4;
+  color:#dddcd0;
+  text-wrap:balance;
+  background:radial-gradient(ellipse,var(--panel) 55%,transparent);
+  pointer-events:none;
+  text-shadow:0 0 3px var(--panel)
+}
+.thread-point-label small {display:block;font:9px/1.5 var(--mono);color:var(--muted);margin-top:2px}
+.thread-marker[aria-current=step] .thread-point-label,.thread-marker[aria-current=step] small {color:#f0d097}
+#thread-gap-key {display:flex;align-items:center;gap:7px;color:#c7caba;font-size:10px}
+#thread-gap-key:before {content:'';width:28px;border-top:1px dashed var(--gold)}
+
+/* Detail-panel connections and the list alternative. */
+.memory-connections {margin-top:26px}
+.memory-connections h3 {font-size:10px;gap:9px}
+.memory-connections h3 svg {width:20px;height:20px}
+.connection {padding:17px 0 0}
+.connection+.connection {margin-top:15px;border-top:1px solid var(--line)}
+.connection h4 {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin:0;
+  gap:12px;
+  font:400 24px/1.1 var(--serif)
+}
+.connection h4 small {font:10px var(--mono);white-space:nowrap;color:var(--muted)}
+.connection p {font-size:11px;color:#bdc5b7;line-height:1.6;margin:9px 0}
+.connection-link {
+  display:flex;
+  align-items:center;
+  gap:13px;
+  width:100%;
+  padding:11px 8px;
+  color:#d8dbce;
+  line-height:1.5;
+  text-align:left;
+  font-size:12px;
+  border-top:1px solid var(--line)
+}
+.connection-link svg {color:var(--gold)}
+.connection-link small {display:block;font:10px/1.5 var(--mono);color:var(--muted);margin-bottom:3px}
+.connection .text-button {color:var(--gold);font-size:12px;min-height:36px}
+.connection .text-button:hover {color:var(--ink)}
+.connection-actions {position:relative;padding-top:4px}
+.connection-actions details {font-size:11px;line-height:1.5;color:var(--muted)}
+.connection-actions summary {
+  position:absolute;
+  right:0;
+  top:4px;
+  cursor:pointer;
+  line-height:36px
+}
+.connection-actions a,.connection-actions details span {
+  display:block;
+  overflow-wrap:anywhere;
+  padding:8px 0;
+  border-top:1px solid var(--line)
+}
+.connection-actions a:hover,.connection-actions summary:hover {color:var(--gold)}
+.connection-actions svg {width:12px;height:12px;display:inline;vertical-align:middle}
+.thread-row {position:relative;padding-left:30px}
+.thread-row:before,.thread-row:after {
+  content:'';
+  position:absolute;
+  top:0;
+  bottom:0;
+  left:9px;
+  border-left:1px solid #a98e5e
+}
+.thread-row.after-gap:before {border-left-style:dashed}
+.thread-row:after {
+  width:8px;
+  height:8px;
+  border:1px solid var(--gold);
+  background:var(--panel);
+  transform:translate(-50%,-50%) rotate(45deg);
+  top:50%
+}
+.thread-row[aria-current=step] {color:#e6c787;background:#c6ac7909}
+.thread-row[aria-current=step]:after {background:var(--gold)}
+
+@media(max-width:1040px) {
+  #thread-choices {columns:2}
+  #threads-dialog {width:min(790px,calc(100% - 40px))}
+}
+
+@media(max-width:960px) {
+  .filter-toolbar .search-box {flex:1;min-width:0}
+  .search-box kbd {display:none}
+  .thread-art {width:110px}
+  .thread-caption {margin-left:115px}
+  #thread-name {font-size:27px}
+  .thread-feature {gap:14px;padding-right:16px;min-height:170px}
+  .thread-navigation {padding-inline:15px}
+  .thread-actions .secondary-button {padding-inline:12px}
+  .thread-stop small {font-size:9px}
+}
+
+@media(min-width:701px) and (max-width:900px) {
+  .filter-controls {order:3;flex-basis:100%}
+  .filter-controls .filter {flex:1}
+  .filter-controls summary {justify-content:space-between}
+  .filter:last-child .filter-panel {left:auto;right:0}
+  .clear-filters {order:4}
+}
+
+@media(min-width:701px) and (max-width:1000px) {
+  .thread-navigation {flex-wrap:wrap;justify-content:space-between;gap:2px;padding-block:0 6px}
+  #thread-steps {min-width:100%;order:-1}
+  .thread-direction {min-height:32px}
+}
+
+@media(max-width:700px) {
+  .filter-toolbar {gap:8px}
+  .filter-toolbar .search-box {flex:1 1 85px;width:auto;min-width:0}
+  #threads-button {font-size:10px;gap:6px;padding:8px}
+  #threads-button [data-icon=down],#threads-button .long-label {display:none}
+  #threads-button>span:nth-child(2) {text-transform:capitalize}
+  #threads-button svg {width:15px}
+  .filter-controls {min-width:0;gap:5px}
+  .filter summary {gap:4px;padding:9px 6px}
+  .following-thread .filter-toolbar {flex-wrap:nowrap;min-height:0;padding:9px 12px}
+  #thread-exit {margin-left:auto;padding-inline:2px}
+  .following-thread .view-switch {margin-left:0}
+  #threads-dialog {width:calc(100% - 20px);max-height:calc(100dvh - 20px)}
+  #threads-dialog .dialog-top {padding:8px 18px}
+  .threads-intro {padding:15px 20px 0}
+  .threads-intro h2 {font-size:31px}
+  #thread-choices {columns:1;padding:0 18px 20px}
+  #thread-choices section {padding-top:19px}
+  .thread-choice {padding-block:10px}
+  .thread-feature {padding:18px 15px 10px;display:block}
+  .thread-art {width:24%;height:108px;left:auto;right:0}
+  .thread-art:before {width:65px;height:65px}
+  .thread-art:after {width:84px;height:84px}
+  .thread-caption {margin-left:0}
+  #thread-kicker {font-size:9px;letter-spacing:.5px}
+  #thread-kicker,#thread-name {width:78%}
+  #thread-name {font-size:27px;min-height:60px;margin:4px 0 10px;display:flex;align-items:center}
+  #thread-note {font-size:12px}
+  #thread-note strong {display:block;margin:2px 0 4px}
+  .thread-actions {display:flex;max-width:none;gap:12px;justify-content:space-between;align-items:center;margin-top:8px}
+  .thread-actions .secondary-button {padding:8px 10px;white-space:nowrap;min-height:42px}
+  #thread-branches button {min-height:40px}
+  #thread-exit,#threads-button {min-height:42px}
+  .thread-navigation {flex-wrap:wrap;justify-content:space-between;padding:2px 13px;gap:6px}
+  #thread-steps-toggle {display:flex;color:#dfe3d5}
+  #thread-steps-toggle[aria-expanded=true] svg {transform:rotate(180deg)}
+  #thread-steps-toggle,.thread-direction {min-height:44px;gap:4px}
+  .thread-direction svg,#thread-steps-toggle svg {width:14px}
+  #thread-steps {display:none;flex:1 0 100%;order:3;padding-bottom:12px}
+  #thread-steps-toggle[aria-expanded=true]+#thread-steps {display:block}
+  .thread-stop {display:grid;grid-template-columns:28px 94px 1fr;align-items:center;text-align:left;width:100%;padding:5px 2px;min-height:44px;gap:6px;font-size:12px}
+  .thread-stop i {margin:0;justify-self:center}
+  .thread-stop small {font-size:10px}
+  .thread-stop:before,.thread-stop:after {top:0;height:50%;width:0;left:15.5px;border:0;border-left:1px var(--track) #ad9462a6}
+  .thread-stop:after {top:50%}
+  #thread-gap-key {order:3;flex-basis:100%}
+  .following-thread .chart-options {gap:6px}
+  .connection .text-button {min-height:44px}
+  .connection-actions summary {line-height:44px}
+}
+
+/* Keep the paging buttons still while a thumb is moving through a story. */
+@media(max-width:500px) {
+  #thread-kicker {min-height:29px}
+  #thread-note {min-height:64px}
+  #thread-note strong {font-size:11px}
+  .thread-actions {min-height:44px}
+  #thread-branches button {padding-block:0}
+}
+
+@media(max-width:370px) {
+  #threads-button {padding-inline:6px}
+  #threads-button [data-icon=threads],.search-box kbd {display:none}
+  .filter summary {font-size:9px}
+  .filter summary svg {width:10px}
+  .search-box [data-icon] {display:none}
+  .following-thread .chart-toolbar {gap:6px}
+  .thread-navigation {padding-inline:9px}
+  .thread-direction,#thread-steps-toggle {font-size:10px}
+  #thread-note {min-height:84px}
+  #thread-note strong {font-size:10px}
+  #thread-branches button {font-size:10px}
+}

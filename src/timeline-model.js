@@ -2,7 +2,7 @@ const MIN_VIEWPORT_SPAN = 0.001;
 const GAP_THRESHOLD = 2000;
 const COMPRESSED_GAP = 240;
 
-function toOrdinal(year) {
+export function toOrdinal(year) {
   return year > 0 ? year - 1 : year;
 }
 

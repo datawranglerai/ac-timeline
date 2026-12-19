@@ -29,6 +29,14 @@ test('all 110 original records remain accounted for alongside sourced additions'
   }
 });
 
+test('published memories have permanent IDs mirrored in the audit ledger', () => {
+  const ids = rows.map((row) => row['Memory ID']);
+  assert.equal(new Set(ids).size, rows.length);
+  assert.deepEqual(events.map(({ id }) => id), ids);
+  for (const entry of audit.records) assert.equal(entry.changes['Memory ID'], ids[entry.record - 1]);
+  for (const entry of audit.additions) assert.equal(entry.row['Memory ID'], ids[entry.publishedRecord - 1]);
+});
+
 test('the approved chronology includes both film eras and distinguishes estimates from undated quests', () => {
   const additions = audit.additions.filter(({ proposal }) => proposal);
   const dates = (proposal) => additions.filter((entry) => entry.proposal === proposal)
@@ -106,6 +114,7 @@ test('published dataset has complete metadata, canonical participants and consis
     for (const field of ['Title', 'Description', 'Category', 'Game', 'Source']) {
       assert.ok(row[field]?.trim(), `${label}: ${field} is required`);
     }
+    assert.match(row['Memory ID'], /^mem-\d{3,}$/, `${label}: permanent Memory ID`);
     for (const [field, value] of Object.entries(row)) {
       assert.equal(value, value.trim(), `${label}: trim ${field}`);
       assert.doesNotMatch(value, /[\u00ad\u200b\u2060\ufeff]|utm_source=chatgpt|oaicite|turn\d+(?:search|view)/u, `${label}: text hygiene in ${field}`);
