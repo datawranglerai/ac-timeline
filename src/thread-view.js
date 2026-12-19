@@ -2,6 +2,7 @@ import { CHARACTERS } from './characters.js';
 import { formatEventDate, shortGame } from './data.js';
 import { connectionsFor, elapsedTime, layoutThread, connectionPath } from './thread-model.js';
 import { escape, icon } from './ui.js';
+import { thumbnailFor } from './memory-images.js';
 
 const artwork = new Map(CHARACTERS.map(person => [person.id, person]));
 const groupIcons = {
@@ -19,11 +20,15 @@ function relationship(steps, i) {
 
 export function threadChoices(threads, active) {
   const groups = new Set(threads.map(thread => thread.group));
+  const covers = new Set();
   return [...groups].map(group => {
     const choices = threads.filter(thread => thread.group === group).map(thread => {
       const current = thread === active;
+      const candidates = thread.steps.filter(step => thumbnailFor(step.event) && !covers.has(step.id));
+      const cover = candidates.find(step => step.character === thread.character) ?? candidates[0];
+      if (cover) covers.add(cover.id);
       return `<button class="thread-choice" data-thread-id="${thread.id}" aria-pressed="${current}">
-        <img src="${artwork.get(thread.character).headshot}" alt="" width="34" height="34">
+        ${cover ? `<img src="${escape(thumbnailFor(cover.event))}" alt="" width="34" height="34">` : icon(groupIcons[group])}
         <span>${escape(thread.title)}<small>${thread.steps.length} memories</small></span>
         ${current ? '<small>Following</small>' : icon('right')}
       </button>`;

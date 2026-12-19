@@ -4,6 +4,7 @@ import { CHARACTERS, charactersForEvent, charactersForEvents, characterLabelsFor
 import { LIFESPANS } from './lifespan-data.js';
 import { createLifespanScale, formatLifeYear, lifeDates, lifeSpan, overlaps, sortCharactersByLifespan } from './lifespan-model.js';
 import { escape, icon } from './ui.js';
+import { memoryFigure, recoverMemoryImage, thumbnailFor } from './memory-images.js';
 import { THREADS } from './thread-data.js';
 import { resolveThreads, threadViewport } from './thread-model.js';
 import { threadChoices, updateThreadPanel, connectedMemories, threadOverlay, threadList } from './thread-view.js';
@@ -37,7 +38,7 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let animationsPaused = reducedMotion.matches;
 let memoryMedia = [];
 let selectedMediaId = null;
-const failedPortraits = new Set();
+const failedThumbnails = new Set();
 const failedGifs = new Set();
 let chronologicalCharacters = [];
 let lifespanFrame = 0;
@@ -47,22 +48,10 @@ const prettyTitle = (event) => event.title.replace(/\[([^\]]+)\]/g, (_, options)
 const percent = (value) => `${(value * 100).toFixed(5)}%`;
 const roundedYear = (value) => Math.round(value) || (value < 0 ? -1 : 1);
 function viewPosition(year) { return (state.scale.toUnit(year) - state.viewport[0]) / (state.viewport[1] - state.viewport[0]); }
-function sourceImage(event) {
-  if (event.image) {
-    try { const url = new URL(event.image, document.baseURI); if (['http:', 'https:'].includes(url.protocol)) return url.href; } catch { /* An invalid optional image does not block its memory. */ }
-  }
-  if (/Edward Kenway Finds Hidden Blade/i.test(event.title)) return './assets/kenway-memory.jpg';
-  if (/Edward Kenway is Killed/i.test(event.title)) return './images/edward-kenway-death.png';
-  if (/Baby Haytham/i.test(event.title)) return './images/haytham-kenway-birth.png';
-  return '';
-}
-
-function distinctPortraits(characters) {
-  return characters.filter((character, index) => !failedPortraits.has(character.headshot) && characters.findIndex((other) => other.headshot === character.headshot) === index);
-}
-
-function characterPortraits(characters, className = 'marker-portraits') {
-  return `<span class="${className}" aria-hidden="true">${distinctPortraits(characters).slice(0, 2).map((character) => `<img class="character-portrait" src="${escape(character.headshot)}" alt="" width="32" height="32" decoding="async">`).join('')}</span>`;
+function memoryThumbnails(events, className = 'marker-portraits') {
+  const thumbnails = events.map(thumbnailFor).filter(src => src && !failedThumbnails.has(src)).slice(0, 2);
+  if (!thumbnails.length) return '';
+  return `<span class="${className}">${thumbnails.map(src => `<img class="character-portrait" src="${escape(src)}" alt="" width="32" height="32" decoding="async">`).join('')}</span>`;
 }
 
 function renderCharacterGallery() {
@@ -437,9 +426,9 @@ function renderTimeline() {
       state.groups.set(id, group.events);
       const event = group.events[0], isCluster = group.events.length > 1;
       const people = charactersForEvents(group.events);
-      const hasPortrait = distinctPortraits(people).length > 0;
+      const thumbnails = memoryThumbnails(group.events);
       const closeNeighbour = (index > 0 && group.x - groups[index - 1].x < 52) || (index < groups.length - 1 && groups[index + 1].x - group.x < 52);
-      const offset = hasPortrait && closeNeighbour ? (index % 2 ? 14 : -14) : 0;
+      const offset = thumbnails && closeNeighbour ? (index % 2 ? 14 : -14) : 0;
       const label = isCluster ? `${group.events.length} memories in this period` : prettyTitle(event);
       const alignment = group.x < 54 ? 'align-start' : group.x > width - 54 ? 'align-end' : '';
       const labelWidth = window.innerWidth <= 700 ? 88 : window.innerWidth <= 1200 ? 105 : 126;
@@ -448,7 +437,7 @@ function renderTimeline() {
       if (showLabel) lastLabelRight = labelLeft + labelWidth;
       const date = isCluster && group.events.at(-1).year !== event.year ? `${formatYear(event.year)} – ${formatYear(group.events.at(-1).year)}` : formatEventDate(event);
       const characterLabel = people.length ? ` · ${people.map((person) => person.name).join(', ')}` : '';
-      return `<button class="memory-marker ${isCluster ? 'cluster' : ''} ${alignment} ${hasPortrait ? 'has-portrait' : ''}" style="left:${percent(group.x / width)};--avatar-offset:${offset}px" data-group="${id}" aria-label="${escape(`${date}: ${label}${characterLabel}`)}" title="${escape((isCluster ? `${group.events.length} memories. Select to explore or zoom in.` : `${prettyTitle(event)} · ${formatEventDate(event)}`) + characterLabel)}">${hasPortrait ? characterPortraits(people) : ''}${isCluster ? `<span class="cluster-count">${group.events.length}</span>` : ''}${showLabel ? `<span class="memory-label"><small>${escape(isCluster ? `${group.events.length} MEMORIES` : formatEventDate(event))}</small><span class="label-title">${escape(isCluster ? prettyTitle(event) : label)}</span></span>` : ''}</button>`;
+      return `<button class="memory-marker ${isCluster ? 'cluster' : ''} ${alignment} ${thumbnails ? 'has-portrait' : ''}" style="left:${percent(group.x / width)};--avatar-offset:${offset}px" data-group="${id}" aria-label="${escape(`${date}: ${label}${characterLabel}`)}" title="${escape((isCluster ? `${group.events.length} memories. Select to explore or zoom in.` : `${prettyTitle(event)} · ${formatEventDate(event)}`) + characterLabel)}">${thumbnails}${isCluster ? `<span class="cluster-count">${group.events.length}</span>` : ''}${showLabel ? `<span class="memory-label"><small>${escape(isCluster ? `${group.events.length} MEMORIES` : formatEventDate(event))}</small><span class="label-title">${escape(isCluster ? prettyTitle(event) : label)}</span></span>` : ''}</button>`;
     }).join('')}</div>`;
   }).join('');
   if (state.mode === 'adaptive') markup += state.scale.breaks.map((gap) => {
@@ -463,10 +452,7 @@ function renderTimeline() {
       state.groups.set(`thread-${index}`, [step.event]);
       points.push({ step, index, lane: lanes.indexOf(laneFor(step.event)), x: viewPosition(step.event.year) * width });
     });
-    markup += threadOverlay(points, width, laneHeight, guide.index, step => {
-      const person = CHARACTERS.find(item => item.id === step.character);
-      return person ? characterPortraits([person]) : '';
-    });
+    markup += threadOverlay(points, width, laneHeight, guide.index, step => memoryThumbnails([step.event]));
   }
   $('#plot-area').innerHTML = markup;
   renderOverview();
@@ -643,14 +629,9 @@ function openMemory(id) {
   memoryContextIds = [id];
   const sequence = state.filtered.length ? state.filtered : state.events;
   const index = sequence.findIndex((memory) => memory.id === id);
-  const media = prepareMemoryMedia(event);
-  const image = media ? '' : sourceImage(event);
   const connections = connectedMemories(threads, event, guide?.thread);
   const characterNames = characterLabelsForEvent(event).filter((name) => name !== 'Unknown character');
-  $('#memory-content').innerHTML = `<div class="dialog-top"><p class="eyebrow">THE MEMORY ARCHIVE <span aria-hidden="true">/</span> ${String(state.events.indexOf(event) + 1).padStart(3, '0')}</p><button class="close-button" data-close="memory" aria-label="Close memory details">×</button></div><div class="memory-body"><p class="memory-year">${escape(formatEventDate(event))}</p><h2 id="memory-title">${escape(prettyTitle(event))}</h2><div class="memory-tags"><span>${escape(event.category)}</span><span>${escape(shortGame(event.game))}</span></div>${media}${image ? `<img class="memory-art" src="${escape(image)}" alt="${escape(prettyTitle(event))}">` : ''}<p class="memory-description">${escape(event.description || 'No description has been added to this memory yet.')}</p>${connections}<dl class="memory-meta"><dt>Character</dt><dd>${escape(event.character)}</dd><dt>Game</dt><dd>${escape(event.game)}</dd>${event.location ? `<dt>Location</dt><dd>${escape(event.location)}</dd>` : ''}<dt>Source</dt><dd>${escape(event.source || 'Not provided')}</dd><dt>Date</dt><dd>${escape(formatEventDate(event))}${event.dateStatus === 'Undated' ? ' · The event date is unknown; the year only positions this record on the chart.' : event.approx ? ' · Approximate, as recorded in the dataset' : ''}</dd>${event.start ? `<dt>Recorded start</dt><dd>${escape(formatSourceDate(event.start))}</dd>` : ''}${event.end ? `<dt>Recorded end</dt><dd>${escape(formatSourceDate(event.end))}</dd>` : ''}</dl>${event.eraInferred ? `<p class="data-note">The source CSV has no era for this memory. ${escape(event.era)} was inferred from its signed Real Year field.</p>` : ''}${event.untitled ? '<p class="data-note">This entry has no title in the source CSV. Its date, character, and description are preserved.</p>' : ''}${event.title !== prettyTitle(event) ? `<p class="data-note">Original title: ${escape(event.title)}</p>` : ''}<div class="memory-actions"><button class="secondary-button" data-focus-event="${event.id}">${icon('timeline')} Find on timeline</button>${characterNames.map((name) => `<button class="secondary-button" data-follow-character="${escape(name)}">${characterNames.length === 1 ? 'Follow this character' : `Follow ${escape(name)}`} ${icon('right')}</button>`).join('')}</div><div class="memory-pager"><button data-event="${sequence[index - 1]?.id || ''}" ${index <= 0 ? 'disabled' : ''}>${icon('left')} ${guide ? 'Previous in thread' : 'Previous memory'}</button><button data-event="${sequence[index + 1]?.id || ''}" ${index < 0 || index === sequence.length - 1 ? 'disabled' : ''}>${guide ? 'Next in thread' : 'Next memory'} ${icon('right')}</button></div></div>`;
-  renderMemoryMedia();
-  const memoryImage = $('#memory-content .memory-art');
-  if (memoryImage) memoryImage.addEventListener('error', () => { memoryImage.hidden = true; }, { once: true });
+  $('#memory-content').innerHTML = `<div class="dialog-top"><p class="eyebrow">THE MEMORY ARCHIVE <span aria-hidden="true">/</span> ${String(state.events.indexOf(event) + 1).padStart(3, '0')}</p><button class="close-button" data-close="memory" aria-label="Close memory details">×</button></div><div class="memory-body"><p class="memory-year">${escape(formatEventDate(event))}</p><h2 id="memory-title">${escape(prettyTitle(event))}</h2><div class="memory-tags"><span>${escape(event.category)}</span><span>${escape(shortGame(event.game))}</span></div>${memoryFigure(event)}<p class="memory-description">${escape(event.description || 'No description has been added to this memory yet.')}</p>${connections}<dl class="memory-meta"><dt>Character</dt><dd>${escape(event.character)}</dd><dt>Game</dt><dd>${escape(event.game)}</dd>${event.location ? `<dt>Location</dt><dd>${escape(event.location)}</dd>` : ''}<dt>Source</dt><dd>${escape(event.source || 'Not provided')}</dd><dt>Date</dt><dd>${escape(formatEventDate(event))}${event.dateStatus === 'Undated' ? ' · The event date is unknown; the year only positions this record on the chart.' : event.approx ? ' · Approximate, as recorded in the dataset' : ''}</dd>${event.start ? `<dt>Recorded start</dt><dd>${escape(formatSourceDate(event.start))}</dd>` : ''}${event.end ? `<dt>Recorded end</dt><dd>${escape(formatSourceDate(event.end))}</dd>` : ''}</dl>${event.eraInferred ? `<p class="data-note">The source CSV has no era for this memory. ${escape(event.era)} was inferred from its signed Real Year field.</p>` : ''}${event.untitled ? '<p class="data-note">This entry has no title in the source CSV. Its date, character, and description are preserved.</p>' : ''}${event.title !== prettyTitle(event) ? `<p class="data-note">Original title: ${escape(event.title)}</p>` : ''}<div class="memory-actions"><button class="secondary-button" data-focus-event="${event.id}">${icon('timeline')} Find on timeline</button>${characterNames.map((name) => `<button class="secondary-button" data-follow-character="${escape(name)}">${characterNames.length === 1 ? 'Follow this character' : `Follow ${escape(name)}`} ${icon('right')}</button>`).join('')}</div><div class="memory-pager"><button data-event="${sequence[index - 1]?.id || ''}" ${index <= 0 ? 'disabled' : ''}>${icon('left')} ${guide ? 'Previous in thread' : 'Previous memory'}</button><button data-event="${sequence[index + 1]?.id || ''}" ${index < 0 || index === sequence.length - 1 ? 'disabled' : ''}>${guide ? 'Next in thread' : 'Next memory'} ${icon('right')}</button></div></div>`;
   presentMemory();
 }
 
@@ -665,7 +646,7 @@ function openGroup(id) {
   selectedMediaId = null;
   state.selectedId = null;
   memoryContextIds = events.map((event) => event.id);
-  $('#memory-content').innerHTML = `<div class="dialog-top"><p class="eyebrow">MEMORIES IN THIS PERIOD</p><button class="close-button" data-close="memory" aria-label="Close memories in this period">×</button></div><div class="memory-body"><p class="memory-year">${escape(formatYear(events[0].year))}${events.at(-1).year !== events[0].year ? ` — ${escape(formatYear(events.at(-1).year))}` : ''}</p><h2 id="memory-title">${events.length} memories in this period.</h2><p class="cluster-intro">These memories sit close together on the timeline. Open one for details, or zoom in for a closer view.</p><div class="memory-actions"><button class="secondary-button" data-action="zoom-cluster">Zoom into this period ${icon('plus')}</button></div><div class="cluster-list">${events.map((event) => `<button class="cluster-memory" data-event="${event.id}">${charactersForEvent(event).length ? characterPortraits(charactersForEvent(event), 'cluster-portraits') : ''}<span class="cluster-memory-copy"><small>${escape(formatEventDate(event))}</small>${escape(prettyTitle(event))}</span><span aria-hidden="true">↗</span></button>`).join('')}</div></div>`;
+  $('#memory-content').innerHTML = `<div class="dialog-top"><p class="eyebrow">MEMORIES IN THIS PERIOD</p><button class="close-button" data-close="memory" aria-label="Close memories in this period">×</button></div><div class="memory-body"><p class="memory-year">${escape(formatYear(events[0].year))}${events.at(-1).year !== events[0].year ? ` — ${escape(formatYear(events.at(-1).year))}` : ''}</p><h2 id="memory-title">${events.length} memories in this period.</h2><p class="cluster-intro">These memories sit close together on the timeline. Open one for details, or zoom in for a closer view.</p><div class="memory-actions"><button class="secondary-button" data-action="zoom-cluster">Zoom into this period ${icon('plus')}</button></div><div class="cluster-list">${events.map((event) => `<button class="cluster-memory" data-event="${event.id}">${memoryThumbnails([event], 'cluster-portraits')}<span class="cluster-memory-copy"><small>${escape(formatEventDate(event))}</small>${escape(prettyTitle(event))}</span><span aria-hidden="true">↗</span></button>`).join('')}</div></div>`;
   presentMemory();
 }
 
@@ -835,8 +816,10 @@ function setupInteractions() {
     const image = event.target;
     if (!(image instanceof HTMLImageElement)) return;
     if (image.closest('.thread-art, .thread-choice')) image.hidden = true;
-    if (image.classList.contains('character-portrait')) {
-      failedPortraits.add(image.getAttribute('src'));
+    if (image.classList.contains('memory-art')) {
+      recoverMemoryImage(image);
+    } else if (image.classList.contains('character-portrait')) {
+      failedThumbnails.add(image.getAttribute('src'));
       const marker = image.closest('.memory-marker');
       image.remove();
       if (marker && !marker.querySelector('.character-portrait')) marker.classList.remove('has-portrait');

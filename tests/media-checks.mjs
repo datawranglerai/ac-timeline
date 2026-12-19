@@ -1,140 +1,163 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { DATASET_PATH, loadEvents } from '../src/data.js';
-import { CHARACTERS, charactersForEvent } from '../src/characters.js';
+import { CHARACTERS } from '../src/characters.js';
 
 const sourceCsv = await readFile(new URL(`../${DATASET_PATH}`, import.meta.url), 'utf8');
-const { events: sourceEvents } = loadEvents(sourceCsv);
+const { events: sourceEvents, warnings } = loadEvents(sourceCsv);
+assert.deepEqual(warnings, []);
 const total = sourceEvents.length;
-const eventsFor = (id) => sourceEvents.filter((event) => charactersForEvent(event).some((character) => character.id === id));
-const ezioEvent = eventsFor('ezio').find(({ title }) => /born|birth/i.test(title)) || eventsFor('ezio')[0];
-const sharedShadowsEvent = sourceEvents.find((event) => ['naoe', 'yasuke'].every((id) => charactersForEvent(event).some((character) => character.id === id)));
-const noPortraitEvent = sourceEvents.find((event) => charactersForEvent(event).length === 0);
+const illustrated = sourceEvents.find(({ id }) => id === 'mem-032') || sourceEvents[0];
+const other = sourceEvents.find(({ id }) => id !== illustrated.id);
+const fullPath = (event) => `assets/memories/${event.id}.webp`;
+const thumbPath = (event) => `assets/memories/thumbs/${event.id}.webp`;
+
+function assertImageMetadata(event) {
+  assert.equal(event.image, fullPath(event), `${event.id}: local full image`);
+  assert.ok(event.imageAlt.trim(), `${event.id}: useful alt text`);
+  assert.ok(event.imageCredit.trim(), `${event.id}: visible credit`);
+  assert.ok(event.imageWork.trim(), `${event.id}: work of origin`);
+  assert.match(event.imageSource, /^https:\/\//, `${event.id}: attribution page`);
+  assert.match(event.imageOriginal, /^https:\/\//, `${event.id}: original image`);
+  assert.ok(['scene', 'subject'].includes(event.imageKind), `${event.id}: disclosed image relevance`);
+}
+
+async function assertMemoryFigure(page, event) {
+  const figure = page.locator('#memory-content figure.memory-figure');
+  assert.equal(await figure.count(), 1);
+  const art = figure.locator('img.memory-art');
+  await art.evaluate((image) => image.decode());
+  assert.match(await art.getAttribute('src'), new RegExp(`${event.id}\\.webp$`));
+  assert.equal(await art.getAttribute('alt'), event.imageAlt);
+  const caption = await figure.locator('.memory-credit').textContent();
+  assert.ok(caption.includes(event.imageWork));
+  if (event.imageKind === 'subject') assert.ok(caption.includes(event.imageAlt));
+  assert.match(await figure.locator('.memory-credit').innerText(), new RegExp(event.imageCredit.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+  assert.equal(await figure.locator('a.image-source').getAttribute('href'), event.imageSource);
+  assert.equal(await figure.locator('a.image-original').getAttribute('href'), event.imageOriginal);
+  assert.equal(await page.locator('#memory-content .memory-gif').count(), 0, 'Timeline memories use credited stills, never character GIFs');
+}
 
 export async function checkCharacterMedia(browser, base) {
+  for (const event of sourceEvents) assertImageMetadata(event);
+  assert.equal(new Set(sourceEvents.map(({ image }) => image)).size, total, 'Every memory owns a distinct local image path');
+
   const errors = [];
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+  const fullRequests = [];
   const gifRequests = [];
   page.on('pageerror', (error) => errors.push(error.message));
-  page.on('request', (request) => { if (/\/GIFs\/.*\.gif/.test(request.url())) gifRequests.push(request.url()); });
+  page.on('request', (request) => {
+    if (/\/assets\/memories\/mem-\d+\.webp$/.test(request.url())) fullRequests.push(request.url());
+    if (/\/GIFs\/.*\.gif$/.test(request.url())) gifRequests.push(request.url());
+  });
   try {
     await page.goto(base);
     await page.waitForSelector('.memory-marker.has-portrait');
-    await page.locator('.character-portrait').evaluateAll((images) => Promise.all(images.map((image) => image.decode())));
-    assert.equal(gifRequests.length, 0, 'Timeline and gallery must not preload animated GIFs');
-    assert.equal(await page.locator('.character-card').count(), 24);
-    assert.ok(await page.locator('.memory-marker:not(.has-portrait)').count() > 0);
+    assert.equal(fullRequests.length, 0, 'Full-resolution memory art loads only after a memory opens');
+    assert.equal(gifRequests.length, 0, 'Timeline and gallery do not preload animated GIFs');
 
-    await page.locator('#search').fill(noPortraitEvent.title);
+    const markerImages = page.locator('.memory-marker img.character-portrait');
+    assert.ok(await markerImages.count() > 0);
+    for (const src of await markerImages.evaluateAll((images) => images.map((image) => image.getAttribute('src')))) {
+      assert.match(src, /assets\/memories\/thumbs\/mem-\d+\.webp$/);
+      assert.doesNotMatch(src, /avatars\/portraits/);
+    }
+    const markers = page.locator('.memory-marker');
+    for (let index = 0; index < await markers.count(); index += 1) {
+      const marker = markers.nth(index);
+      const count = await marker.locator('img.character-portrait').count();
+      assert.ok(count <= 2, 'A timeline marker shows at most two memory thumbnails');
+      if (!(await marker.getAttribute('class')).includes('cluster')) assert.equal(count, 1);
+    }
+
+    assert.equal(await page.locator('.character-card').count(), CHARACTERS.length);
+    for (const src of await page.locator('.character-card img.character-figure').evaluateAll((images) => images.map((image) => image.getAttribute('src')))) {
+      assert.match(src, /assets\/avatars\/figures\/[a-z]+\.webp$/);
+    }
+
+    await page.locator('#search').fill(illustrated.title);
     assert.equal(await page.locator('.memory-marker').count(), 1);
-    assert.equal(await page.locator('.memory-marker.has-portrait').count(), 0);
-    await page.locator('.memory-marker').click();
-    assert.equal(await page.locator('.memory-gif').count(), 0);
-    await page.keyboard.press('Escape');
-
-    await page.locator('#search').fill(ezioEvent.title);
-    const ezio = page.locator('.memory-marker.has-portrait');
-    assert.equal(await ezio.count(), 1);
-    assert.match(await ezio.locator('img').getAttribute('src'), /portraits\/ezio\.png$/);
-    await ezio.locator('img').evaluate((image) => image.decode());
-    assert.deepEqual(await ezio.locator('img').evaluate((image) => [image.naturalWidth, image.naturalHeight]), [256, 256]);
-    const gifResponse = page.waitForResponse((response) => response.url().endsWith('/GIFs/ezio.gif'));
-    await ezio.click();
-    assert.equal((await gifResponse).headers()['content-type'], 'image/gif');
-    await page.locator('.memory-gif').evaluate((image) => image.decode());
-    assert.match(await page.locator('.memory-gif').getAttribute('src'), /GIFs\/ezio\.gif$/);
-    assert.equal(await page.locator('.memory-marker.is-selected.has-portrait').count(), 1);
-    await page.screenshot({ path: 'output/character-memory-desktop.png' });
-    await page.getByRole('button', { name: 'Pause character animation', exact: true }).click();
-    assert.match(await page.locator('.memory-gif').getAttribute('src'), /posters\/ezio\.webp$/);
-    assert.equal(await page.evaluate(() => document.activeElement.dataset.action), 'toggle-animation');
-    await page.getByRole('button', { name: 'Play character animation', exact: true }).click();
-    assert.match(await page.locator('.memory-gif').getAttribute('src'), /GIFs\/ezio\.gif$/);
+    const point = page.locator('.memory-marker');
+    assert.match(await point.locator('img.character-portrait').getAttribute('src'), new RegExp(`${illustrated.id}\\.webp$`));
+    await point.click();
+    await assertMemoryFigure(page, illustrated);
+    assert.equal(fullRequests.filter((request) => request.endsWith(`/${fullPath(illustrated)}`)).length, 1);
+    await page.screenshot({ path: 'output/memory-art-desktop.png' });
     await page.keyboard.press('Escape');
     await page.waitForFunction(() => !document.querySelector('#memory-content img'));
 
     await page.locator('#clear-filters').click();
-    await page.locator('#character-gallery').scrollIntoViewIfNeeded();
-    const before = await page.locator('#character-gallery').evaluate((gallery) => gallery.scrollLeft);
-    await page.getByRole('button', { name: 'Next characters', exact: true }).click();
-    await page.waitForFunction((before) => document.querySelector('#character-gallery').scrollLeft > before, before);
-    await page.locator('[data-character-journey="naoe"]').click();
-    assert.match(await page.locator('#visible-status').innerText(), new RegExp(`${eventsFor('naoe').length} of ${total}`));
-    assert.equal(await page.locator('input[name="characters"][value="Fujibayashi Naoe"]').isChecked(), true);
-    assert.equal(await page.locator('input[name="characters"][value="Fujibayashi Naoe; Yasuke"]').count(), 0);
-    assert.equal(await page.locator('#characters-label').innerText(), 'Characters · 1');
-    await page.screenshot({ path: 'output/character-journey-desktop.png', fullPage: true });
+    await page.getByRole('button', { name: 'Chronological list view', exact: true }).click();
+    await page.locator(`[data-event="${illustrated.id}"]`).click();
+    await assertMemoryFigure(page, illustrated);
+    const nextButton = page.getByRole('button', { name: 'Next memory', exact: true });
+    const nextId = await nextButton.getAttribute('data-event');
+    const next = sourceEvents.find(({ id }) => id === nextId);
+    assert.ok(next);
+    await nextButton.click();
+    await assertMemoryFigure(page, next);
+    assert.notEqual(await page.locator('.memory-art').getAttribute('src'), illustrated.image);
+    await page.keyboard.press('Escape');
 
-    const quiet = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
-    quiet.on('pageerror', (error) => errors.push(error.message));
-    await quiet.emulateMedia({ reducedMotion: 'reduce' });
-    const quietGifs = [];
-    quiet.on('request', (request) => { if (/\/GIFs\/.*\.gif/.test(request.url())) quietGifs.push(request.url()); });
-    await quiet.goto(base);
-    await quiet.waitForSelector('.memory-marker');
-    assert.equal(await quiet.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
-    await quiet.locator('#search').fill(sharedShadowsEvent.title);
-    assert.equal(await quiet.locator('.memory-marker .character-portrait').count(), 2);
-    await quiet.locator('.memory-marker').click();
-    await quiet.locator('.memory-gif').evaluate((image) => image.decode());
-    assert.match(await quiet.locator('.memory-gif').getAttribute('src'), /posters\/naoe\.webp$/);
-    assert.equal(quietGifs.length, 0, 'Reduced motion uses static posters without fetching GIFs');
-    await quiet.locator('[data-memory-media="yasuke"]').click();
-    await quiet.locator('.memory-gif').evaluate((image) => image.decode());
-    assert.match(await quiet.locator('.memory-gif').getAttribute('src'), /posters\/yasuke\.webp$/);
-    assert.equal(await quiet.evaluate(() => document.activeElement.dataset.memoryMedia), 'yasuke');
-    await quiet.screenshot({ path: 'output/character-memory-mobile.png' });
-    await quiet.getByRole('button', { name: 'Play character animation', exact: true }).click();
-    assert.match(await quiet.locator('.memory-gif').getAttribute('src'), /GIFs\/yasuke\.gif$/);
-    assert.ok(quietGifs.length > 0);
-    await quiet.keyboard.press('Escape');
-    await quiet.waitForFunction(() => !document.querySelector('#memory-content img'));
-    await quiet.close();
-
-    const broken = await browser.newPage();
-    broken.on('pageerror', (error) => errors.push(error.message));
-    await broken.route('**/portraits/ezio.png', (route) => route.abort());
-    await broken.route('**/GIFs/ezio.gif', (route) => route.abort());
-    await broken.goto(base);
-    await broken.waitForSelector('.memory-marker');
-    await broken.locator('#search').fill(ezioEvent.title);
-    await broken.waitForFunction(() => document.querySelectorAll('.memory-marker').length === 1 && !document.querySelector('.memory-marker.has-portrait'));
-    await broken.locator('.memory-marker').click();
-    await broken.waitForFunction(() => document.querySelector('.memory-gif')?.getAttribute('src').endsWith('/posters/ezio.webp'));
-    await broken.locator('.memory-gif').evaluate((image) => image.decode());
-    assert.equal(await broken.locator('#memory-title').innerText(), ezioEvent.title);
-    await broken.close();
-
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.locator('#clear-filters').click();
-    const connorCard = page.locator('[data-character-journey="connor"]');
-    assert.match(await connorCard.innerText(), new RegExp(`${eventsFor('connor').length} MEMOR`));
-    await connorCard.click();
-    assert.equal(await page.locator('input[name="characters"][value="Ratonhnhaké:ton"]').isChecked(), true);
-    assert.match(await page.locator('#visible-status').innerText(), new RegExp(`${eventsFor('connor').length} of ${total}`));
-
-    const unrecorded = CHARACTERS.filter((character) => eventsFor(character.id).length === 0).slice(0, 2);
-    for (const { id, displayName, name } of unrecorded) {
-      const card = page.locator(`[data-character-journey="${id}"]`);
-      assert.match(await card.innerText(), /NO MEMORIES YET/);
-      await card.click();
-      assert.equal(await page.locator('#memory-title').innerText(), displayName || name);
-      assert.match(await page.locator('.memory-description').innerText(), /has no timeline entries yet/);
-      assert.equal(await page.locator('.memory-year').count(), 0, 'Character previews must not invent event dates');
-      assert.equal(await page.locator('.memory-marker.is-selected').count(), 0);
-      const character = CHARACTERS.find((entry) => entry.id === id);
-      if (!character.gif) {
-        assert.equal(await page.locator('.memory-gif').count(), 0);
-        await page.locator('.character-profile-art img').evaluate((image) => image.decode());
-      } else {
-        assert.match(await page.locator('.memory-gif').getAttribute('src'), new RegExp(`/posters/${id}\\.webp$`));
-        await page.locator('.memory-gif').evaluate((image) => image.decode());
+    // Exercise every file through the same static server that hosts the CSV.
+    // This runs after the on-demand checks to keep the initial cache cold.
+    await page.evaluate(async paths => {
+      for (const path of paths) {
+        const image = new Image();
+        image.src = path;
+        try { await image.decode(); }
+        catch { throw new Error(`Invalid or missing memory artwork: ${path}`); }
       }
-      await page.getByRole('button', { name: 'Close character details', exact: true }).click();
-      await page.waitForFunction(() => !document.querySelector('#memory-dialog').open);
-      assert.equal(await card.evaluate((element) => document.activeElement === element), true);
-      assert.match(await page.locator('#visible-status').innerText(), new RegExp(`${eventsFor('connor').length} of ${total}`), 'Previewing unrecorded characters must preserve the current timeline');
-    }
+    }, sourceEvents.flatMap(event => [thumbPath(event), event.image]));
+
+    const mobile = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+    mobile.on('pageerror', (error) => errors.push(error.message));
+    await mobile.emulateMedia({ reducedMotion: 'reduce' });
+    await mobile.goto(base);
+    await mobile.waitForSelector('.memory-marker');
+    await mobile.getByRole('button', { name: 'Chronological list view', exact: true }).click();
+    await mobile.locator(`[data-event="${other.id}"]`).click();
+    await assertMemoryFigure(mobile, other);
+    assert.equal(await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+    await mobile.screenshot({ path: 'output/memory-art-mobile.png' });
+    await mobile.close();
+
+    const fallback = await browser.newPage();
+    fallback.on('pageerror', (error) => errors.push(error.message));
+    await fallback.route(`**/${fullPath(illustrated)}`, (route) => route.abort());
+    await fallback.goto(base);
+    await fallback.waitForSelector('.memory-marker');
+    await fallback.getByRole('button', { name: 'Chronological list view', exact: true }).click();
+    await fallback.locator(`[data-event="${illustrated.id}"]`).click();
+    await fallback.waitForFunction((id) => document.querySelector('.memory-art')?.getAttribute('src').endsWith(`/thumbs/${id}.webp`), illustrated.id);
+    assert.equal(await fallback.locator('.memory-credit').isVisible(), true);
+    await fallback.close();
+
+    const missing = await browser.newPage();
+    missing.on('pageerror', (error) => errors.push(error.message));
+    await missing.route(`**/${fullPath(illustrated)}`, (route) => route.abort());
+    await missing.route(`**/${thumbPath(illustrated)}`, (route) => route.abort());
+    await missing.goto(base);
+    await missing.waitForSelector('.memory-marker');
+    await missing.getByRole('button', { name: 'Chronological list view', exact: true }).click();
+    await missing.locator(`[data-event="${illustrated.id}"]`).click();
+    await missing.waitForFunction(() => document.querySelector('figure.memory-figure')?.hidden);
+    assert.equal(await missing.locator('.memory-gif').count(), 0);
+    await missing.close();
+
+    const brokenMarker = await browser.newPage();
+    brokenMarker.on('pageerror', (error) => errors.push(error.message));
+    await brokenMarker.route(`**/${thumbPath(illustrated)}`, (route) => route.abort());
+    await brokenMarker.goto(base);
+    await brokenMarker.waitForSelector('.memory-marker');
+    await brokenMarker.locator('#search').fill(illustrated.title);
+    await brokenMarker.waitForFunction(() => document.querySelectorAll('.memory-marker').length === 1 && !document.querySelector('.memory-marker.has-portrait'));
+    assert.equal(await brokenMarker.locator('.memory-marker img').count(), 0);
+    await brokenMarker.close();
+
     assert.deepEqual(errors, []);
-  } finally { await page.close(); }
+  } finally {
+    await page.close();
+  }
 }

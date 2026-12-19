@@ -343,6 +343,6 @@ try {
   await checkCharacterMedia(browser, base);
   await checkLifespans(browser, base);
   checks.push('chronological birth/death cards, shared lifespan scale, overlaps and gaps, uncertainty, sources, and mobile comparison');
-  checks.push('character portraits and fallbacks, on-demand GIFs, pause/play, reduced motion, shared-character media, and full-body journeys');
+  checks.push('unique credited memory images, on-demand full artwork, responsive fallbacks, static reduced-motion media, and untouched gallery figures');
   console.log(JSON.stringify({ passed: checks, pageErrors: errors, screenshots: ['output/desktop.png', 'output/renaissance.png', 'output/mobile.png'] }, null, 2));
 } finally { await browser.close(); }

@@ -156,6 +156,12 @@ export function loadEvents(text) {
       title: titleValue || "Untitled memory",
       description: trimmed(row, "Description"),
       image: trimmed(row, "Image"),
+      imageAlt: trimmed(row, "Image Alt"),
+      imageKind: trimmed(row, "Image Kind"),
+      imageWork: trimmed(row, "Image Work"),
+      imageCredit: trimmed(row, "Image Credit"),
+      imageSource: trimmed(row, "Image Source"),
+      imageOriginal: trimmed(row, "Image Original"),
       untitled: titleValue === "",
     });
   });

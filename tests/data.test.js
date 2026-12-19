@@ -30,6 +30,12 @@ test("loadEvents validates headers and skips invalid dates", () => {
     title: "Untitled memory",
     description: "",
     image: "",
+    imageAlt: "",
+    imageKind: "",
+    imageWork: "",
+    imageCredit: "",
+    imageSource: "",
+    imageOriginal: "",
     untitled: true,
   });
 });
@@ -76,6 +82,8 @@ test("the current dataset loads every source row and preserves its dates and met
       ["character", "Character", "Unknown character"], ["category", "Category", "Uncategorised"],
       ["start", "Start"], ["end", "End"], ["location", "Location"],
       ["source", "Source"], ["description", "Description"], ["image", "Image"],
+      ["imageAlt", "Image Alt"], ["imageKind", "Image Kind"], ["imageWork", "Image Work"],
+      ["imageCredit", "Image Credit"], ["imageSource", "Image Source"], ["imageOriginal", "Image Original"],
     ]) {
       assert.equal(event[field], (row[column] || "").trim() || fallback, `${label}: ${column}`);
     }

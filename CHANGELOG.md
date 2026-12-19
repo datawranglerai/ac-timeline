@@ -15,6 +15,7 @@ For untagged releases, dates reflect when the changes reached `main`.
 
 ### Changed
 
+- Each of the 154 memories now has its own credited still and matching thumbnail. The detail panel distinguishes scenes from related illustrations and links to the source page and original image.
 - Renamed clusters of nearby events to **Memories in this period** so readers can distinguish them from story connections.
 
 ## [Chronology update] - 2026-12-19
