@@ -20,8 +20,8 @@ Open **http://127.0.0.1:5173**. Reload after editing the code or CSV. To use ano
 - Combine game, category, and character filters. Search includes titles, descriptions, characters, games, locations, and sources; **/** focuses search.
 - Select a memory for its description, date, character, game, location, recorded start/end dates, and source. Numbered groups open all their memories and offer a closer view.
 - Open **Memory threads** beside the filters or **Follow this thread** under a memory’s **Connected memories**. You can follow the Spear of Leonidas across six memories, for example, or switch to Kassandra’s journey when Myrrine gives her the Spear.
-- Matched characters appear as portrait markers; shared memories can show a portrait stack. The original symbols remain for characters without artwork.
-- Memory details play the corresponding character GIF on demand, with pause/play and a character selector for shared memories. Reduced motion starts with a static poster.
+- Timeline markers and Memory Threads use small previews of the individual memories. A numbered group shows up to two thumbnails. The full still loads when you open a memory.
+- **Scene** identifies an image from the event. **Related image** identifies a character, place or object that illustrates it. The caption credits the actual work and names the publisher, artist or capture source where known. Select the picture for the local full-size version or use the links to view its source page and original file.
 - The **Walk in their footsteps** gallery includes all 24 supplied characters. Cards open a character’s timeline, or an artwork preview marked **No memories yet** when their timeline entries have not been added. Individual character filters and follow actions include memories shared with other characters.
 - Character cards show sourced birth/death dates and are ordered by birth, or earliest known presence if birth is undated. **Lifetimes in view** aligns the visible cards on one shared scale, revealing overlaps and gaps as the gallery scrolls. Hover/focus highlights overlapping records; select a lifespan for its sources.
 - Switch to the chronological list for an alternative to the chart.
@@ -45,16 +45,25 @@ Use **Previous**, **Next**, the left and right arrow keys in the guide, or an in
 Append rows to `data/Assassin's Creed Timeline - Data V3.csv`, retaining its header. The shared `DATASET_PATH` in `src/data.js` controls the live app, About download, build and dataset tests. When renaming the CSV, also update the visible download link and the structured data in `index.html`. The discovery tests check that all three paths agree.
 
 ```csv
-Year,Approx,Era,Real Year,Start,End,Category,Character,Game,Location,Source,Title,Image,Description,Date Status,Memory ID
+Year,Approx,Era,Real Year,Start,End,Category,Character,Game,Location,Source,Title,Image,Description,Date Status,Memory ID,Image Alt,Image Kind,Image Work,Image Credit,Image Source,Image Original
 ```
 
 Give each new memory an unused permanent ID, e.g. `mem-155`. Keep it with the same memory when editing or reordering rows. Update the matching row in [the audit ledger](data/audit/records.json). Older CSVs and blank IDs still load with generated identifiers. Invalid and duplicate IDs produce warnings. Only unambiguous permanent IDs can join threads.
 
-The [thread catalogue](src/thread-data.js) contains curated sequences in reading order. For each step, `id` points to a memory, `label` names the stop, `relation` describes the connection from the previous stop and `note` explains it. The first step introduces the thread. Use `gap: true` for missing history and `character` for an optional portrait from the gallery. Both memories supply the sources for a link. List any additional supporting memory IDs in `evidence`. A missing step hides the incomplete thread, and the catalogue test catches broken references before deployment.
+The [thread catalogue](src/thread-data.js) contains curated sequences in reading order. For each step, `id` points to a memory, `label` names the stop, `relation` describes the connection from the previous stop and `note` explains it. The first step introduces the thread. Use `gap: true` for missing history and `character` for optional character artwork in the thread guide. Both memories supply the sources for a link. List any additional supporting memory IDs in `evidence`. A missing step hides the incomplete thread, and the catalogue test catches broken references before deployment.
 
 `Year` is a positive integer and `Era` is `BCE` or `CE`. `Approx` accepts `TRUE` or `FALSE`. The timeline point comes from `Year` and `Era`. If `Era` is blank, a signed `Real Year` with the same magnitude supplies it; this inference is disclosed in the app. An invalid or contradictory fallback never silently replaces an explicit date. `Start` and `End` are preserved and displayed as recorded dates in the details, including signed BCE years; they do not move the year-based point or create duration bars. `Date Status` is optional. Set it to `Undated` when no event date is established: the app labels the numeric year as a plotting position in markers, lists and details. Leave `Start` and `End` blank in those rows. Do not turn year-only evidence into a fabricated 1 January date. `Location` appears in details and is searchable. Quote CSV fields containing commas, quotes, or line breaks; double any quote within a quoted field.
 
-Filters, counts, bounds, and compressed gaps update automatically on reload. Optional blank values receive explicit fallbacks. Invalid dates are skipped with a visible warning. Sources are attribution text; URLs are not invented from source labels. `Image` can contain a relative path or an HTTP(S) URL. Add local assets under `images/` or `assets/` so the build includes them.
+Filters, counts, bounds, and compressed gaps update automatically on reload. Optional blank values receive explicit fallbacks. Invalid dates are skipped with a visible warning. Sources are attribution text; URLs are not invented from source labels. Imported rows can still use a relative path or an HTTP(S) URL for `Image`.
+
+### Memory imagery
+
+For the published archive, use an existing game capture, official artwork, film still or published comic panel. Check the source and compare it with the memory before choosing it. Keep the original framing. Use a distinct image for each memory.
+
+- Set `Image` to `assets/memories/<Memory ID>.webp`. Save a smaller copy under `assets/memories/thumbs/` with the same filename. The build includes both. Keep full images at up to 1,200 pixels wide and thumbnails at 224 pixels wide. Avoid enlarging a small source.
+- Write a factual `Image Alt` description. Set `Image Kind` to `scene` for the depicted event or `subject` for a related illustration. For a related image, the caption also displays this description.
+- Record the title the image comes from in `Image Work` and identify the creator or publisher in `Image Credit`. Use `Image Source` for the original file’s attribution page and `Image Original` for the full-resolution file. Keep the memory’s lore citations in `Source`.
+- The [audit ledger](data/audit/records.json) mirrors the published fields. The dataset tests check the links, local files and duplicate images. Test the visual match separately.
 
 V3 includes Shadows, with Naoe, Yasuke, and the Artefacts category. Record counts, game counts, and date bounds are derived from the current CSV. The timeline preserves the supplied chronology rather than claiming complete coverage or verifying the underlying lore.
 
@@ -134,6 +143,7 @@ Run `npm run test:analytics` against a running local server, with the same optio
 - `src/ui.js` — shared SVG icons and HTML escaping.
 - `src/analytics.js` — best-effort GoatCounter events and delegated click tracking.
 - `src/data.js` — CSV ingestion, normalized events, search, and filters.
+- `src/memory-images.js` — memory thumbnails, stills, image credits and source links.
 - `src/characters.js` — explicit character aliases and portrait, GIF, poster, and full-body media paths.
 - `src/lifespan-data.js` — sourced biography dates, uncertainty, and continuity notes.
 - `src/lifespan-model.js` — chronological ordering, overlap checks, and the shared lifespan scale.
@@ -146,4 +156,4 @@ Run `npm run test:analytics` against a running local server, with the same optio
 
 The app starts at `index.html`. Earlier AmCharts/D3 experiments are preserved in Git history.
 
-Assassin’s Creed belongs to Ubisoft. This is an independent fan project. The hero is the project creator’s PS5 screenshot from Assassin’s Creed Mirage. The discovery cards use their PS5 captures from Valhalla, Mirage, and Shadows; the latter two cards filter the timeline to the corresponding game and historical era. The Kenway memory image is an optimized derivative of an existing repository asset. Google Fonts supplies the display/UI fonts with local system fallbacks if unavailable.
+Assassin’s Creed belongs to Ubisoft. This is an independent fan project. The hero is the project creator’s PS5 screenshot from Assassin’s Creed Mirage. The discovery cards use their PS5 captures from Valhalla, Mirage, and Shadows; the latter two cards filter the timeline to the corresponding game and historical era. Google Fonts supplies the display/UI fonts with local system fallbacks if unavailable.

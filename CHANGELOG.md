@@ -7,6 +7,18 @@ For untagged releases, dates reflect when the changes reached `main`.
 
 ### Added
 
+- Each memory now credits the image’s source work and publisher or creator, with links to the source page and original file. The downloadable CSV includes these credits, links and alt text.
+- The detail panel labels 99 stills as **Scene** and 55 as **Related image**. A caption explains what each related image shows.
+
+### Changed
+
+- Replaced repeated character GIFs and AI-edited timeline portraits with 154 distinct stills from games, official artwork, comics and film. The hero, character gallery and discovery cards keep their existing images.
+- Timeline markers and Memory Threads use small local thumbnails. The larger image loads when you open the memory. If it fails to load, the thumbnail keeps the same credit.
+
+## [Memory Threads] - 2026-12-19
+
+### Added
+
 - **Memory Threads** links 78 memories in 20 curated stories. Follow Reda across the centuries, trace the Spear of Leonidas through its owners or explore the Kenway family. At 21 shared memories, you can switch stories without losing your place.
 - Gold lines connect memories on the timeline. Dashed lines mark gaps in the record. Each step explains the connection and shows how much time has passed when both dates are known.
 - **Connected memories** in the detail panel shows neighbouring events, the threads they belong to and the sources for each connection.
@@ -35,5 +47,6 @@ For untagged releases, dates reflect when the changes reached `main`.
 - Replaced the duplicate account of Altaïr’s death with his decision to disperse the Brotherhood from Masyaf.
 - Corrected the date of *Unity*’s finale to 28 July 1794, placing it before the events of *Dead Kings* on 7 August.
 
-[Unreleased]: https://github.com/datawranglerai/ac-timeline/compare/30ec6b0...HEAD
+[Unreleased]: https://github.com/datawranglerai/ac-timeline/compare/ef5e803...HEAD
+[Memory Threads]: https://github.com/datawranglerai/ac-timeline/compare/30ec6b0...ef5e803
 [Chronology update]: https://github.com/datawranglerai/ac-timeline/compare/1de315d...30ec6b0
