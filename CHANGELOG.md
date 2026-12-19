@@ -5,6 +5,8 @@ For untagged releases, dates reflect when the changes reached `main`.
 
 ## [Unreleased]
 
+## [Memory imagery] - 2026-12-19
+
 ### Added
 
 - Each memory now credits the image’s source work and publisher or creator, with links to the source page and original file. The downloadable CSV includes these credits, links and alt text.
@@ -47,6 +49,7 @@ For untagged releases, dates reflect when the changes reached `main`.
 - Replaced the duplicate account of Altaïr’s death with his decision to disperse the Brotherhood from Masyaf.
 - Corrected the date of *Unity*’s finale to 28 July 1794, placing it before the events of *Dead Kings* on 7 August.
 
-[Unreleased]: https://github.com/datawranglerai/ac-timeline/compare/ef5e803...HEAD
+[Unreleased]: https://github.com/datawranglerai/ac-timeline/compare/f2bce15...HEAD
+[Memory imagery]: https://github.com/datawranglerai/ac-timeline/compare/ef5e803...f2bce15
 [Memory Threads]: https://github.com/datawranglerai/ac-timeline/compare/30ec6b0...ef5e803
 [Chronology update]: https://github.com/datawranglerai/ac-timeline/compare/1de315d...30ec6b0
