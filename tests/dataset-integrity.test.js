@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { DATASET_PATH, parseCSV, loadEvents, filterEvents } from '../src/data.js';
 import { CHARACTERS, characterLabelsForEvent, charactersForEvent } from '../src/characters.js';
+import { LIFESPANS } from '../src/lifespan-data.js';
 
 const csv = await readFile(new URL(`../${DATASET_PATH}`, import.meta.url), 'utf8');
 const rows = parseCSV(csv);
@@ -13,6 +14,8 @@ test('all 110 original records remain accounted for alongside sourced additions'
   assert.equal(audit.originalRecordCount, 110);
   assert.deepEqual(audit.records.map(({ record }) => record), Array.from({ length: 110 }, (_, index) => index + 1));
   assert.equal(rows.length, audit.records.length + audit.additions.length);
+  assert.deepEqual(audit.additions.map(({ publishedRecord }) => publishedRecord),
+    audit.additions.map((_, index) => audit.originalRecordCount + index + 1));
   for (const entry of audit.records) {
     const expected = { ...entry.original, 'Date Status': '', ...entry.changes };
     assert.deepEqual(rows[entry.record - 1], expected, `Original record ${entry.record} must remain in the CSV`);
@@ -24,6 +27,76 @@ test('all 110 original records remain accounted for alongside sourced additions'
     assert.equal(entry.row.Description, entry.descriptionFinal);
     assert.ok(entry.sources.length > 0 && entry.rationale, `Evidence for addition ${entry.publishedRecord}`);
   }
+});
+
+test('the approved chronology includes both film eras and distinguishes estimates from undated quests', () => {
+  const additions = audit.additions.filter(({ proposal }) => proposal);
+  const dates = (proposal) => additions.filter((entry) => entry.proposal === proposal)
+    .map(({ publishedRecord }) => events[publishedRecord - 1].year);
+  for (const [prefix, years] of [
+    ['A', [-75000, -48, -48, -38, -30, 423, 878, 887, 1090, 1129, 1307, 1506, 1524, 1582, 1585, 1783, 1916, 2017]],
+    ['B', [-47, 873, 1758, 1794, 1908, 2014, [1492, 2016], 2023]],
+    ['X', [2023]],
+  ]) {
+    years.forEach((year, index) => {
+      const id = prefix + String(index + 1).padStart(2, '0');
+      assert.deepEqual(dates(id), [year].flat(), id);
+    });
+  }
+  for (const { proposal, row, sources } of additions) {
+    if (['A03', 'B02'].includes(proposal)) assert.equal(row['Date Status'], 'Undated');
+    if (['A03', 'X01'].includes(proposal)) assert.equal(row.Category, 'Crossover references');
+    if (['A08', 'A14', 'B08', 'X01'].includes(proposal)) assert.equal(row.Approx, 'TRUE');
+    assert.deepEqual(row.Source.split(' | '), sources.map(({ url }) => url), proposal);
+    if (proposal === 'X01') assert.doesNotMatch(row.Character, /Aiden/);
+  }
+});
+
+test('the eight revisions retain their sources and their distinct chronological links', () => {
+  const revisions = audit.records.filter(({ proposal }) => proposal);
+  const expected = {
+    R01: /Darius.*Egypt/, R02: /Aletheia.*Pieces of Eden/, R03: /Alamut.*Loki/,
+    R04: /Masyaf/, R05: /Great Purge/, R06: /Kassandra.*died/,
+    R07: /Aletheia.*Staff/, R08: /2012.*magnetic field/,
+  };
+  assert.deepEqual(revisions.map(({ proposal }) => proposal).sort(), Object.keys(expected));
+  for (const { proposal, record, sources } of revisions) {
+    const event = events[record - 1];
+    assert.match(`${event.title} ${event.description}`, expected[proposal], proposal);
+    assert.deepEqual(event.source.split(' | '), sources.map(({ url }) => url), proposal);
+  }
+});
+
+test('shared encounters appear in the participating characters’ journeys', () => {
+  for (const [year, title, ids] of [
+    [-48, /Reda/, ['reda', 'bayek']],
+    [873, /Reda/, ['reda', 'eivor']],
+    [873, /Ravensthorpe/, ['hytham', 'eivor', 'basim']],
+    [873, /Codex/, ['hytham', 'eivor', 'reda']],
+    [887, /Skye/, ['kassandra', 'eivor']],
+    [1191, /kills Al Mualim/, ['altair', 'almualim']],
+    [2014, /Garneau/, ['aiden']],
+    [2018, /Staff/, ['kassandra', 'layla']],
+  ]) {
+    const event = events.find((item) => item.year === year && title.test(item.title));
+    assert.ok(event, String(title));
+    for (const id of ids) {
+      const { name } = CHARACTERS.find((character) => character.id === id);
+      assert.ok(filterEvents(events, { characters: [name] }).includes(event), `${name} → ${event.title}`);
+    }
+  }
+  for (const id of ['naoe', 'yasuke']) {
+    assert.ok(LIFESPANS[id].lastKnownYear >= 1585);
+    assert.equal(LIFESPANS[id].deathYear, null);
+  }
+});
+
+test('Masyaf retains one death and the Unity finale precedes Dead Kings', () => {
+  assert.equal(events.filter(({ year, title }) => year === 1257 && /death|dies/i.test(title)).length, 1);
+  assert.ok(events.some(({ year, title }) => year === 1257 && /Masyaf/.test(title)));
+  const arno = filterEvents(events, { characters: ['Arno Victor Dorian'] });
+  assert.equal(arno.find(({ title }) => /Germain/.test(title))?.start, '1794-07-28');
+  assert.equal(arno.find(({ title }) => /Saint-Denis/.test(title))?.start, '1794-08-07');
 });
 
 test('published dataset has complete metadata, canonical participants and consistent signed years', () => {

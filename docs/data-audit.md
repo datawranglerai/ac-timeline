@@ -1,6 +1,30 @@
+# Chronology update — 18 December 2026
+
+The [V3 timeline](../data/Assassin's%20Creed%20Timeline%20-%20Data%20V3.csv) now contains 154 memories across 28 titles. The [ledger](../data/audit/records.json) retains the original 110 source rows. Its record numbers follow CSV order, excluding the header. The app sorts memories by year.
+
+| Review decisions | CSV records | Coverage |
+| --- | --- | --- |
+| A01–A05 | 127–131 | Juno’s imprisonment, Bayek’s Hidden Blade, the Final Fantasy XV crossover and the early Creed |
+| A06–A10 | 132–136 | The withdrawal from Britain, Alfred’s reforms, Skye, Alamut and the Council of Troyes |
+| A11–A15 | 137–141 | De Molay’s Sword, Ezio’s Apple, Shao Jun’s box, the Wakasa vault and the Imperial Regalia |
+| A16–A18 | 142–144 | Connor’s key, Lydia Frye’s wartime campaign and Layla’s break with Abstergo |
+| X01 | 145 | DedSec in Forgotten Temple |
+| B01–B06 | 146–151 | Cyrene, the Magas Codex, Adéwalé, Saint-Denis, Tunguska and the Phoenix Project raid |
+| B07 | 152–153 | The film’s Apple in 1492 and 2016 |
+| B08 | 154 | The Nexus Eye project |
+
+The eight revisions (R01–R08) apply to records 17, 15, 56, 78, 43, 48, 67 and 110 respectively. Record 31 retains Altaïr’s death. Record 78 now covers his decision to disperse the Brotherhood from Masyaf. The [Unity finale](https://assassinscreedwiki.accesstheanimus.com/wiki/The_Temple) in record 81 now falls on 28 July 1794, before [Dead Kings](https://assassinscreedwiki.accesstheanimus.com/wiki/A_Crown_of_Thorns) on 7 August.
+
+## Dates and character journeys
+
+- Seventeen memories have an unknown event date. The [Final Fantasy XV quest](https://assassinscreedwiki.accesstheanimus.com/wiki/A_Gift_from_the_Gods) and [Magas Codex quest](https://assassinscreedwiki.accesstheanimus.com/wiki/A_Brief_History_of_the_Hidden_Ones) use the start of their respective story windows for placement. Basim’s discovery at Alamut now has an approximate year based on the [Mirage chronology](https://assassinscreedwiki.accesstheanimus.com/wiki/Timeline#862).
+- Kassandra’s journey now reaches her death in 2018. The Wakasa date belongs to Naoe and Yasuke’s discovery. The date of Kassandra’s visit is unknown. The lifespan strip now includes the 1585 Awaji campaign for both protagonists and leaves their death dates open.
+- All 24 gallery characters have at least one linked memory. Aiden Pearce appears in the Watch Dogs side of the Garneau crossover. The 2014 date comes from the file in Origins. The [Chicago fixer](https://assassinscreedwiki.accesstheanimus.com/wiki/Chicago_fixer) remains unidentified in the Assassin’s Creed account.
+- Publisher material, transcribed game memories and secondary chronology references support the additions. The ledger identifies the evidence and confidence for each one. The November reports below describe the earlier edition.
+
 # Dataset audit — 13 November 2026
 
-The live source is [Assassin's Creed Timeline - Data V3.csv](../data/Assassin's%20Creed%20Timeline%20-%20Data%20V3.csv). All 110 original records were reviewed and retained. Sixteen focused additions bring the CSV to 126 records. This is a sourced editorial review, not a claim that every detail has been proved from primary canon.
+The November review retained all 110 original records and added 16, bringing that edition to 126 records. This is a sourced editorial review, not a claim that every detail has been proved from primary canon.
 
 The [record ledger](../data/audit/records.json) contains each original record, evidence links, findings, confidence, remaining uncertainty, applied field changes and description drafts. Its additions include their selection rationale. Original numbering is one-based, excluding the CSV header; the first 110 positions remain the original records, including duplicate coverage. [Humanized descriptions](data-humanization.md) contains the full final prose and the skill report.
 
