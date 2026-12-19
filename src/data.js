@@ -3,6 +3,7 @@ import { characterLabelsForEvent } from './characters.js';
 export const DATASET_PATH = "data/Assassin's Creed Timeline - Data V3.csv";
 
 const REQUIRED_HEADERS = ["Year", "Era", "Title"];
+const MEMORY_ID_PATTERN = /^mem-(?:00[1-9]|0[1-9]\d|[1-9]\d{2,})$/;
 
 /** Parse RFC 4180-style CSV, including escaped quotes and quoted newlines. */
 export function parseCSV(text) {
@@ -71,6 +72,19 @@ function trimmed(row, field) {
   return String(row[field] ?? "").trim();
 }
 
+// A legacy or unlinked row can still appear on the timeline. Exclude the
+// optional ID column from the hash so adding a blank column preserves its ID.
+function legacyId(row, occurrences) {
+  const content = Object.keys(row)
+    .filter(key => key !== "Memory ID")
+    .map(key => `${key}:${trimmed(row, key)}`)
+    .join("|");
+  const hash = stableHash(content);
+  const occurrence = (occurrences.get(hash) ?? 0) + 1;
+  occurrences.set(hash, occurrence);
+  return `event-${hash}${occurrence > 1 ? `-${occurrence}` : ""}`;
+}
+
 /** Convert source rows into the app's stable event shape. */
 export function loadEvents(text) {
   const rows = parseCSV(text);
@@ -89,6 +103,12 @@ export function loadEvents(text) {
   }
 
   const occurrences = new Map();
+  // Do not let row order decide which of two conflicting records gets linked.
+  const explicitIds = new Map();
+  for (const row of rows) {
+    const id = trimmed(row, "Memory ID");
+    if (id) explicitIds.set(id, (explicitIds.get(id) || 0) + 1);
+  }
   const events = [];
 
   rows.forEach((row, index) => {
@@ -112,13 +132,15 @@ export function loadEvents(text) {
     if (eraInferred) warnings.push(`Record ${rowNumber - 1} is missing Era; ${era} was inferred from its signed Real Year.`);
 
     const titleValue = trimmed(row, "Title");
-    const content = Object.keys(row).map((key) => `${key}:${trimmed(row, key)}`).join("|");
-    const hash = stableHash(content);
-    const occurrence = (occurrences.get(hash) ?? 0) + 1;
-    occurrences.set(hash, occurrence);
+    const suppliedId = trimmed(row, "Memory ID");
+    const duplicate = explicitIds.get(suppliedId) > 1;
+    const validId = MEMORY_ID_PATTERN.test(suppliedId) && !duplicate;
+    if (suppliedId && !validId) {
+      warnings.push(`Record ${rowNumber - 1} has ${duplicate ? 'a duplicate' : 'an invalid'} Memory ID and is excluded from threads.`);
+    }
 
     events.push({
-      id: `event-${hash}${occurrence > 1 ? `-${occurrence}` : ""}`,
+      id: validId ? suppliedId : legacyId(row, occurrences),
       year: era === "BCE" ? -Math.abs(magnitude) : Math.abs(magnitude),
       approx: /^(true|yes|1)$/i.test(trimmed(row, "Approx")),
       era,

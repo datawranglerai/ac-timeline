@@ -5,6 +5,7 @@ import { characterLabelsForEvent } from '../src/characters.js';
 import { checkFastNavigation } from './navigation-checks.mjs';
 import { checkCharacterMedia } from './media-checks.mjs';
 import { checkLifespans } from './lifespan-checks.mjs';
+import { checkThreads } from './thread-checks.mjs';
 
 // Optional browser verification: use an installed Playwright, or point to an existing one.
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
@@ -337,6 +338,8 @@ try {
   checks.push('a new CSV game/year appears automatically in counts, bounds, and filters');
 
   assert.deepEqual(errors, []);
+  await checkThreads(browser, base);
+  checks.push('memory threads, links, branching, guided visits, navigation restoration and mobile sequence');
   await checkCharacterMedia(browser, base);
   await checkLifespans(browser, base);
   checks.push('chronological birth/death cards, shared lifespan scale, overlaps and gaps, uncertainty, sources, and mobile comparison');
