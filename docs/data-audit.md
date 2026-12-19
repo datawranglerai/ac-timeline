@@ -13,14 +13,14 @@ The [V3 timeline](../data/Assassin's%20Creed%20Timeline%20-%20Data%20V3.csv) now
 | B07 | 152–153 | The film’s Apple in 1492 and 2016 |
 | B08 | 154 | The Nexus Eye project |
 
-The eight revisions (R01–R08) apply to records 17, 15, 56, 78, 43, 48, 67 and 110 respectively. Record 31 retains Altaïr’s death. Record 78 now covers his decision to disperse the Brotherhood from Masyaf. The [Unity finale](https://assassinscreedwiki.accesstheanimus.com/wiki/The_Temple) in record 81 now falls on 28 July 1794, before [Dead Kings](https://assassinscreedwiki.accesstheanimus.com/wiki/A_Crown_of_Thorns) on 7 August.
+The eight revisions are R01 (record 17), R02 (15), R03 (56), R04 (78), R05 (43), R06 (48), R07 (67) and R08 (110). Record 31 retains Altaïr’s death. Record 78 now covers his decision to disperse the Brotherhood from Masyaf. The [Unity finale](https://assassinscreedwiki.accesstheanimus.com/wiki/The_Temple) in record 81 now falls on 28 July 1794, before [Dead Kings](https://assassinscreedwiki.accesstheanimus.com/wiki/A_Crown_of_Thorns) on 7 August.
 
 ## Dates and character journeys
 
-- Seventeen memories have an unknown event date. The [Final Fantasy XV quest](https://assassinscreedwiki.accesstheanimus.com/wiki/A_Gift_from_the_Gods) and [Magas Codex quest](https://assassinscreedwiki.accesstheanimus.com/wiki/A_Brief_History_of_the_Hidden_Ones) use the start of their respective story windows for placement. Basim’s discovery at Alamut now has an approximate year based on the [Mirage chronology](https://assassinscreedwiki.accesstheanimus.com/wiki/Timeline#862).
-- Kassandra’s journey now reaches her death in 2018. The Wakasa date belongs to Naoe and Yasuke’s discovery. The date of Kassandra’s visit is unknown. The lifespan strip now includes the 1585 Awaji campaign for both protagonists and leaves their death dates open.
+- The archive marks 17 memories as undated. The [Final Fantasy XV quest](https://assassinscreedwiki.accesstheanimus.com/wiki/A_Gift_from_the_Gods) and [Magas Codex quest](https://assassinscreedwiki.accesstheanimus.com/wiki/A_Brief_History_of_the_Hidden_Ones) each appear in the first year of their possible date range. Basim’s discovery at Alamut now has an approximate year based on the [Mirage chronology](https://assassinscreedwiki.accesstheanimus.com/wiki/Timeline#862).
+- Kassandra’s journey now reaches her death in 2018. The Wakasa entry dates Naoe and Yasuke’s discovery of the vault. We don’t know when Kassandra visited Japan. The lifespan strip now includes the 1585 Awaji campaign for both protagonists and leaves their death dates open.
 - All 24 gallery characters have at least one linked memory. Aiden Pearce appears in the Watch Dogs side of the Garneau crossover. The 2014 date comes from the file in Origins. The [Chicago fixer](https://assassinscreedwiki.accesstheanimus.com/wiki/Chicago_fixer) remains unidentified in the Assassin’s Creed account.
-- Publisher material, transcribed game memories and secondary chronology references support the additions. The ledger identifies the evidence and confidence for each one. The November reports below describe the earlier edition.
+- The ledger lists the sources and confidence level for each addition. Sources include publisher material, transcripts of game memories and secondary accounts of the chronology. The November reports below describe the earlier edition.
 
 # Dataset audit — 13 November 2026
 

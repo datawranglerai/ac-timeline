@@ -1968,13 +1968,13 @@
         "End": "",
         "Game": "Assassin's Creed The Fall",
         "Source": "https://assassinscreedwiki.accesstheanimus.com/wiki/Great_Purge | https://assassinscreedwiki.accesstheanimus.com/wiki/Leap_of_Faith | https://www.ubisoft.com/en-gb/game/assassins-creed/news/7zFNw9b0EMjGjcEXQJMV0J/assassins-creed-mirage-the-evolution-of-the-brotherhood",
-        "Description": "Daniel Cross, a sleeper agent for Abstergo, killed the Assassin Mentor in Dubai and escaped with a Leap of Faith into the Persian Gulf. Cross subsequently revealed the locations of Assassin cells to Abstergo. The raids that followed nearly wiped out the Brotherhood and drove the survivors into hiding.",
+        "Description": "Daniel Cross, a sleeper agent for Abstergo, killed the Assassin Mentor in Dubai and escaped with a Leap of Faith into the Persian Gulf. Abstergo later learnt from Cross where the Assassin cells were based. The raids that followed nearly wiped out the Brotherhood and drove the survivors into hiding.",
         "Title": "Daniel Cross triggers the Great Purge",
         "Category": "Organisations",
         "Location": "Dubai, United Arab Emirates"
       },
       "descriptionDraft": "In 2000, Daniel Cross killed the Assassin Mentor at the Dubai headquarters after his latent Assassin skills surfaced. He escaped the compound by making a Leap of Faith into the Persian Gulf.",
-      "descriptionFinal": "Daniel Cross, a sleeper agent for Abstergo, killed the Assassin Mentor in Dubai and escaped with a Leap of Faith into the Persian Gulf. Cross subsequently revealed the locations of Assassin cells to Abstergo. The raids that followed nearly wiped out the Brotherhood and drove the survivors into hiding.",
+      "descriptionFinal": "Daniel Cross, a sleeper agent for Abstergo, killed the Assassin Mentor in Dubai and escaped with a Leap of Faith into the Persian Gulf. Abstergo later learnt from Cross where the Assassin cells were based. The raids that followed nearly wiped out the Brotherhood and drove the survivors into hiding.",
       "confidence": "high",
       "remainingUncertainty": "The purge unfolded across several locations and dates.",
       "original": {
@@ -2175,10 +2175,10 @@
         "Location": "Chicago, Illinois, United States",
         "Source": "https://assassinscreedwiki.accesstheanimus.com/wiki/Olivier_Garneau | https://assassinscreedwiki.accesstheanimus.com/wiki/Chicago_fixer",
         "Title": "Olivier Garneau’s death in Origins echoes Aiden Pearce’s Watch Dogs mission",
-        "Description": "In Watch Dogs, Aiden Pearce tracks Abstergo executive Olivier Garneau through Chicago in the mission Requiescat in Pace. A file in Assassin's Creed Origins echoes that encounter and dates Garneau's death to 30 May 2014. The crossover leaves the fixer's identity unconfirmed in Assassin's Creed."
+        "Description": "In the Watch Dogs mission Requiescat in Pace, Aiden Pearce tracks Abstergo executive Olivier Garneau through Chicago. A file in Assassin's Creed Origins echoes the mission. It dates Garneau's death to 30 May 2014 but doesn't confirm who the fixer was."
       },
       "descriptionDraft": "A file in Assassin's Creed Origins records Abstergo Entertainment executive Olivier Garneau's death in Chicago on 30 May 2014. Its image echoes a Watch Dogs mission involving Aiden Pearce, but Ubisoft staff have described that crossover as a non-canonical Easter egg.",
-      "descriptionFinal": "In Watch Dogs, Aiden Pearce tracks Abstergo executive Olivier Garneau through Chicago in the mission Requiescat in Pace. A file in Assassin's Creed Origins echoes that encounter and dates Garneau's death to 30 May 2014. The crossover leaves the fixer's identity unconfirmed in Assassin's Creed.",
+      "descriptionFinal": "In the Watch Dogs mission Requiescat in Pace, Aiden Pearce tracks Abstergo executive Olivier Garneau through Chicago. A file in Assassin's Creed Origins echoes the mission. It dates Garneau's death to 30 May 2014 but doesn't confirm who the fixer was.",
       "confidence": "high",
       "remainingUncertainty": "The cause of Garneau's death in the AC continuity is deliberately not resolved by treating the Watch Dogs mission as canon.",
       "original": {
@@ -2422,12 +2422,12 @@
         "End": "",
         "Location": "Ravensthorpe, Mercia, England",
         "Source": "https://assassinscreedwiki.accesstheanimus.com/wiki/Eivor | https://assassinscreedwiki.accesstheanimus.com/wiki/British_Assassins | https://assassinscreedwiki.accesstheanimus.com/wiki/To_Serve_the_Light...",
-        "Description": "After leaving Norway in late 872, Eivor, Sigurd and the Raven Clan reached England in January 873 and founded Ravensthorpe in Mercia. Basim and Hytham established a Hidden Ones bureau there. Hytham enlisted Eivor's help in hunting the Order of the Ancients.",
+        "Description": "Eivor, Sigurd and the Raven Clan left Norway in late 872. They reached England in January 873 and founded Ravensthorpe in Mercia. Basim and Hytham established a Hidden Ones bureau there. Hytham enlisted Eivor's help in hunting the Order of the Ancients.",
         "Character": "Eivor Varinsdottir; Sigurd Styrbjornsson; Basim Ibn Ishaq; Hytham",
         "Title": "Eivor settles at Ravensthorpe and the Hidden Ones return to England"
       },
       "descriptionDraft": "After leaving Norway in late 872, Eivor, Sigurd and the Raven Clan reached England in January 873. They established Ravensthorpe in Mercia and built alliances across Anglo-Saxon England.",
-      "descriptionFinal": "After leaving Norway in late 872, Eivor, Sigurd and the Raven Clan reached England in January 873 and founded Ravensthorpe in Mercia. Basim and Hytham established a Hidden Ones bureau there. Hytham enlisted Eivor's help in hunting the Order of the Ancients.",
+      "descriptionFinal": "Eivor, Sigurd and the Raven Clan left Norway in late 872. They reached England in January 873 and founded Ravensthorpe in Mercia. Basim and Hytham established a Hidden Ones bureau there. Hytham enlisted Eivor's help in hunting the Order of the Ancients.",
       "confidence": "high",
       "remainingUncertainty": "Story arcs after the arrival do not all have precise dates.",
       "original": {
@@ -2626,14 +2626,14 @@
         "Location": "Alamut, Persia",
         "Source": "https://assassinscreedwiki.accesstheanimus.com/wiki/In_Pursuit_of_Truth | https://assassinscreedwiki.accesstheanimus.com/wiki/Timeline#862",
         "Title": "Basim recognises Loki's memories beneath Alamut",
-        "Description": "In an Isu chamber beneath Alamut, Basim found the cell where Loki had been imprisoned. He recognised the torture he had seen in his nightmares and accepted the returning memories of his former life as Loki. He then set out to find the other Isu incarnations.",
+        "Description": "In an Isu chamber beneath Alamut, Basim found the cell where Loki had been imprisoned. Basim recognised the torture from his nightmares. As the memories returned, he accepted that he had once been Loki. He then set out to find the other Isu incarnations.",
         "Year": "862",
         "Real Year": "862",
         "Game": "Assassin's Creed Mirage",
         "Category": "Isu"
       },
       "descriptionDraft": "By 870, Basim recognised himself as Loki's human incarnation and met Sigurd, Týr's human incarnation. The exact point at which Loki's memories became decisive is not dated.",
-      "descriptionFinal": "In an Isu chamber beneath Alamut, Basim found the cell where Loki had been imprisoned. He recognised the torture he had seen in his nightmares and accepted the returning memories of his former life as Loki. He then set out to find the other Isu incarnations.",
+      "descriptionFinal": "In an Isu chamber beneath Alamut, Basim found the cell where Loki had been imprisoned. Basim recognised the torture from his nightmares. As the memories returned, he accepted that he had once been Loki. He then set out to find the other Isu incarnations.",
       "confidence": "medium",
       "remainingUncertainty": "The year is approximate. The story does not establish a precise moment for the integration of Loki’s memories.",
       "original": {
@@ -3174,10 +3174,10 @@
         "Location": "Yggdrasil chamber, Hordafylke, Norway",
         "Source": "https://assassinscreedwiki.accesstheanimus.com/wiki/Staff_of_Hermes_Trismegistus | https://assassinscreedwiki.accesstheanimus.com/wiki/Reborn_Isu",
         "Title": "Basim takes the Staff of Hermes and reunites with Aletheia",
-        "Description": "Layla dropped the Staff of Hermes Trismegistus when Yggdrasil connected her to the Grey. Basim took it and regained his strength. As Loki's human incarnation, he was finally reunited with Aletheia, whose consciousness remained inside the Staff. The two had planned their reunion before the Great Catastrophe."
+        "Description": "Layla dropped the Staff of Hermes Trismegistus when Yggdrasil connected her to the Grey. Basim, Loki's human incarnation, took the Staff and regained his strength. The Staff still held Aletheia's consciousness. She and Loki had planned this reunion before the Great Catastrophe."
       },
       "descriptionDraft": "In 2020, Layla dropped the Staff of Hermes Trismegistus when Yggdrasil connected her to the Grey. She later chose to remain with the Reader. Basim recovered the Staff, which restored his preserved body and allowed him to leave the irradiated chamber.",
-      "descriptionFinal": "Layla dropped the Staff of Hermes Trismegistus when Yggdrasil connected her to the Grey. Basim took it and regained his strength. As Loki's human incarnation, he was finally reunited with Aletheia, whose consciousness remained inside the Staff. The two had planned their reunion before the Great Catastrophe.",
+      "descriptionFinal": "Layla dropped the Staff of Hermes Trismegistus when Yggdrasil connected her to the Grey. Basim, Loki's human incarnation, took the Staff and regained his strength. The Staff still held Aletheia's consciousness. She and Loki had planned this reunion before the Great Catastrophe.",
       "confidence": "high",
       "remainingUncertainty": "The handover is accidental in the immediate scene, while Basim had previously engineered the route to his escape.",
       "original": {
@@ -5885,7 +5885,7 @@
         "Source": "https://assassinscreedwiki.accesstheanimus.com/wiki/A_Gift_from_the_Gods | https://news.ubisoft.com/en-us/article/5fDaBJxtAdLDCrXIBVPUed/assassins-creed-and-final-fantasy-xv-collaboration-revealed-at-gamescom",
         "Title": "A Gift from the Gods — Final Fantasy XV crossover",
         "Image": "",
-        "Description": "A meteorite struck near the Meidum Pyramid. Inside a hidden chamber, Bayek encountered Ardyn Izunia and Bahamut from Final Fantasy XV. He left with the Ultima Blade, the Ziedrich shield and Kweh, a Chocobo-inspired mount. This collaboration with Square Enix has no precise date within the 48–43 BCE story period.",
+        "Description": "A meteorite struck near the Meidum Pyramid. Inside a hidden chamber, Bayek encountered Ardyn Izunia and Bahamut from Final Fantasy XV. He left with the Ultima Blade, the Ziedrich shield and Kweh, a Chocobo-inspired mount. The quest, a collaboration with Square Enix, takes place sometime between 48 and 43 BCE.",
         "Date Status": "Undated"
       },
       "sources": [
@@ -5903,7 +5903,7 @@
       "rationale": "Records the crossover as a single quest, with no claim of shared continuity or Isu provenance for the rewards.",
       "confidence": "high for the quest — 48 BCE is only the start of the possible window.",
       "descriptionDraft": "A meteorite struck near the Meidum Pyramid. Inside a hidden chamber, Bayek encountered Ardyn Izunia and Bahamut from Final Fantasy XV. He left with the Ultima Blade, the Ziedrich shield and Kweh, a Chocobo-inspired mount. This collaboration with Square Enix has no precise date within the 48–43 BCE story period.",
-      "descriptionFinal": "A meteorite struck near the Meidum Pyramid. Inside a hidden chamber, Bayek encountered Ardyn Izunia and Bahamut from Final Fantasy XV. He left with the Ultima Blade, the Ziedrich shield and Kweh, a Chocobo-inspired mount. This collaboration with Square Enix has no precise date within the 48–43 BCE story period.",
+      "descriptionFinal": "A meteorite struck near the Meidum Pyramid. Inside a hidden chamber, Bayek encountered Ardyn Izunia and Bahamut from Final Fantasy XV. He left with the Ultima Blade, the Ziedrich shield and Kweh, a Chocobo-inspired mount. The quest, a collaboration with Square Enix, takes place sometime between 48 and 43 BCE.",
       "publishedRecord": 129
     },
     {
@@ -6065,7 +6065,7 @@
         "Source": "https://www.ubisoft.com/en-gb/game/assassins-creed/news/5tcDIpoisH56PPLY7kZlOq/assassins-creed-crossover-stories--available-now | https://assassinscreedwiki.accesstheanimus.com/wiki/History_of_the_Pieces_of_Eden",
         "Title": "Kassandra and Eivor deactivate the Apple of Eden on Skye",
         "Image": "",
-        "Description": "In A Fated Encounter, Eivor crossed paths with Kassandra while investigating nightmares on the Isle of Skye. They traced the disturbance to an Apple of Eden in the Cave of Gold. Together they subdued its power, and Eivor gave the Apple to Kassandra.",
+        "Description": "In A Fated Encounter, Eivor met Kassandra while investigating nightmares on the Isle of Skye. They traced the nightmares to an Apple of Eden in the Cave of Gold and deactivated it together. Eivor gave the Apple to Kassandra.",
         "Date Status": ""
       },
       "sources": [
@@ -6083,7 +6083,7 @@
       "rationale": "Places the two protagonists together during Kassandra's search for Pieces of Eden.",
       "confidence": "medium — Ubisoft confirms the encounter. The year comes from secondary chronology.",
       "descriptionDraft": "In A Fated Encounter, Eivor crossed paths with Kassandra while investigating nightmares on the Isle of Skye. They traced the disturbance to an Apple of Eden in the Cave of Gold. Together they subdued its power, and Eivor gave the Apple to Kassandra.",
-      "descriptionFinal": "In A Fated Encounter, Eivor crossed paths with Kassandra while investigating nightmares on the Isle of Skye. They traced the disturbance to an Apple of Eden in the Cave of Gold. Together they subdued its power, and Eivor gave the Apple to Kassandra.",
+      "descriptionFinal": "In A Fated Encounter, Eivor met Kassandra while investigating nightmares on the Isle of Skye. They traced the nightmares to an Apple of Eden in the Cave of Gold and deactivated it together. Eivor gave the Apple to Kassandra.",
       "publishedRecord": 134
     },
     {
@@ -6176,7 +6176,7 @@
         "Source": "https://assassinscreedwiki.accesstheanimus.com/wiki/The_Tragedy_of_Jacques_de_Molay | https://assassinscreedwiki.accesstheanimus.com/wiki/Sages",
         "Title": "Jacques de Molay orders the Sword of Eden hidden",
         "Image": "",
-        "Description": "As royal troops closed in on the Paris Temple on 13 October 1307, Grand Master Jacques de Molay ordered his adviser to hide the Sword of Eden and the Codex Pater Intellectus. Centuries later, François-Thomas Germain found them. Both men were Sages of Aita.",
+        "Description": "On 13 October 1307, royal troops closed in on the Temple in Paris. Grand Master Jacques de Molay ordered his adviser to hide the Sword of Eden and the Codex Pater Intellectus. François-Thomas Germain found them centuries later. Like de Molay, Germain was a Sage of Aita.",
         "Date Status": ""
       },
       "sources": [
@@ -6194,7 +6194,7 @@
       "rationale": "Connects two Sages through the Sword that Arno encountered in 1794.",
       "confidence": "high",
       "descriptionDraft": "As royal troops closed in on the Paris Temple on 13 October 1307, Grand Master Jacques de Molay ordered his adviser to hide the Sword of Eden and the Codex Pater Intellectus. Centuries later, François-Thomas Germain found them. Both men were Sages of Aita.",
-      "descriptionFinal": "As royal troops closed in on the Paris Temple on 13 October 1307, Grand Master Jacques de Molay ordered his adviser to hide the Sword of Eden and the Codex Pater Intellectus. Centuries later, François-Thomas Germain found them. Both men were Sages of Aita.",
+      "descriptionFinal": "On 13 October 1307, royal troops closed in on the Temple in Paris. Grand Master Jacques de Molay ordered his adviser to hide the Sword of Eden and the Codex Pater Intellectus. François-Thomas Germain found them centuries later. Like de Molay, Germain was a Sage of Aita.",
       "publishedRecord": 137
     },
     {
@@ -6213,7 +6213,7 @@
         "Source": "https://assassinscreedwiki.accesstheanimus.com/wiki/A_Seed | https://assassinscreedwiki.accesstheanimus.com/wiki/Apple_of_Eden_6",
         "Title": "Ezio hides his Apple of Eden in the Colosseum Vault",
         "Image": "",
-        "Description": "Ezio entered a vault beneath the Basilica of Santa Maria in Aracoeli through the Colosseum and left his Apple of Eden there. Desmond recovered it in 2012. The Apple Ezio later found at Masyaf belonged to Altaïr.",
+        "Description": "Ezio went through the Colosseum to reach a vault beneath the Basilica of Santa Maria in Aracoeli. He left his Apple of Eden there. The Apple he later found at Masyaf belonged to Altaïr. In 2012, Desmond recovered the Apple Ezio had left beneath the basilica.",
         "Date Status": ""
       },
       "sources": [
@@ -6231,7 +6231,7 @@
       "rationale": "Distinguishes the Apple hidden in Rome from the one left at Masyaf.",
       "confidence": "high",
       "descriptionDraft": "Ezio entered a vault beneath the Basilica of Santa Maria in Aracoeli through the Colosseum and left his Apple of Eden there. Desmond recovered it in 2012. The Apple Ezio later found at Masyaf belonged to Altaïr.",
-      "descriptionFinal": "Ezio entered a vault beneath the Basilica of Santa Maria in Aracoeli through the Colosseum and left his Apple of Eden there. Desmond recovered it in 2012. The Apple Ezio later found at Masyaf belonged to Altaïr.",
+      "descriptionFinal": "Ezio went through the Colosseum to reach a vault beneath the Basilica of Santa Maria in Aracoeli. He left his Apple of Eden there. The Apple he later found at Masyaf belonged to Altaïr. In 2012, Desmond recovered the Apple Ezio had left beneath the basilica.",
       "publishedRecord": 138
     },
     {
@@ -6324,7 +6324,7 @@
         "Source": "https://assassinscreedwiki.accesstheanimus.com/wiki/Assault_on_Iwaya_Castle | https://assassinscreedwiki.accesstheanimus.com/wiki/Timeline#1585",
         "Title": "Naoe and Yasuke help return the Imperial Regalia",
         "Image": "",
-        "Description": "During the assault on Iwaya Castle in Claws of Awaji, Naoe protected her mother Tsuyu as she recovered the sword Kusanagi no Tsurugi. Yasuke defeated Kimura Yukari. The three took the Sword, Jewel and Mirror to the Imperial Palace in Kyoto and entrusted them to the emperor's servants.",
+        "Description": "During the assault on Iwaya Castle in Claws of Awaji, Naoe protected her mother, Tsuyu, who recovered the sword Kusanagi no Tsurugi. Yasuke defeated Kimura Yukari. Naoe, Tsuyu and Yasuke took the Sword, Jewel and Mirror to the Imperial Palace in Kyoto and entrusted them to the emperor's servants.",
         "Date Status": ""
       },
       "sources": [
@@ -6342,7 +6342,7 @@
       "rationale": "Completes the Regalia story after the recovery of the Jewel and Mirror in 1582.",
       "confidence": "high",
       "descriptionDraft": "During the assault on Iwaya Castle in Claws of Awaji, Naoe protected her mother Tsuyu as she recovered the sword Kusanagi no Tsurugi. Yasuke defeated Kimura Yukari. The three took the Sword, Jewel and Mirror to the Imperial Palace in Kyoto and entrusted them to the emperor's servants.",
-      "descriptionFinal": "During the assault on Iwaya Castle in Claws of Awaji, Naoe protected her mother Tsuyu as she recovered the sword Kusanagi no Tsurugi. Yasuke defeated Kimura Yukari. The three took the Sword, Jewel and Mirror to the Imperial Palace in Kyoto and entrusted them to the emperor's servants.",
+      "descriptionFinal": "During the assault on Iwaya Castle in Claws of Awaji, Naoe protected her mother, Tsuyu, who recovered the sword Kusanagi no Tsurugi. Yasuke defeated Kimura Yukari. Naoe, Tsuyu and Yasuke took the Sword, Jewel and Mirror to the Imperial Palace in Kyoto and entrusted them to the emperor's servants.",
       "publishedRecord": 141
     },
     {
@@ -6472,7 +6472,7 @@
         "Source": "https://assassinscreedwiki.accesstheanimus.com/wiki/Assassin%27s_Creed%3A_Forgotten_Temple_Episode_112 | https://assassinscreedwiki.accesstheanimus.com/wiki/Timeline#2023 | https://assassinscreedwiki.accesstheanimus.com/wiki/Chicago_fixer",
         "Title": "DedSec from Watch Dogs helps the Assassins escape Abstergo",
         "Image": "",
-        "Description": "In the Black Flag sequel Forgotten Temple, DedSec disabled an Abstergo drone pursuing Edward Kenway's descendant Noa Kim and his allies. The Watch Dogs hacker group later joined forces with the Assassins in Jakarta. The crossover leaves the identity of the Chicago fixer unconfirmed.",
+        "Description": "In Forgotten Temple, the sequel to Black Flag, DedSec disabled an Abstergo drone pursuing Edward Kenway's descendant Noa Kim and his allies. The Watch Dogs hacker group later joined forces with the Assassins in Jakarta. The comic doesn't confirm who the Chicago fixer was.",
         "Date Status": ""
       },
       "sources": [
@@ -6495,7 +6495,7 @@
       "rationale": "Records DedSec’s direct involvement in the comic without assuming a shared continuity or identifying the fixer as Aiden.",
       "confidence": "medium — the year is a secondary chronology placement.",
       "descriptionDraft": "In the Black Flag sequel Forgotten Temple, DedSec disabled an Abstergo drone pursuing Edward Kenway's descendant Noa Kim and his allies. The Watch Dogs hacker group later joined forces with the Assassins in Jakarta. The crossover leaves the identity of the Chicago fixer unconfirmed.",
-      "descriptionFinal": "In the Black Flag sequel Forgotten Temple, DedSec disabled an Abstergo drone pursuing Edward Kenway's descendant Noa Kim and his allies. The Watch Dogs hacker group later joined forces with the Assassins in Jakarta. The crossover leaves the identity of the Chicago fixer unconfirmed.",
+      "descriptionFinal": "In Forgotten Temple, the sequel to Black Flag, DedSec disabled an Abstergo drone pursuing Edward Kenway's descendant Noa Kim and his allies. The Watch Dogs hacker group later joined forces with the Assassins in Jakarta. The comic doesn't confirm who the Chicago fixer was.",
       "publishedRecord": 145
     },
     {
@@ -6583,7 +6583,7 @@
         "Source": "https://assassinscreedwiki.accesstheanimus.com/wiki/Ad%C3%A9wal%C3%A9 | https://assassinscreedwiki.accesstheanimus.com/wiki/American_Rite_of_the_Templar_Order",
         "Title": "Shay kills Adéwalé with Haytham Kenway's help",
         "Image": "",
-        "Description": "Shay Cormac and Haytham Kenway pursued Adéwalé at sea. After Adéwalé ran his ship aground at Vieille Carrière to save his crew, Shay followed him ashore and killed him. The Assassin had once sailed as first mate to Haytham's father, Edward.",
+        "Description": "Shay Cormac and Haytham Kenway pursued Adéwalé at sea. After Adéwalé ran his ship aground at Vieille Carrière to save his crew, Shay followed him ashore and killed him. Adéwalé had once sailed as first mate to Haytham's father, Edward.",
         "Date Status": ""
       },
       "sources": [
@@ -6601,7 +6601,7 @@
       "rationale": "Follows the protagonist of Freedom Cry into Rogue and the next Kenway generation.",
       "confidence": "high",
       "descriptionDraft": "Shay Cormac and Haytham Kenway pursued Adéwalé at sea. After Adéwalé ran his ship aground at Vieille Carrière to save his crew, Shay followed him ashore and killed him. The Assassin had once sailed as first mate to Haytham's father, Edward.",
-      "descriptionFinal": "Shay Cormac and Haytham Kenway pursued Adéwalé at sea. After Adéwalé ran his ship aground at Vieille Carrière to save his crew, Shay followed him ashore and killed him. The Assassin had once sailed as first mate to Haytham's father, Edward.",
+      "descriptionFinal": "Shay Cormac and Haytham Kenway pursued Adéwalé at sea. After Adéwalé ran his ship aground at Vieille Carrière to save his crew, Shay followed him ashore and killed him. Adéwalé had once sailed as first mate to Haytham's father, Edward.",
       "publishedRecord": 148
     },
     {
@@ -6689,7 +6689,7 @@
         "Source": "https://assassinscreedwiki.accesstheanimus.com/wiki/Database%3A_Reconstructed_Data_007 | https://assassinscreedwiki.accesstheanimus.com/wiki/Future_Technology",
         "Title": "The Assassins raid Abstergo's Phoenix Project laboratory",
         "Image": "",
-        "Description": "On 13 October 2014, the Assassins raided Abstergo's Paris lab and destroyed samples from the Phoenix Project. The team there had been studying John Standish's tissue and blood from Bartholomew Roberts' cache. The Shroud that held the Isu Consus healed the wounded project director and lost its power. Abstergo began looking for another Shroud.",
+        "Description": "On 13 October 2014, the Assassins raided Abstergo's Paris lab and destroyed samples from the Phoenix Project. Abstergo had been studying tissue from John Standish and blood from Bartholomew Roberts' cache. The Shroud that held the Isu Consus healed the wounded project director and lost its power. Abstergo began looking for another Shroud.",
         "Date Status": ""
       },
       "sources": [
@@ -6707,7 +6707,7 @@
       "rationale": "Connects the research on Sages to the 2015 retrieval of a second Shroud in London.",
       "confidence": "medium — the function of the first Shroud was lost. Accounts differ on its physical destruction.",
       "descriptionDraft": "On 13 October 2014, the Assassins raided Abstergo's Paris lab and destroyed samples from the Phoenix Project. The team there had been studying John Standish's tissue and blood from Bartholomew Roberts' cache. The Shroud that held the Isu Consus healed the wounded project director and lost its power. Abstergo began looking for another Shroud.",
-      "descriptionFinal": "On 13 October 2014, the Assassins raided Abstergo's Paris lab and destroyed samples from the Phoenix Project. The team there had been studying John Standish's tissue and blood from Bartholomew Roberts' cache. The Shroud that held the Isu Consus healed the wounded project director and lost its power. Abstergo began looking for another Shroud.",
+      "descriptionFinal": "On 13 October 2014, the Assassins raided Abstergo's Paris lab and destroyed samples from the Phoenix Project. Abstergo had been studying tissue from John Standish and blood from Bartholomew Roberts' cache. The Shroud that held the Isu Consus healed the wounded project director and lost its power. Abstergo began looking for another Shroud.",
       "publishedRecord": 151
     },
     {

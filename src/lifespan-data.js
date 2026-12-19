@@ -96,13 +96,13 @@ export const LIFESPANS = {
   yasuke: {
     birthYear: 1554, birthApprox: true, deathYear: null,
     firstKnownYear: 1579, lastKnownYear: 1585,
-    note: 'The Shadows database gives Yasuke’s age as 26 or 27 at the March 1581 audience. His birth year is approximate. Claws of Awaji places him in Japan in 1585. His death date is unknown.',
+    note: 'The Shadows database says Yasuke was 26 or 27 at the March 1581 audience, so his birth year is approximate. Claws of Awaji places him in Japan in 1585. His death date is unknown.',
     sources: [ac('Database%3A_Yasuke_%28Shadows%29'), { title: 'Ubisoft Québec · Meet Naoe and Yasuke', url: 'https://quebec.ubisoft.com/en/assassins-creed-shadows-launches-november-15-features-dual-protagonists-in-feudal-japan/' }, awaji],
   },
   naoe: {
     birthYear: 1564, birthApprox: true, deathYear: null,
     firstKnownYear: 1564, lastKnownYear: 1585,
-    note: 'Naoe was about 17 when her story began in 1581. Her bar stays open at the return of the Imperial Regalia in 1585 because her death date is unknown.',
+    note: 'Naoe was about 17 when her story began in 1581. Her bar ends with the return of the Imperial Regalia in 1585. The open end means we don’t know when she died.',
     sources: [ac('Fujibayashi_Naoe'), { title: 'Character reference · approximate birth', url: 'https://assassinscreed.fandom.com/it/wiki/Fujibayashi_Naoe' }, { title: 'Ubisoft · Shadows character reference guide', url: 'https://staticctf.ubisoft.com/J3yJr34U2pZ2Ieem48Dwy9uqj5PNUQTn/6aruuVoFykY4wdG9V3vQKR/84fddc449756abd5cb3645a6741f3f79/acshadows-character-reference-final.pdf' }, awaji],
   },
   edward: {
@@ -144,7 +144,7 @@ export const LIFESPANS = {
   aiden: {
     birthYear: 1974, deathYear: null,
     firstKnownYear: 1974, lastKnownYear: 2013,
-    note: 'The bar covers Aiden’s dated Watch Dogs story through 2013. The 2014 crossover date belongs to the file on Olivier Garneau in Origins. It does not confirm Aiden’s presence. Ubisoft confirms his later return in Bloodline without giving an exact year. His death date is unknown.',
+    note: 'Aiden’s bar covers the events of Watch Dogs through 2013. The 2014 date comes from the file on Olivier Garneau in Origins, which doesn’t confirm Aiden’s involvement. Ubisoft gives no exact year for his later return in Bloodline. His death date is unknown.',
     sources: [{ title: 'Watch Dogs Wiki · Aiden Pearce', url: 'https://watchdogs.fandom.com/wiki/Aiden_Pearce' }, { title: 'Ubisoft · Bloodline expansion', url: 'https://news.ubisoft.com/en-us/article/4pVWehK1u9eZWfVC4LD7DS/watch-dogs-legion-bloodline-expansion-out-now' }],
   },
   layla: {
